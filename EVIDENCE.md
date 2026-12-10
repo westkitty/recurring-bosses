@@ -35,3 +35,29 @@ Original repository 23 files, each Git blob SHA verified; original signed commit
 See `docs/evidence/phase1-browser.json`: Chromium 158.0.8127.0, 800x500, low quality, actual DOM and keyboard input with read-only observation. Victory, idle defeat, pause/escape and restart passed without state mutation or time acceleration. Zero console errors. GPU stats are a software-rendered cloud sample; no physical-device claims. The aiming lab reports are CPU fixtures only.
 
 Focused ranged readback: `docs/evidence/phase1-ranged-browser.json` records an actual keyboard-driven bow victory in 11.5 simulation seconds, player vitality111.2, 14attacks, 7 damaging arrows, no console errors. Tactical movement and committed projectiles were preserved.
+
+## Phase 2 — content and independent opponents
+
+TypeScript passed. Vitest: **57 tests passed in 3 files** (48 content/executor fixtures and 9 prior regressions). Production build passed: 668.06 kB uncompressed JavaScript, 175.49 kB gzip at this pre-final Phase 2 build. Repository Python checks: 7 passed, 1 explicitly skipped because the optional Ruby/Psych YAML parser is unavailable.
+
+Four baseline opponents were observed through real browser UI/keyboard interaction, with read-only gameplay snapshots. Each ran at least twelve simulation seconds. Mean range after settling: Edge 2.74, Bulwark 4.50, Distance 8.10 and Conduit 11.50. Their observed action sets differed; all dealt damage autonomously. No browser errors or failed requests. See `docs/evidence/phase2-baselines-browser.json`. The condensed trace explicitly records sample indices and original counts. This observation does not claim four victories.
+
+The first catalogue pass demonstrated actual hits for the first ten weapons, then failed the pike case using continuous forward/attack. A separate labeled CPU fixture reproduced legitimate committed-angle misses and verified ordinary spacing. No weapon buff was made to satisfy automation. Browser retest uses spacing and remains a separate evidence tier.
+
+A short-viewport title footer obscured Choose Opponent at 800×540. The layout now places the footer after content. Scoped telegraph repairs align pike with its release lunge and tether with its committed forward cone. Touch controls receive equipped names and hide unavailable slots/interactions. Final browser retests and the phase checkpoint are appended after completion.
+
+### Phase 2 catalogue and layout browser gates
+
+The complete catalogue retest passed all 32 checks: twelve real weapon hits, sixteen emitted player ability executions, selectable four-opponent UI, and zero console errors. See `docs/evidence/phase2-catalogue-browser.json`. The pike landed with ordinary range-aware keyboard input; no simulation state was injected.
+
+Eleven targeted browser layout/input checks passed, including normal Choose Opponent click at 800×540, keyboard focus restoration, and 360×780 touch emulation with exactly the two equipped named skills. Ordinary touch activation fired Slipstep. Unavailable Inspect and ability slots remained hidden/disabled. No errors or failed requests. See `docs/evidence/phase2-layout-browser.json`. This is emulation, not physical-device certification.
+
+Actual opponent observation identified a melee AI deadband: the heavy opponent could stop outside its own weapon range. A focused repair caps melee approach thresholds at weapon reach. Edge and ranged trajectories remained unchanged in paired deterministic fixtures; fresh real-browser defender evidence follows.
+
+### Phase 2 final regression gate
+
+Final build/typecheck and **60 automated tests passed**. After the spacing repair, an actual browser Bulwark retest observed five halberd starts and five hits in 8.0167 simulation seconds, with 73.968 damage, no errors and no failed requests. See `phase2-bulwark-browser.json`.
+
+The current complete opponent was defeated using ordinary keyboard input with recurve, ward, rush and nova: seven simulation seconds, 120 damage dealt and 86 vitality remaining. An idle fresh player then lost at 5.2 seconds; pause/resume and restart passed. Zero console errors. See `phase2-smoke-browser.json`. An earlier aggressively played melee attempt lost legitimately and remains recorded separately; no runtime difficulty reduction was made to manufacture a test win.
+
+Final Phase 2 production bundle: 668.37 kB JavaScript / 175.58 kB gzip; CSS 13.16 kB / 3.91 kB gzip. These are file sizes, not device-performance measurements.

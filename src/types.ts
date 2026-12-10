@@ -31,7 +31,7 @@ export type Actor = {
   metrics: { damageDealt: number; damageTaken: number; blocks: number; dodges: number; attacks: number; abilities: Record<string, number> };
 };
 export type Intent = { moveX: number; moveZ: number; attack: boolean; block: boolean; dodge: boolean; skill: number | null; swap: boolean; aim?: number };
-export type Projectile = { id: number; owner: string; x: number; z: number; px: number; pz: number; dx: number; dz: number; speed: number; damage: number; radius: number; ttl: number; pierce: number; hitIds: string[]; kind: string; color: number; status?: string; returning?: boolean; age: number };
+export type Projectile = { id: number; owner: string; actionId?: string; x: number; z: number; px: number; pz: number; dx: number; dz: number; speed: number; damage: number; radius: number; ttl: number; pierce: number; hitIds: string[]; kind: string; color: number; status?: string; returning?: boolean; age: number };
 export type Effect = { id: number; kind: string; x: number; z: number; radius: number; ttl: number; maxTtl: number; color: number; angle?: number; text?: string };
 export type CombatEvent = { tick: number; type: string; actor: string; target?: string; value?: number; action?: string; x: number; z: number };
 export type World = { actors: Actor[]; projectiles: Projectile[]; effects: Effect[]; events: CombatEvent[]; time: number; tick: number; mode: 'realm' | 'practice' | 'campaign' | 'exhibition'; result: 'running' | 'victory' | 'defeat'; arenaRadius: number; obstacles: Array<V2 & {r:number}>; seed: number };

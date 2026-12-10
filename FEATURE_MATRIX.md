@@ -5,10 +5,10 @@
 | Three.js build and relative asset paths | Local build and GitHub Phase 0 CI passed |
 | Third-person movement, combat, opponent autonomy | Actual browser observed |
 | Victory, defeat, pause/resume and restart | Actual input-driven browser test passed |
-| Two weapons / four abilities | Shared execution; combat tests; melee browser run |
+| Twelve weapons / sixteen abilities | Shared execution; 60 combat/content fixtures; all 28 items exercised through actual browser UI |
 | Keyboard and mouse | Browser exercised |
 | Touch/gamepad adapters | Source + isolated adapter tests; hardware unverified |
-| Remaining weapon/ability content | Phase 2 pending |
+| Four baseline opponents | Twelve simulation seconds each in real Chromium; distinct ranges and action sets |
 | Campaign/inheritance/persistence | Phase 3 pending |
 | Historical champion AI | Phase 4 pending |
 | Hall and construction | Phase 5 pending |

@@ -1,0 +1,1345 @@
+{
+  "phase": 2,
+  "scenario": "Four baseline opponents selected through the live game interface",
+  "startedAt": "2026-12-10T03:34:15.364Z",
+  "evidenceLevel": "actual Chromium browser rendering and ordinary DOM/keyboard input; read-only __CHAMPION__ snapshots",
+  "inputProtocol": "Stationary player: guard for first 4 simulation seconds; then repeat 0.35 seconds attack, 1.15 seconds guard. No movement or abilities. Stop after 12 simulation seconds or encounter result.",
+  "requestedObservationSeconds": 12,
+  "opponents": [
+    {
+      "selectedOpponentId": "edge",
+      "label": "The First Measure",
+      "aiStyle": "edge",
+      "build": {
+        "weapons": [
+          "longsword",
+          "twin-knives"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "riposte",
+          "haste",
+          "mend"
+        ],
+        "armor": "light",
+        "charm": "edge",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "observedSimulationSeconds": 12.000000000000176,
+      "wallSeconds": 30.258,
+      "result": "running",
+      "sufficientDuration": true,
+      "distance": {
+        "initial": 11,
+        "minimum": 1.0999999999999999,
+        "maximum": 11,
+        "mean": 3.4724228144814044,
+        "meanAfterFourSeconds": 2.74084691395492,
+        "final": 3.817121771560923
+      },
+      "sampledEnemyTravel": 27.634152802611148,
+      "weaponActions": [
+        "longsword"
+      ],
+      "firedAbilities": [
+        "haste",
+        "rush",
+        "riposte"
+      ],
+      "eventsByType": {
+        "ability-start": 4,
+        "ability-fired": 3,
+        "hit": 11,
+        "attack-start": 11,
+        "stagger": 1
+      },
+      "enemyMetrics": {
+        "damageDealt": 121.61664,
+        "damageTaken": 110,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 11,
+        "abilities": {
+          "haste": 1,
+          "rush": 1,
+          "riposte": 1,
+          "mend": 1
+        }
+      },
+      "playerMetrics": {
+        "damageDealt": 110,
+        "damageTaken": 121.61664,
+        "blocks": 8,
+        "dodges": 0,
+        "attacks": 5,
+        "abilities": {}
+      },
+      "enemyEvents": [
+        {
+          "tick": 25,
+          "type": "ability-start",
+          "actor": "opponent",
+          "action": "haste",
+          "x": 0.022202384209762376,
+          "z": -4.899080071773807
+        },
+        {
+          "tick": 105,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "rush",
+          "x": 0.17252094160949422,
+          "z": 5.830076082557466
+        },
+        {
+          "tick": 184,
+          "type": "hit",
+          "actor": "opponent",
+          "target": "player",
+          "value": 3.7160640000000007,
+          "action": "longsword",
+          "x": 1.023120724491769,
+          "z": 6.401773347381315
+        },
+        {
+          "tick": 262,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "riposte",
+          "x": 1.4003001429362318,
+          "z": 7.3997215414680655
+        },
+        {
+          "tick": 365,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "longsword",
+          "x": -0.6757604895053319,
+          "z": 8.008371657736488
+        },
+        {
+          "tick": 450,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "longsword",
+          "x": -1.5354564066207035,
+          "z": 8.297637590532448
+        },
+        {
+          "tick": 531,
+          "type": "stagger",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0,
+          "action": "longsword",
+          "x": -2.5689994957709774,
+          "z": 8.56769749097235
+        },
+        {
+          "tick": 698,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "longsword",
+          "x": -4.54951642223041,
+          "z": 7.068068870811957
+        }
+      ],
+      "samples": [
+        {
+          "time": 0.0333,
+          "player": {
+            "x": 0,
+            "z": 6,
+            "hp": 138,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -5,
+            "hp": 120,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": null,
+            "preferredRange": 2.5
+          },
+          "distance": 11
+        },
+        {
+          "time": 1.8,
+          "player": {
+            "x": -0.6207277793011939,
+            "z": 6.608401082959662,
+            "hp": 133.439376,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 0.22255596033585054,
+            "z": 5.902091990236256,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": "rush",
+            "preferredRange": 1.95
+          },
+          "distance": 1.0999999999999999
+        },
+        {
+          "time": 3.5167,
+          "player": {
+            "x": -1.289829835338684,
+            "z": 6.832633289304194,
+            "hp": 126.00724800000002,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 1.0780484816516547,
+            "z": 6.726800386640923,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": "longsword",
+            "preferredRange": 1.95
+          },
+          "distance": 2.370242250775041
+        },
+        {
+          "time": 5.3,
+          "player": {
+            "x": -1.9637382150602,
+            "z": 6.686847545400977,
+            "hp": 117.64610400000001,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 0.1804068101462656,
+            "z": 7.888790224856378,
+            "hp": 98,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": "longsword",
+            "preferredRange": 1.95
+          },
+          "distance": 2.4580529070412758
+        },
+        {
+          "time": 6.8167,
+          "player": {
+            "x": -2.4859730876868684,
+            "z": 6.228157706295593,
+            "hp": 91.141824,
+            "guarding": true
+          },
+          "enemy": {
+            "x": -1.0550446413016814,
+            "z": 8.35269837862466,
+            "hp": 76,
+            "state": "windup",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": "longsword",
+            "preferredRange": 1.95
+          },
+          "distance": 2.561489661711476
+        },
+        {
+          "time": 8.6,
+          "player": {
+            "x": -2.8059062413499993,
+            "z": 5.607856393926118,
+            "hp": 47.423424,
+            "guarding": false
+          },
+          "enemy": {
+            "x": -2.4101792618367495,
+            "z": 8.291024107391351,
+            "hp": 76,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": null,
+            "preferredRange": 1.95
+          },
+          "distance": 2.7121926223808157
+        },
+        {
+          "time": 10.25,
+          "player": {
+            "x": -2.8338310603882855,
+            "z": 5.258972166019956,
+            "hp": 20.099423999999992,
+            "guarding": false
+          },
+          "enemy": {
+            "x": -3.497429250175484,
+            "z": 6.372445606770834,
+            "hp": 54,
+            "state": "windup",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": "mend",
+            "preferredRange": 1.95
+          },
+          "distance": 1.2962197578907855
+        },
+        {
+          "time": 12,
+          "player": {
+            "x": -2.6271677844902945,
+            "z": 4.976500414520605,
+            "hp": 16.383359999999993,
+            "guarding": false
+          },
+          "enemy": {
+            "x": -5.364562910089462,
+            "z": 7.636779825648376,
+            "hp": 10,
+            "state": "active",
+            "guarding": false,
+            "weapon": "longsword",
+            "action": "longsword",
+            "preferredRange": 1.95
+          },
+          "distance": 3.817121771560923
+        }
+      ],
+      "consoleErrors": [],
+      "passed": true,
+      "traceRetention": {
+        "truncated": true,
+        "originalObservationCount": 49,
+        "retainedObservationIndices": [
+          0,
+          7,
+          14,
+          21,
+          27,
+          34,
+          41,
+          48
+        ],
+        "originalEnemyEventCount": 30,
+        "retainedEnemyEventIndices": [
+          0,
+          4,
+          8,
+          12,
+          17,
+          21,
+          25,
+          29
+        ],
+        "method": "Evenly spaced deterministic samples, including first and last. Summary metrics and action sets remain exact."
+      }
+    },
+    {
+      "selectedOpponentId": "bulwark",
+      "label": "The Guarded Measure",
+      "aiStyle": "bulwark",
+      "build": {
+        "weapons": [
+          "warhammer",
+          "halberd"
+        ],
+        "activeWeapon": 1,
+        "abilities": [
+          "ward",
+          "riposte",
+          "rupture",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "observedSimulationSeconds": 12.050000000000178,
+      "wallSeconds": 28.791,
+      "result": "running",
+      "sufficientDuration": true,
+      "distance": {
+        "initial": 11,
+        "minimum": 4.457898055603003,
+        "maximum": 11,
+        "mean": 5.285351715681907,
+        "meanAfterFourSeconds": 4.503834368402435,
+        "final": 4.547281200250192
+      },
+      "sampledEnemyTravel": 12.988181089738259,
+      "weaponActions": [],
+      "firedAbilities": [
+        "rupture"
+      ],
+      "eventsByType": {
+        "swap": 1,
+        "ability-start": 1,
+        "hit": 1,
+        "ability-fired": 1
+      },
+      "enemyMetrics": {
+        "damageDealt": 4.692,
+        "damageTaken": 0,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 0,
+        "abilities": {
+          "rupture": 1
+        }
+      },
+      "playerMetrics": {
+        "damageDealt": 0,
+        "damageTaken": 4.692,
+        "blocks": 1,
+        "dodges": 0,
+        "attacks": 6,
+        "abilities": {}
+      },
+      "enemyEvents": [
+        {
+          "tick": 25,
+          "type": "swap",
+          "actor": "opponent",
+          "x": 0.0098,
+          "z": -4.9363
+        },
+        {
+          "tick": 127,
+          "type": "ability-start",
+          "actor": "opponent",
+          "action": "rupture",
+          "x": 0.6789692802899255,
+          "z": 1.5363388240805251
+        },
+        {
+          "tick": 165,
+          "type": "hit",
+          "actor": "opponent",
+          "target": "player",
+          "value": 4.692,
+          "action": "rupture",
+          "x": 0.7893022343903483,
+          "z": 1.553864464979204
+        },
+        {
+          "tick": 165,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "rupture",
+          "x": 0.7893022343903483,
+          "z": 1.553864464979204
+        }
+      ],
+      "samples": [
+        {
+          "time": 0,
+          "player": {
+            "x": 0,
+            "z": 6,
+            "hp": 138,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -5,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "warhammer",
+            "action": null,
+            "preferredRange": 2.5
+          },
+          "distance": 11
+        },
+        {
+          "time": 1.7833,
+          "player": {
+            "x": 0,
+            "z": 6,
+            "hp": 138,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 0.6155289328542681,
+            "z": 0.3115781678698696,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 5.721627286658526
+        },
+        {
+          "time": 3.5,
+          "player": {
+            "x": -0.22723025335257752,
+            "z": 7.279986879605148,
+            "hp": 133.308,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 0.7768189943155827,
+            "z": 2.873827391841089,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 4.519110125163608
+        },
+        {
+          "time": 5.2833,
+          "player": {
+            "x": -0.22723025335257752,
+            "z": 7.279986879605148,
+            "hp": 133.308,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 1.7565539758979216,
+            "z": 3.2691638511076238,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 4.474606265823738
+        },
+        {
+          "time": 6.7333,
+          "player": {
+            "x": -0.22723025335257752,
+            "z": 7.279986879605148,
+            "hp": 133.308,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 2.4883973774204535,
+            "z": 3.7039322931745695,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 4.490300639617478
+        },
+        {
+          "time": 8.45,
+          "player": {
+            "x": -0.22723025335257752,
+            "z": 7.279986879605148,
+            "hp": 133.308,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 3.22997556995959,
+            "z": 4.385455896975063,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 4.5089446341853705
+        },
+        {
+          "time": 10.2,
+          "player": {
+            "x": -0.22723025335257752,
+            "z": 7.279986879605148,
+            "hp": 133.308,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 3.811003223706055,
+            "z": 5.231894230599258,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 4.527914874878835
+        },
+        {
+          "time": 11.9667,
+          "player": {
+            "x": -0.22723025335257752,
+            "z": 7.279986879605148,
+            "hp": 133.308,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 4.189179811383256,
+            "z": 6.196894799378882,
+            "hp": 153,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "halberd",
+            "action": null,
+            "preferredRange": 3.8
+          },
+          "distance": 4.547281200250192
+        }
+      ],
+      "consoleErrors": [],
+      "passed": true,
+      "traceRetention": {
+        "truncated": true,
+        "originalObservationCount": 49,
+        "retainedObservationIndices": [
+          0,
+          7,
+          14,
+          21,
+          27,
+          34,
+          41,
+          48
+        ],
+        "originalEnemyEventCount": 4,
+        "retainedEnemyEventIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "method": "Evenly spaced deterministic samples, including first and last. Summary metrics and action sets remain exact."
+      }
+    },
+    {
+      "selectedOpponentId": "distance",
+      "label": "The Distant Measure",
+      "aiStyle": "distance",
+      "build": {
+        "weapons": [
+          "recurve",
+          "chakram"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "blink",
+          "tether",
+          "volley",
+          "haste"
+        ],
+        "armor": "light",
+        "charm": "flow",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "observedSimulationSeconds": 12.016666666666843,
+      "wallSeconds": 25.493,
+      "result": "running",
+      "sufficientDuration": true,
+      "distance": {
+        "initial": 11,
+        "minimum": 4.455449929543336,
+        "maximum": 11,
+        "mean": 8.119450293886805,
+        "meanAfterFourSeconds": 8.098450340748508,
+        "final": 8.366301728467128
+      },
+      "sampledEnemyTravel": 42.93508630544894,
+      "weaponActions": [
+        "recurve"
+      ],
+      "firedAbilities": [
+        "blink",
+        "tether",
+        "volley",
+        "haste"
+      ],
+      "eventsByType": {
+        "ability-start": 5,
+        "ability-fired": 5,
+        "hit": 6,
+        "projectile-fired": 15,
+        "attack-start": 11
+      },
+      "enemyMetrics": {
+        "damageDealt": 44.5004,
+        "damageTaken": 0,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 11,
+        "abilities": {
+          "blink": 2,
+          "tether": 1,
+          "volley": 1,
+          "haste": 1
+        }
+      },
+      "playerMetrics": {
+        "damageDealt": 0,
+        "damageTaken": 44.5004,
+        "blocks": 4,
+        "dodges": 0,
+        "attacks": 6,
+        "abilities": {}
+      },
+      "enemyEvents": [
+        {
+          "tick": 25,
+          "type": "ability-start",
+          "actor": "opponent",
+          "action": "blink",
+          "x": 0.05184420260975742,
+          "z": -4.91061344377628
+        },
+        {
+          "tick": 121,
+          "type": "projectile-fired",
+          "actor": "opponent",
+          "value": 10,
+          "action": "volley",
+          "x": 2.0894239399239694,
+          "z": -1.4036984941151853
+        },
+        {
+          "tick": 139,
+          "type": "hit",
+          "actor": "opponent",
+          "target": "player",
+          "value": 1.5640000000000003,
+          "action": "volley",
+          "x": 2.514567165620106,
+          "z": -1.71842431984687
+        },
+        {
+          "tick": 246,
+          "type": "projectile-fired",
+          "actor": "opponent",
+          "value": 19,
+          "action": "recurve",
+          "x": 7.07114266753413,
+          "z": 0.5054840959961485
+        },
+        {
+          "tick": 378,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "recurve",
+          "x": 9.289876396030996,
+          "z": 8.077651930977957
+        },
+        {
+          "tick": 505,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "recurve",
+          "x": 4.163421193495768,
+          "z": 12.736794100775528
+        },
+        {
+          "tick": 607,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "recurve",
+          "x": 0.518412142319421,
+          "z": 13.389968216941211
+        },
+        {
+          "tick": 709,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "recurve",
+          "x": -4.477735297431897,
+          "z": 12.629722348734848
+        }
+      ],
+      "samples": [
+        {
+          "time": 0,
+          "player": {
+            "x": 0,
+            "z": 6,
+            "hp": 138,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -5,
+            "hp": 120,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": null,
+            "preferredRange": 9
+          },
+          "distance": 11
+        },
+        {
+          "time": 1.7667,
+          "player": {
+            "x": 0,
+            "z": 6,
+            "hp": 135.9668,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 1.7452686906967367,
+            "z": -1.1282836113703198,
+            "hp": 120,
+            "state": "windup",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": "volley",
+            "preferredRange": 9.5
+          },
+          "distance": 7.338827566229974
+        },
+        {
+          "time": 3.4,
+          "player": {
+            "x": -0.08838610664660379,
+            "z": 6.156805281007545,
+            "hp": 134.4028,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 5.091614441410467,
+            "z": -1.153390551250666,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": "recurve",
+            "preferredRange": 9.5
+          },
+          "distance": 8.959429043406553
+        },
+        {
+          "time": 5.25,
+          "player": {
+            "x": -0.08838610664660379,
+            "z": 6.156805281007545,
+            "hp": 134.4028,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 9.067144447783686,
+            "z": 4.215116390870513,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": "recurve",
+            "preferredRange": 9.5
+          },
+          "distance": 9.359161045691446
+        },
+        {
+          "time": 6.8,
+          "player": {
+            "x": -0.08838610664660379,
+            "z": 6.156805281007545,
+            "hp": 134.4028,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 8.842145239666298,
+            "z": 9.859259472656577,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": "recurve",
+            "preferredRange": 9.5
+          },
+          "distance": 9.667603486321562
+        },
+        {
+          "time": 8.6,
+          "player": {
+            "x": -0.08838610664660379,
+            "z": 6.156805281007545,
+            "hp": 134.4028,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 3.7918669769622633,
+            "z": 12.852305039525909,
+            "hp": 120,
+            "state": "windup",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": "recurve",
+            "preferredRange": 9.5
+          },
+          "distance": 7.738609759457806
+        },
+        {
+          "time": 10.1,
+          "player": {
+            "x": -0.10531169687793605,
+            "z": 5.860024332401797,
+            "hp": 113.95120000000001,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 0.5723888918638427,
+            "z": 13.387769454112618,
+            "hp": 120,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": null,
+            "preferredRange": 9.5
+          },
+          "distance": 7.558189247790904
+        },
+        {
+          "time": 11.8333,
+          "player": {
+            "x": 0.05616870992309029,
+            "z": 5.614303891937102,
+            "hp": 93.49960000000002,
+            "guarding": false
+          },
+          "enemy": {
+            "x": -4.531764742803074,
+            "z": 12.61043648395594,
+            "hp": 120,
+            "state": "windup",
+            "guarding": false,
+            "weapon": "recurve",
+            "action": "recurve",
+            "preferredRange": 9.5
+          },
+          "distance": 8.366301728467128
+        }
+      ],
+      "consoleErrors": [],
+      "passed": true,
+      "traceRetention": {
+        "truncated": true,
+        "originalObservationCount": 47,
+        "retainedObservationIndices": [
+          0,
+          7,
+          13,
+          20,
+          26,
+          33,
+          39,
+          46
+        ],
+        "originalEnemyEventCount": 42,
+        "retainedEnemyEventIndices": [
+          0,
+          6,
+          12,
+          18,
+          23,
+          29,
+          35,
+          41
+        ],
+        "method": "Evenly spaced deterministic samples, including first and last. Summary metrics and action sets remain exact."
+      }
+    },
+    {
+      "selectedOpponentId": "conduit",
+      "label": "The Fourth Measure",
+      "aiStyle": "conduit",
+      "build": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "orbit"
+        ],
+        "armor": "balanced",
+        "charm": "focus",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "observedSimulationSeconds": 12.000000000000176,
+      "wallSeconds": 29.937,
+      "result": "running",
+      "sufficientDuration": true,
+      "distance": {
+        "initial": 11,
+        "minimum": 6.269957250895493,
+        "maximum": 15.071079985326582,
+        "mean": 10.38139022922277,
+        "meanAfterFourSeconds": 11.501870366253895,
+        "final": 11.182248691704752
+      },
+      "sampledEnemyTravel": 32.719449501358675,
+      "weaponActions": [
+        "scepter"
+      ],
+      "firedAbilities": [
+        "bolt",
+        "ember"
+      ],
+      "eventsByType": {
+        "ability-start": 3,
+        "projectile-fired": 11,
+        "ability-fired": 3,
+        "attack-start": 7,
+        "hit": 10,
+        "burn": 242
+      },
+      "enemyMetrics": {
+        "damageDealt": 89.54359999999988,
+        "damageTaken": 0,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 7,
+        "abilities": {
+          "bolt": 2,
+          "ember": 1
+        }
+      },
+      "playerMetrics": {
+        "damageDealt": 0,
+        "damageTaken": 89.54359999999988,
+        "blocks": 9,
+        "dodges": 0,
+        "attacks": 5,
+        "abilities": {}
+      },
+      "enemyEvents": [
+        {
+          "tick": 25,
+          "type": "ability-start",
+          "actor": "opponent",
+          "action": "bolt",
+          "x": 0.030044255102278886,
+          "z": -4.9116345438168265
+        },
+        {
+          "tick": 205,
+          "type": "burn",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0.046000000000000006,
+          "action": "ember-burn",
+          "x": 2.5364784944615493,
+          "z": 0.5756887280618848
+        },
+        {
+          "tick": 243,
+          "type": "burn",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0.046000000000000006,
+          "action": "ember-burn",
+          "x": 3.187310765471608,
+          "z": 1.4737555700464873
+        },
+        {
+          "tick": 280,
+          "type": "burn",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0.046000000000000006,
+          "action": "ember-burn",
+          "x": 4.943440516936239,
+          "z": 0.7254629531658888
+        },
+        {
+          "tick": 317,
+          "type": "burn",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0.046000000000000006,
+          "action": "ember-burn",
+          "x": 4.913271972352812,
+          "z": 2.167607893781041
+        },
+        {
+          "tick": 355,
+          "type": "burn",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0.046000000000000006,
+          "action": "ember-burn",
+          "x": 6.96012917006381,
+          "z": 1.798071684601493
+        },
+        {
+          "tick": 394,
+          "type": "burn",
+          "actor": "opponent",
+          "target": "player",
+          "value": 0.046000000000000006,
+          "action": "ember-burn",
+          "x": 9.294292975046673,
+          "z": 1.6280800205707708
+        },
+        {
+          "tick": 705,
+          "type": "attack-start",
+          "actor": "opponent",
+          "action": "scepter",
+          "x": 9.833537467192121,
+          "z": 4.812049917569675
+        }
+      ],
+      "samples": [
+        {
+          "time": 0,
+          "player": {
+            "x": 0,
+            "z": 6,
+            "hp": 138,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -5,
+            "hp": 120,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": null,
+            "preferredRange": 2.5
+          },
+          "distance": 11
+        },
+        {
+          "time": 1.6833,
+          "player": {
+            "x": -0.03153328155182995,
+            "z": 6.177216399225842,
+            "hp": 133.9336,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 1.0862392679873858,
+            "z": -1.139726558685409,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": "scepter",
+            "preferredRange": 6.5
+          },
+          "distance": 7.401828809276155
+        },
+        {
+          "time": 3.4333,
+          "player": {
+            "x": -0.3328586550078871,
+            "z": 6.686134784406196,
+            "hp": 125.54319999999986,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 2.5251899445968387,
+            "z": 0.7245947826278305,
+            "hp": 120,
+            "state": "active",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": "scepter",
+            "preferredRange": 6.5
+          },
+          "distance": 6.611232940269622
+        },
+        {
+          "time": 5.1667,
+          "player": {
+            "x": -0.8585029629545096,
+            "z": 6.955620467477961,
+            "hp": 112.00079999999919,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 4.6948424749817494,
+            "z": 2.145001328235457,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": "scepter",
+            "preferredRange": 6.5
+          },
+          "distance": 7.347224105462807
+        },
+        {
+          "time": 6.6667,
+          "player": {
+            "x": -1.1057131484813163,
+            "z": 7.125582593176016,
+            "hp": 82.1007999999986,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 9.481629645975593,
+            "z": 1.7198939286794543,
+            "hp": 120,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": null,
+            "preferredRange": 6.5
+          },
+          "distance": 11.88752696673304
+        },
+        {
+          "time": 8.45,
+          "player": {
+            "x": -1.3617401060161,
+            "z": 7.281948180871909,
+            "hp": 76.75559999999844,
+            "guarding": true
+          },
+          "enemy": {
+            "x": 12.658735800722324,
+            "z": 2.184159853475452,
+            "hp": 120,
+            "state": "idle",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": null,
+            "preferredRange": 6.5
+          },
+          "distance": 14.91848485880427
+        },
+        {
+          "time": 10.15,
+          "player": {
+            "x": -1.5076924913637428,
+            "z": 7.387294757519341,
+            "hp": 52.835599999998436,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 10.56093646609614,
+            "z": 4.183418128320803,
+            "hp": 120,
+            "state": "recover",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": "scepter",
+            "preferredRange": 6.5
+          },
+          "distance": 12.486658094460816
+        },
+        {
+          "time": 11.9167,
+          "player": {
+            "x": -1.807683926689617,
+            "z": 7.3895616344727415,
+            "hp": 48.45639999999844,
+            "guarding": false
+          },
+          "enemy": {
+            "x": 9.129181476292578,
+            "z": 5.059827538018013,
+            "hp": 120,
+            "state": "windup",
+            "guarding": false,
+            "weapon": "scepter",
+            "action": "scepter",
+            "preferredRange": 6.5
+          },
+          "distance": 11.182248691704752
+        }
+      ],
+      "consoleErrors": [],
+      "passed": true,
+      "traceRetention": {
+        "truncated": true,
+        "originalObservationCount": 49,
+        "retainedObservationIndices": [
+          0,
+          7,
+          14,
+          21,
+          27,
+          34,
+          41,
+          48
+        ],
+        "originalEnemyEventCount": 276,
+        "retainedEnemyEventIndices": [
+          0,
+          39,
+          79,
+          118,
+          157,
+          196,
+          236,
+          275
+        ],
+        "method": "Evenly spaced deterministic samples, including first and last. Summary metrics and action sets remain exact."
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": true,
+  "browserVersion": "158.0.8127.0",
+  "renderStats": {
+    "calls": 124,
+    "triangles": 21800,
+    "geometries": 71,
+    "textures": 5,
+    "programs": 21
+  },
+  "distinctEvidence": {
+    "styles": [
+      "edge",
+      "bulwark",
+      "distance",
+      "conduit"
+    ],
+    "weaponSignatures": [
+      "longsword",
+      "",
+      "recurve",
+      "scepter"
+    ],
+    "rangeByStyle": {
+      "edge": 2.74084691395492,
+      "bulwark": 4.503834368402435,
+      "distance": 8.098450340748508,
+      "conduit": 11.501870366253895
+    }
+  },
+  "finishedAt": "2026-12-10T03:36:17.047Z",
+  "traceReduction": {
+    "fullTraceScratchPath": "/workspace/scratch/6d65b3c0507f/phase2-baselines-full.json",
+    "fullTraceCommitted": false,
+    "fullTraceBytes": 204249,
+    "fullTraceSha256": "07f59de0b104d07cc28478697aaa725d90e3e2b69be0c1e0e5cab947951a4fb7",
+    "note": "Detailed observation/event traces are truncated in this committed evidence record. Complete raw JSON is retained in scratch only; all summaries, metrics, used weapons/abilities, errors and renderer statistics are preserved unchanged."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "mode": "catalogue",
+  "startedAt": "2026-12-10T03:36:50.844Z",
+  "evidenceLevel": "actual browser DOM/keyboard interactions; read-only observation",
+  "checks": [
+    {
+      "label": "Twelve weapon choices are available",
+      "passed": true
+    },
+    {
+      "label": "Sixteen ability choices are available",
+      "passed": true
+    },
+    {
+      "label": "Weapon deals damage through UI: longsword",
+      "passed": true,
+      "details": {
+        "damage": 29.700000000000003,
+        "attacks": 3
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: recurve",
+      "passed": true,
+      "details": {
+        "damage": 20.520000000000003,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: rapier",
+      "passed": true,
+      "details": {
+        "damage": 18.36,
+        "attacks": 3
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: greatblade",
+      "passed": true,
+      "details": {
+        "damage": 5.508,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: twin-knives",
+      "passed": true,
+      "details": {
+        "damage": 1.782,
+        "attacks": 3
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: warhammer",
+      "passed": true,
+      "details": {
+        "damage": 4.86,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: halberd",
+      "passed": true,
+      "details": {
+        "damage": 32.400000000000006,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: repeater",
+      "passed": true,
+      "details": {
+        "damage": 8.64,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: chakram",
+      "passed": true,
+      "details": {
+        "damage": 15.120000000000001,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: scepter",
+      "passed": true,
+      "details": {
+        "damage": 30.240000000000002,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: pike",
+      "passed": true,
+      "details": {
+        "damage": 4.05,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: chain-lash",
+      "passed": true,
+      "details": {
+        "damage": 20.520000000000003,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Ability executes through UI: rush",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: mend",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: nova",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: ward",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: bolt",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: riposte",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: blink",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: tether",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: rupture",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: volley",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: siphon",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: frost",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: focus",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: haste",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: ember",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Ability executes through UI: orbit",
+      "passed": true,
+      "details": {
+        "uses": 1
+      }
+    },
+    {
+      "label": "Four autonomous opponents selectable",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "stats": {
+    "calls": 150,
+    "triangles": 24560,
+    "geometries": 85,
+    "textures": 5,
+    "programs": 20
+  },
+  "passed": true,
+  "finishedAt": "2026-12-10T03:39:42.013Z"
+}

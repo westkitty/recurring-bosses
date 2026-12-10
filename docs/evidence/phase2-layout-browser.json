@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T03:37:33.371Z",
+  "scope": "Phase 2 emulated layout, focus restoration and touch UI",
+  "evidenceLevel": "Actual Chromium browser; ordinary locator clicks/taps; read-only DOM and game snapshots",
+  "limitations": [
+    "Desktop Chromium viewport/touch emulation; no physical mobile hardware claim.",
+    "Concurrent software-rendered browser workload; no performance measurements or conclusions.",
+    "No health, combat outcome, save or gameplay state injection."
+  ],
+  "checks": [
+    {
+      "label": "800×540 opponent chooser reachable by normal click",
+      "passed": true,
+      "details": {
+        "buttonBefore": {
+          "x": 258,
+          "y": 480.703125,
+          "width": 200,
+          "height": 40
+        }
+      }
+    },
+    {
+      "label": "Opponent chooser Return restores trigger focus",
+      "passed": true,
+      "details": {
+        "activeElement": "opponents"
+      }
+    },
+    {
+      "label": "Armory Close restores trigger focus",
+      "passed": true,
+      "details": {
+        "activeElement": "armory"
+      }
+    },
+    {
+      "label": "Armory redraw preserves selected preset focus",
+      "passed": true,
+      "details": {
+        "activeElement": "preset-distance"
+      }
+    },
+    {
+      "label": "Armory Apply restores trigger focus",
+      "passed": true,
+      "details": {
+        "activeElement": "armory"
+      }
+    },
+    {
+      "label": "Touch armory applies the selected two-ability loadout",
+      "passed": true,
+      "details": {
+        "equipped": [
+          "blink",
+          "tether"
+        ]
+      }
+    },
+    {
+      "label": "360×780 touch exposes only named equipped ability buttons",
+      "passed": true,
+      "details": {
+        "buttons": [
+          {
+            "action": "skill1",
+            "hidden": false,
+            "disabled": false,
+            "label": "Use Slipstep (ability 1)",
+            "text": "1Slipstep",
+            "visible": true
+          },
+          {
+            "action": "skill2",
+            "hidden": false,
+            "disabled": false,
+            "label": "Use Binding filament (ability 2)",
+            "text": "2Binding filament",
+            "visible": true
+          },
+          {
+            "action": "skill3",
+            "hidden": true,
+            "disabled": true,
+            "label": "Ability 3 unavailable",
+            "text": "3",
+            "visible": false
+          },
+          {
+            "action": "skill4",
+            "hidden": true,
+            "disabled": true,
+            "label": "Ability 4 unavailable",
+            "text": "4",
+            "visible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "Practice hides and disables Inspect",
+      "passed": true,
+      "details": {
+        "visible": false,
+        "disabled": true
+      }
+    },
+    {
+      "label": "Named touch ability executes through an ordinary tap",
+      "passed": true,
+      "details": {
+        "ability": "blink"
+      }
+    },
+    {
+      "label": "Touch Pause opens the pause menu",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors or failed requests",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    {
+      "path": "/workspace/scratch/6d65b3c0507f/phase2-title-800x540.png",
+      "viewport": {
+        "width": 800,
+        "height": 540
+      }
+    },
+    {
+      "path": "/workspace/scratch/6d65b3c0507f/phase2-combat-800x540.png",
+      "viewport": {
+        "width": 800,
+        "height": 540
+      }
+    },
+    {
+      "path": "/workspace/scratch/6d65b3c0507f/phase2-combat-360x780.png",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      }
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "passed": true,
+  "finishedAt": "2026-12-10T03:38:12.242Z"
+}

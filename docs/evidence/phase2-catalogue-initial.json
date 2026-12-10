@@ -1,0 +1,99 @@
+{
+  "mode": "catalogue",
+  "startedAt": "2026-12-10T03:32:15.916Z",
+  "evidenceLevel": "actual browser DOM/keyboard interactions; read-only observation",
+  "checks": [
+    {
+      "label": "Twelve weapon choices are available",
+      "passed": true
+    },
+    {
+      "label": "Sixteen ability choices are available",
+      "passed": true
+    },
+    {
+      "label": "Weapon deals damage through UI: longsword",
+      "passed": true,
+      "details": {
+        "damage": 29.700000000000003,
+        "attacks": 3
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: recurve",
+      "passed": true,
+      "details": {
+        "damage": 20.520000000000003,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: rapier",
+      "passed": true,
+      "details": {
+        "damage": 18.36,
+        "attacks": 3
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: greatblade",
+      "passed": true,
+      "details": {
+        "damage": 5.508,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: twin-knives",
+      "passed": true,
+      "details": {
+        "damage": 11.88,
+        "attacks": 3
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: warhammer",
+      "passed": true,
+      "details": {
+        "damage": 4.86,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: halberd",
+      "passed": true,
+      "details": {
+        "damage": 32.400000000000006,
+        "attacks": 2
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: repeater",
+      "passed": true,
+      "details": {
+        "damage": 8.64,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: chakram",
+      "passed": true,
+      "details": {
+        "damage": 15.120000000000001,
+        "attacks": 1
+      }
+    },
+    {
+      "label": "Weapon deals damage through UI: scepter",
+      "passed": true,
+      "details": {
+        "damage": 30.240000000000002,
+        "attacks": 1
+      }
+    }
+  ],
+  "errors": [],
+  "passed": false,
+  "failure": "Error: Weapon deals damage through UI: pike: {\"damage\":0,\"attacks\":4}",
+  "finishedAt": "2026-12-10T03:33:41.926Z"
+}

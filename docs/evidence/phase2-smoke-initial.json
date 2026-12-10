@@ -1,0 +1,15 @@
+{
+  "mode": "smoke",
+  "startedAt": "2026-12-10T03:40:03.088Z",
+  "evidenceLevel": "actual browser DOM/keyboard interactions; read-only observation",
+  "checks": [
+    {
+      "label": "Movement changes authoritative position",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": false,
+  "failure": "Error: Normal input defeats autonomous opponent: {\"seconds\":7.1,\"result\":\"defeat\",\"actors\":[{\"id\":\"player\",\"hp\":0,\"metrics\":{\"damageDealt\":56.94,\"damageTaken\":170,\"blocks\":0,\"dodges\":0,\"attacks\":4,\"abilities\":{\"rush\":1,\"nova\":1,\"mend\":1}}},{\"id\":\"opponent\",\"hp\":63.1,\"metrics\":{\"damageDealt\":170,\"damageTaken\":56.94,\"blocks\":1,\"dodges\":0,\"attacks\":7,\"abilities\":{\"haste\":1,\"riposte\":1,\"rush\":1}}}]}",
+  "finishedAt": "2026-12-10T03:40:26.366Z"
+}

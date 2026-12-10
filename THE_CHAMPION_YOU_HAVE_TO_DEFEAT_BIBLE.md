@@ -19,3 +19,17 @@ Actual Chromium browser keyboard play won in 6.6 simulation seconds; idle lost i
 Repairs discovered during validation: camera-relative movement under lock; retained short input pulses; Escape with a focused pause button; non-AI actors no longer mirror player input; corrected radial obstacle ejection; buffered tactical actions during recovery; allowed recovery turning while preserving committed attack direction; accounted for shooter displacement in projectile lead. Aim experiments are recorded separately as CPU fixtures.
 
 Pages preflight: original main workflow 48461075239 failed because configure-pages could not find the Pages site. Logged-out browser cannot inspect private repository settings. This is a configuration/access blocker, not proven subscription ineligibility. No settings or visibility were changed.
+
+## Phase 1 remote gate verified
+
+Checkpoint `17d59277c7a20eecbeeeb2439271fe75e8f2e4ed` read back from the exact development branch, reconstructed locally with identical SHA and tree. GitHub Validate game run 48464421946 succeeded; Pages run 48464421955 correctly skipped this development branch. Ranged browser victory also passed: 11.5 simulation seconds, 14 attacks, 122.36 damage and no console errors.
+
+## Phase 2 — complete combat catalogue
+
+Expanded to twelve mechanically distinct weapons, sixteen functional abilities, four combinable combat styles and four selectable baseline opponents. The armory edits a draft, previews modular equipment, and applies or cancels without silently changing the active build. Every ability declares its exact inherited autonomous treatment. Armor and talismans have visible numerical tradeoffs.
+
+Mechanical corrections include time-separated interruptible repeater rounds, finite projectile reach, attributed lethal burning, damage-gated statuses, halberd spacing rewards, warhammer guard pressure, true chain pull, and projectile action identity retained after a weapon switch. Presentation includes twelve silhouettes, two independently held knives, a linked chain, ability-family emitters, status visuals and collision-aware movement telegraphs.
+
+Keyboard focus returns after armory/opponent menu changes; touch controls expose only equipped, named abilities and valid interactions. Phase-specific evidence and remote checkpoint are recorded at gate completion.
+
+Phase 2 acceptance passed: 60 fixtures, production build, all 28 catalogue items through browser UI, four distinct opponents, focused melee-approach regression, responsive layout/touch controls, current-opponent victory/defeat/pause/restart. Browser evidence remains distinct from CPU fixtures. The pike required normal spacing, not a weapon buff; the defender required a real approach-threshold correction.

@@ -1,0 +1,456 @@
+{
+  "phase": 2,
+  "scenario": "Bulwark melee approach correction: selected through UI against stationary guard/attack player",
+  "startedAt": "2026-12-10T03:40:28.535Z",
+  "evidenceLevel": "actual rendered Chromium gameplay, normal DOM/keyboard input, read-only __CHAMPION__ snapshots",
+  "inputProtocol": "Stationary player: guard first4simulationseconds; afterward repeat0.35sattack and1.15sguard; observe8simulationseconds.",
+  "performanceClaim": false,
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": true,
+  "observation": {
+    "label": "The Guarded Measure",
+    "aiStyle": "bulwark",
+    "observedSimulationSeconds": 8.016666666666644,
+    "result": "running",
+    "build": {
+      "weapons": [
+        "warhammer",
+        "halberd"
+      ],
+      "activeWeapon": 1,
+      "abilities": [
+        "ward",
+        "riposte",
+        "rupture",
+        "mend"
+      ],
+      "armor": "heavy",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 0,
+        "vitality": 0,
+        "haste": 0
+      }
+    },
+    "enemyMetrics": {
+      "damageDealt": 73.968,
+      "damageTaken": 0,
+      "blocks": 0,
+      "dodges": 0,
+      "attacks": 5,
+      "abilities": {
+        "rupture": 1
+      }
+    },
+    "playerMetrics": {
+      "damageDealt": 0,
+      "damageTaken": 73.968,
+      "blocks": 5,
+      "dodges": 0,
+      "attacks": 3,
+      "abilities": {}
+    },
+    "weaponActions": [
+      "halberd"
+    ],
+    "firedAbilities": [
+      "rupture"
+    ],
+    "halberdAttackStarts": [
+      {
+        "tick": 212,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.6688695683698346,
+        "z": 3.6264297125245015
+      },
+      {
+        "tick": 269,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.7764787116820504,
+        "z": 4.126643180933004
+      },
+      {
+        "tick": 326,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.8550018215238278,
+        "z": 4.633415447377326
+      },
+      {
+        "tick": 383,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.8966550172253704,
+        "z": 5.1422391261646565
+      },
+      {
+        "tick": 440,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.9088729594083713,
+        "z": 5.653937274008292
+      }
+    ],
+    "halberdHits": [
+      {
+        "tick": 236,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "halberd",
+        "x": 0.7646776688318954,
+        "z": 3.650475707036353
+      },
+      {
+        "tick": 293,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "halberd",
+        "x": 0.8706334067733672,
+        "z": 4.156513094777364
+      },
+      {
+        "tick": 350,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 27.6,
+        "action": "halberd",
+        "x": 0.9470393889641037,
+        "z": 4.669280372027831
+      },
+      {
+        "tick": 407,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "halberd",
+        "x": 0.9862601196051036,
+        "z": 5.183811663545761
+      },
+      {
+        "tick": 464,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 27.6,
+        "action": "halberd",
+        "x": 0.9957516875143052,
+        "z": 5.70094190643954
+      }
+    ],
+    "enemyEvents": [
+      {
+        "tick": 25,
+        "type": "swap",
+        "actor": "opponent",
+        "x": 0.0098,
+        "z": -4.9363
+      },
+      {
+        "tick": 127,
+        "type": "ability-start",
+        "actor": "opponent",
+        "action": "rupture",
+        "x": 0.6695267481086065,
+        "z": 1.5993350825885093
+      },
+      {
+        "tick": 165,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "rupture",
+        "x": 0.6819614339572154,
+        "z": 2.2399339523182142
+      },
+      {
+        "tick": 165,
+        "type": "ability-fired",
+        "actor": "opponent",
+        "action": "rupture",
+        "x": 0.6819614339572154,
+        "z": 2.2399339523182142
+      },
+      {
+        "tick": 212,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.6688695683698346,
+        "z": 3.6264297125245015
+      },
+      {
+        "tick": 236,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "halberd",
+        "x": 0.7646776688318954,
+        "z": 3.650475707036353
+      },
+      {
+        "tick": 269,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.7764787116820504,
+        "z": 4.126643180933004
+      },
+      {
+        "tick": 293,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "halberd",
+        "x": 0.8706334067733672,
+        "z": 4.156513094777364
+      },
+      {
+        "tick": 326,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.8550018215238278,
+        "z": 4.633415447377326
+      },
+      {
+        "tick": 350,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 27.6,
+        "action": "halberd",
+        "x": 0.9470393889641037,
+        "z": 4.669280372027831
+      },
+      {
+        "tick": 383,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.8966550172253704,
+        "z": 5.1422391261646565
+      },
+      {
+        "tick": 407,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 4.692,
+        "action": "halberd",
+        "x": 0.9862601196051036,
+        "z": 5.183811663545761
+      },
+      {
+        "tick": 440,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "halberd",
+        "x": 0.9088729594083713,
+        "z": 5.653937274008292
+      },
+      {
+        "tick": 464,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 27.6,
+        "action": "halberd",
+        "x": 0.9957516875143052,
+        "z": 5.70094190643954
+      }
+    ],
+    "originalSampleCount": 33,
+    "retainedSampleIndices": [
+      0,
+      5,
+      9,
+      14,
+      18,
+      23,
+      27,
+      32
+    ],
+    "sampleTruncated": true,
+    "samples": [
+      {
+        "time": 0.03333333333333333,
+        "distance": 11,
+        "player": {
+          "x": 0,
+          "z": 6,
+          "hp": 138,
+          "guarding": false
+        },
+        "enemy": {
+          "x": 0,
+          "z": -5,
+          "hp": 153,
+          "state": "idle",
+          "guarding": false,
+          "weapon": "warhammer",
+          "action": null,
+          "preferredRange": 2.5
+        }
+      },
+      {
+        "time": 1.2833333333333337,
+        "distance": 7.628684474556415,
+        "player": {
+          "x": 0,
+          "z": 6,
+          "hp": 138,
+          "guarding": true
+        },
+        "enemy": {
+          "x": 0.4551762763359714,
+          "z": -1.6150929981057363,
+          "hp": 153,
+          "state": "idle",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": null,
+          "preferredRange": 3.8
+        }
+      },
+      {
+        "time": 2.28333333333333,
+        "distance": 4.260374734235466,
+        "player": {
+          "x": 0,
+          "z": 6,
+          "hp": 138,
+          "guarding": true
+        },
+        "enemy": {
+          "x": 0.6702743477991036,
+          "z": 1.7926819498884554,
+          "hp": 153,
+          "state": "windup",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": "rupture",
+          "preferredRange": 3.8
+        }
+      },
+      {
+        "time": 3.4666666666666592,
+        "distance": 3.9519967170961596,
+        "player": {
+          "x": -0.2319955345316932,
+          "z": 7.279131764892638,
+          "hp": 133.308,
+          "guarding": true
+        },
+        "enemy": {
+          "x": 0.6678681085722469,
+          "z": 3.430947325997001,
+          "hp": 153,
+          "state": "idle",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": null,
+          "preferredRange": 3.8
+        }
+      },
+      {
+        "time": 4.499999999999989,
+        "distance": 3.7595627849886673,
+        "player": {
+          "x": -0.3511817327335211,
+          "z": 7.713061079595153,
+          "hp": 128.61599999999999,
+          "guarding": false
+        },
+        "enemy": {
+          "x": 0.7804163558503087,
+          "z": 4.127841686003574,
+          "hp": 153,
+          "state": "windup",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": "halberd",
+          "preferredRange": 3.8
+        }
+      },
+      {
+        "time": 5.699999999999985,
+        "distance": 3.7576946308301724,
+        "player": {
+          "x": -0.4973875524568968,
+          "z": 8.138647567020467,
+          "hp": 123.92399999999998,
+          "guarding": false
+        },
+        "enemy": {
+          "x": 0.9164565188346852,
+          "z": 4.657079833851464,
+          "hp": 153,
+          "state": "windup",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": "halberd",
+          "preferredRange": 3.8
+        }
+      },
+      {
+        "time": 6.766666666666648,
+        "distance": 3.7553662587415455,
+        "player": {
+          "x": -0.6703478769910085,
+          "z": 8.554080745927802,
+          "hp": 96.32399999999998,
+          "guarding": true
+        },
+        "enemy": {
+          "x": 0.9825485055413135,
+          "z": 5.182032512894052,
+          "hp": 153,
+          "state": "windup",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": "halberd",
+          "preferredRange": 3.8
+        }
+      },
+      {
+        "time": 8.016666666666644,
+        "distance": 3.8022982746793823,
+        "player": {
+          "x": -1.0924308296153273,
+          "z": 9.34846106291753,
+          "hp": 64.03199999999998,
+          "guarding": false
+        },
+        "enemy": {
+          "x": 0.8564158607029769,
+          "z": 6.08357687702897,
+          "hp": 153,
+          "state": "recover",
+          "guarding": false,
+          "weapon": "halberd",
+          "action": "halberd",
+          "preferredRange": 3.8
+        }
+      }
+    ]
+  },
+  "browserVersion": "158.0.8127.0",
+  "finishedAt": "2026-12-10T03:40:54.704Z"
+}

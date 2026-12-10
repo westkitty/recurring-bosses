@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Actor, Quality, ViewState, World } from './types';
 import { abilityById, buildStyle, weaponById } from './data';
+import { angleDelta, dist, lineOfSight } from './combat';
 
 const GOLD = 0xd8b875;
 const PALE = 0xb9d6df;
@@ -13,8 +14,9 @@ const clamp = THREE.MathUtils.clamp;
 type Rig = {
   root: THREE.Group; torso: THREE.Group; head: THREE.Group;
   leftArm: THREE.Group; rightArm: THREE.Group; leftLeg: THREE.Group; rightLeg: THREE.Group;
-  cloak: THREE.Mesh; weapon: THREE.Group; shield: THREE.Group; glow: THREE.Mesh;
-  telegraph: THREE.Mesh; warning: THREE.Mesh; ring: THREE.Mesh;
+  cloak: THREE.Mesh; weapon: THREE.Group; offhand: THREE.Group | null; shield: THREE.Group; glow: THREE.Mesh;
+  telegraph: THREE.Mesh; telegraphPath: THREE.Mesh; warning: THREE.Mesh; ring: THREE.Mesh;
+  statuses: Record<string, THREE.Mesh | THREE.InstancedMesh>;
   key: string; phase: number;
 };
 
@@ -341,21 +343,71 @@ export class GameView {
     const cloak = this.mesh(cloakGeo, cloakMat, torso, 0, 1.7, -.22); cloak.rotation.x = .13;
     if (light) cloak.scale.y = .7;
     const weapon = this.makeWeapon(build.weapons[build.activeWeapon], trim, plate, energy); weapon.position.set(.01, -.67, .1); rightArm.add(weapon);
+    let offhand: THREE.Group | null = null;
+    if (build.weapons[build.activeWeapon] === 'twin-knives') {
+      offhand = this.makeWeapon('twin-knives', trim, plate, energy);
+      offhand.position.set(-.01, -.67, .1); offhand.rotation.x = .25; leftArm.add(offhand);
+    }
     const shield = new THREE.Group(); leftArm.add(shield); shield.position.set(-.1, -.45, .15);
     const shieldBody = this.mesh(this.geo('shield', () => new THREE.CylinderGeometry(.37, .37, .075, 6)), plate, shield); shieldBody.rotation.x = Math.PI / 2;
     this.ring(shield, .3, .025, trim, 0, true).position.z = .06;
     this.box(shield, energy, 0, 0, .06, .035, .45, .025); shield.visible = heavy;
+    // Small, cached emitters encode the selected ability families in the silhouette.
+    const families = [...new Set(build.abilities.map(id => abilityById(id).style))];
+    const familyColors = { edge: 0xe8bc7c, bulwark: 0x8cbbe0, distance: 0x89ddc9, conduit: 0xbb9ee8 };
+    for (let i = 0; i < families.length; i++) {
+      const family = families[i];
+      const g = family === 'bulwark'
+        ? this.geo('family-bulwark', () => new THREE.TorusGeometry(.1, .024, 4, 6))
+        : family === 'edge'
+          ? this.geo('family-edge', () => new THREE.ConeGeometry(.065, .25, 4))
+          : family === 'distance'
+            ? this.geo('family-distance', () => new THREE.OctahedronGeometry(.095))
+            : this.geo('family-conduit', () => new THREE.IcosahedronGeometry(.09, 0));
+      const emitter = this.mesh(g, this.basic('family-' + family, familyColors[family]), torso, (i - (families.length - 1) / 2) * .17, 1.65, -.31);
+      emitter.castShadow = false;
+    }
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, wireframe: false }); this.materials.set('actor-flash-' + slot, glowMat);
     const glow = this.mesh(this.geo('flash', () => new THREE.IcosahedronGeometry(.55, 1)), glowMat, root, 0, 1.25, 0); glow.scale.set(.75, 1.4, .6); glow.visible = false;
     const warningMat = new THREE.MeshBasicMaterial({ color: enemy ? 0xf2a56f : CYAN, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide }); this.materials.set('telegraph-' + slot, warningMat);
     const sector = this.sectorGeometry(1.7);
     const telegraph = this.mesh(sector, warningMat, this.scene); telegraph.visible = false; telegraph.castShadow = false;
+    const telegraphPath = this.mesh(this.geo('telegraph-path', () => new THREE.PlaneGeometry(1, 1)), warningMat, this.scene);
+    telegraphPath.rotation.x = -Math.PI / 2; telegraphPath.visible = false; telegraphPath.castShadow = false;
     const warning = this.mesh(this.geo('warning-ring', () => new THREE.RingGeometry(.8, 1, 48)), this.basic('warning-ring-material-' + slot, enemy ? 0xf9bc80 : CYAN, .8), this.scene); warning.rotation.x = -Math.PI / 2; warning.visible = false; warning.castShadow = false;
     const ring = this.mesh(this.geo('actor-ring', () => new THREE.RingGeometry(.63, .65, 48)), this.basic('actor-ring-' + slot, enemy ? 0xdba277 : 0x8acbd3, .55), root, 0, .035, 0); ring.rotation.x = -Math.PI / 2; ring.castShadow = false;
-    return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, cloak, weapon, shield, glow, telegraph, warning, ring, key: this.rigKey(actor), phase: slot * 1.7 };
+    const statuses = this.makeStatusVisuals(root);
+    return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, cloak, weapon, offhand, shield, glow, telegraph, telegraphPath, warning, ring, statuses, key: this.rigKey(actor), phase: slot * 1.7 };
   }
 
-  private rigKey(a: Actor): string { return JSON.stringify([a.side, a.build.armor, a.build.weapons[a.build.activeWeapon], a.ai?.style ?? buildStyle(a.build)]); }
+  private rigKey(a: Actor): string { return JSON.stringify([a.side, a.build.armor, a.build.weapons[a.build.activeWeapon], a.ai?.style ?? buildStyle(a.build), a.build.abilities.map(id => abilityById(id).style).sort()]); }
+
+  private makeStatusVisuals(root: THREE.Group): Rig['statuses'] {
+    const result: Rig['statuses'] = {};
+    const wardMat = this.basic('ward-shell', 0x96d3ed, .28); wardMat.wireframe = true;
+    const ward = this.mesh(this.geo('ward-shell', () => new THREE.IcosahedronGeometry(1, 1)), wardMat, root, 0, 1.05, 0);
+    ward.scale.set(.8, 1.07, .8); result.ward = ward;
+    const riposte = this.mesh(this.geo('riposte-cross', () => new THREE.RingGeometry(.34, .4, 4)), this.basic('riposte-light', 0xffdda0, .85), root, -.35, 1.2, .53);
+    result.riposte = riposte;
+    const focus = this.mesh(this.geo('focus-crown', () => new THREE.TorusGeometry(.35, .02, 4, 8)), this.basic('focus-light', 0xf1d4a3, .8), root, 0, 2.2, 0);
+    focus.rotation.x = -Math.PI / 2; result.focus = focus;
+    const haste = this.mesh(this.geo('haste-lines', () => {
+      const vertices: number[] = [];
+      for (const x of [-.27, .27]) for (let i = 0; i < 3; i++) {
+        const z = -.08 - i * .28;
+        vertices.push(x-.12,0,z-.1, x,0,z+.08, x+.12,0,z-.1, x-.08,0,z-.1, x+.08,0,z-.1, x,0,z+.02);
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); g.computeVertexNormals(); return g;
+    }), this.basic('haste-light', 0x91e7ca, .8), root, 0, .06, 0); result.haste = haste;
+    const slow = this.mesh(this.geo('slow-shackle', () => new THREE.TorusGeometry(.56, .038, 4, 6)), this.basic('slow-light', 0x8ed9ef, .85), root, 0, .18, 0);
+    slow.rotation.x = Math.PI / 2; result.slow = slow;
+    const burn = new THREE.InstancedMesh(this.geo('burn-shard', () => new THREE.ConeGeometry(.065, .28, 4)), this.basic('burn-light', 0xffac62, .85), 4);
+    burn.instanceMatrix.setUsage(THREE.DynamicDrawUsage); burn.frustumCulled = false; root.add(burn); result.burn = burn;
+    const orbit = new THREE.InstancedMesh(this.geo('orbit-blade', () => new THREE.OctahedronGeometry(.19)), this.basic('orbit-light', 0xc9acff), 3);
+    orbit.instanceMatrix.setUsage(THREE.DynamicDrawUsage); orbit.frustumCulled = false; root.add(orbit); result.orbit = orbit;
+    for (const mesh of Object.values(result)) { mesh.visible = false; mesh.castShadow = false; mesh.receiveShadow = false; }
+    return result;
+  }
 
   private sectorGeometry(arc: number): THREE.BufferGeometry {
     return this.geo('telegraph-sector-' + arc.toFixed(4), () => {
@@ -369,53 +421,98 @@ export class GameView {
   }
 
   private removeRig(rig: Rig, slot: number): void {
-    this.scene.remove(rig.root, rig.telegraph, rig.warning);
+    this.scene.remove(rig.root, rig.telegraph, rig.telegraphPath, rig.warning);
+    rig.root.traverse(object => { if (object instanceof THREE.InstancedMesh) object.dispose(); });
     for (const id of ['actor-flash-', 'telegraph-']) { this.materials.get(id + slot)?.dispose(); this.materials.delete(id + slot); }
   }
 
   private makeWeapon(id: string, trim: THREE.Material, plate: THREE.Material, energy: THREE.Material): THREE.Group {
-    const weapon = new THREE.Group(); const dark = this.metal('weapon-dark', 0x15232c, .72, .28);
-    if (/bow|recurve/.test(id)) {
-      const bow = this.mesh(this.geo('bow', () => new THREE.TorusGeometry(.57, .043, 6, 24, Math.PI)), trim, weapon);
+    const weapon = new THREE.Group(); weapon.name = 'weapon-' + id;
+    const dark = this.metal('weapon-dark', 0x15232c, .72, .28);
+    if (id === 'recurve') {
+      const bow = this.mesh(this.geo('recurve-bow', () => new THREE.TorusGeometry(.61, .043, 6, 24, Math.PI)), trim, weapon);
       bow.rotation.z = Math.PI / 2; bow.rotation.y = Math.PI / 2;
-      this.box(weapon, energy, 0, 0, 0, .018, 1.14, .018);
-      this.box(weapon, dark, 0, 0, .1, .1, .2, .2); return weapon;
+      this.box(weapon, energy, 0, 0, 0, .018, 1.22, .018);
+      this.box(weapon, dark, 0, 0, .1, .1, .2, .2);
+      for (const sign of [-1, 1]) this.mesh(this.geo('bow-tip', () => new THREE.OctahedronGeometry(.06)), energy, weapon, 0, sign * .61, 0);
+      return weapon;
     }
-    if (/repeater|crossbow/.test(id)) {
+    if (id === 'repeater') {
       this.box(weapon, plate, 0, 0, .26, .23, .18, .8);
       this.box(weapon, trim, 0, .04, .48, .72, .05, .12);
-      this.box(weapon, energy, 0, .1, .2, .07, .04, .5); return weapon;
+      this.box(weapon, dark, 0, -.1, -.12, .18, .22, .4);
+      this.box(weapon, trim, 0, .16, .15, .28, .2, .24);
+      for (const x of [-.07, .07]) this.box(weapon, energy, x, .1, .39, .025, .025, .5);
+      return weapon;
     }
-    if (/chakram/.test(id)) {
-      const blade = this.ring(weapon, .35, .04, trim, 0, true); blade.position.z = .3;
-      this.ring(weapon, .29, .025, energy, 0, true).position.z = .3; return weapon;
+    if (id === 'chakram') {
+      const faceColor = (plate as THREE.MeshStandardMaterial).color.getHex();
+      const face = this.metal('chakram-face-' + faceColor, faceColor, .8, .29); face.side = THREE.DoubleSide;
+      const blade = this.mesh(this.geo('chakram-blade', () => new THREE.RingGeometry(.29, .43, 32)), face, weapon, 0, 0, .22);
+      this.ring(weapon, .35, .023, energy, 0, true).position.z = .23;
+      const hub = this.box(weapon, trim, 0, 0, .22, .6, .045, .055); hub.rotation.z = Math.PI / 4;
+      blade.rotation.z = Math.PI / 8; return weapon;
     }
-    if (/scepter|staff/.test(id)) {
-      this.box(weapon, trim, 0, 0, .6, .07, .07, 1.5);
-      const jewel = this.mesh(this.geo('staff-gem', () => new THREE.OctahedronGeometry(.2)), energy, weapon, 0, 0, 1.4); jewel.rotation.x = Math.PI / 2;
-      this.ring(weapon, .3, .025, trim, 0, true).position.z = 1.4; return weapon;
+    if (id === 'scepter') {
+      this.box(weapon, trim, 0, 0, .56, .07, .07, 1.45);
+      const jewel = this.mesh(this.geo('staff-gem', () => new THREE.OctahedronGeometry(.22)), energy, weapon, 0, 0, 1.36); jewel.rotation.x = Math.PI / 2;
+      this.ring(weapon, .31, .025, trim, 0, true).position.z = 1.36;
+      const cage = this.ring(weapon, .31, .025, trim, 0, true); cage.position.z = 1.36; cage.rotation.y = Math.PI / 2;
+      return weapon;
     }
-    if (/hammer|maul/.test(id)) {
-      this.box(weapon, dark, 0, 0, .55, .075, .075, 1.35);
-      this.box(weapon, plate, 0, 0, 1.08, .65, .4, .38);
-      this.box(weapon, trim, 0, .21, 1.08, .7, .04, .42); return weapon;
+    if (id === 'warhammer') {
+      this.box(weapon, dark, 0, 0, .5, .08, .08, 1.25);
+      this.box(weapon, plate, 0, 0, 1.12, .76, .4, .36);
+      this.box(weapon, trim, 0, .21, 1.12, .8, .04, .4);
+      for (const x of [-.4, .4]) this.box(weapon, dark, x, 0, 1.12, .075, .44, .4);
+      this.box(weapon, energy, 0, .24, 1.12, .3, .02, .1);
+      return weapon;
     }
-    const pole = /halberd|pike|spear|glaive/.test(id);
-    const long = /great/.test(id); const small = /knife|knives|dagger/.test(id);
-    const length = pole ? 2.1 : long ? 1.7 : small ? .7 : 1.2;
-    this.box(weapon, dark, 0, 0, pole ? .4 : 0, .08, .09, pole ? 1.65 : .3);
-    this.box(weapon, trim, 0, 0, pole ? .95 : .18, pole ? .18 : .4, .065, .075);
-    const bladeLength = pole ? .64 : length;
-    this.box(weapon, plate, 0, 0, pole ? 1.32 : .22 + bladeLength / 2, long ? .2 : .095, .05, bladeLength);
-    this.box(weapon, energy, 0, .029, pole ? 1.3 : .22 + bladeLength / 2, .022, .012, bladeLength * .85);
-    const point = this.mesh(this.geo('blade-point', () => new THREE.ConeGeometry(1, 1, 4)), plate, weapon, 0, 0, pole ? 1.74 : .22 + bladeLength + .1);
-    point.rotation.x = Math.PI / 2; point.rotation.z = Math.PI / 4; point.scale.set(long ? .14 : .07, .25, .035);
-    if (/halberd|glaive/.test(id)) this.box(weapon, trim, .18, 0, 1.42, .4, .06, .36);
-    if (/chain|lash/.test(id)) for (let i = 0; i < 6; i++) { const link = this.ring(weapon, .055, .012, trim, 0, true); link.position.set(Math.sin(i * .6) * .08, -.03 * i, .65 + i * .1); }
+    if (id === 'chain-lash') {
+      this.box(weapon, dark, 0, 0, .12, .08, .08, .5);
+      this.box(weapon, trim, 0, 0, .35, .16, .13, .08);
+      const links: THREE.Mesh[] = [];
+      for (let i = 0; i < 9; i++) {
+        const link = this.ring(weapon, .065, .017, trim, 0, true); link.name = 'chain-link-' + i;
+        link.position.set(0, -.045 * i, .44 + i * .115); link.rotation.y = i % 2 ? Math.PI / 2 : 0; links.push(link);
+      }
+      const weight = this.mesh(this.geo('chain-weight', () => new THREE.OctahedronGeometry(.15)), plate, weapon, 0, -.4, 1.48);
+      weapon.userData.chainLinks = links; weapon.userData.chainWeight = weight;
+      return weapon;
+    }
+    if (id === 'rapier') {
+      this.box(weapon, dark, 0, 0, 0, .065, .08, .28);
+      const guard = this.mesh(this.geo('rapier-guard', () => new THREE.SphereGeometry(.16, 8, 6, 0, TAU, 0, Math.PI / 2)), trim, weapon, 0, 0, .16);
+      guard.rotation.x = -Math.PI / 2;
+      this.box(weapon, plate, 0, 0, .91, .035, .035, 1.48);
+      this.box(weapon, energy, 0, .022, .95, .012, .006, 1.28);
+      const tip = this.mesh(this.geo('rapier-point', () => new THREE.ConeGeometry(.025, .22, 4)), plate, weapon, 0, 0, 1.72); tip.rotation.x = Math.PI / 2;
+      return weapon;
+    }
+    const pole = id === 'halberd' || id === 'pike';
+    const long = id === 'greatblade', small = id === 'twin-knives';
+    const length = pole ? 2.1 : long ? 1.65 : small ? .55 : 1.15;
+    this.box(weapon, dark, 0, 0, pole ? .4 : 0, .08, .09, pole ? 1.7 : .3);
+    this.box(weapon, trim, 0, 0, pole ? .98 : .18, pole ? .18 : long ? .48 : small ? .2 : .36, .065, .075);
+    const bladeLength = pole ? .63 : length;
+    const width = long ? .25 : small ? .13 : pole ? .075 : .095;
+    this.box(weapon, plate, 0, 0, pole ? 1.35 : .22 + bladeLength / 2, width, .05, bladeLength);
+    this.box(weapon, energy, 0, .029, pole ? 1.32 : .22 + bladeLength / 2, .022, .012, bladeLength * .85);
+    const point = this.mesh(this.geo('blade-point', () => new THREE.ConeGeometry(1, 1, 4)), plate, weapon, 0, 0, pole ? 1.77 : .22 + bladeLength + .1);
+    point.rotation.x = Math.PI / 2; point.rotation.z = Math.PI / 4; point.scale.set(long ? .18 : .07, .25, .035);
+    if (id === 'halberd') {
+      const axe = this.mesh(this.geo('halberd-axe', () => {
+        const shape = new THREE.Shape(); shape.moveTo(0, -.15); shape.quadraticCurveTo(.5, -.4, .64, -.13); shape.lineTo(.6, .25); shape.quadraticCurveTo(.4, .39, 0, .16); shape.closePath();
+        return new THREE.ExtrudeGeometry(shape, { depth: .045, bevelEnabled: false });
+      }), plate, weapon, 0, .025, 1.4);
+      axe.rotation.x = Math.PI / 2;
+      this.box(weapon, trim, -.17, 0, 1.45, .34, .055, .09);
+    }
+    if (long) { const shoulder = this.box(weapon, trim, 0, 0, .36, .34, .07, .2); shoulder.rotation.z = 0; }
     return weapon;
   }
 
-  private animateRig(rig: Rig, actor: Actor, alpha: number, time: number, dt: number, reducedMotion: boolean): void {
+  private animateRig(rig: Rig, actor: Actor, alpha: number, time: number, dt: number, reducedMotion: boolean, world: World): void {
     const x = THREE.MathUtils.lerp(actor.prev.x, actor.pos.x, alpha), z = THREE.MathUtils.lerp(actor.prev.z, actor.pos.z, alpha);
     rig.root.position.set(x, 0, z);
     const angle = Math.atan2(Math.sin(actor.facing - rig.root.rotation.y), Math.cos(actor.facing - rig.root.rotation.y));
@@ -428,6 +525,7 @@ export class GameView {
     rig.leftLeg.rotation.x = walk * .6; rig.rightLeg.rotation.x = -walk * .6;
     rig.leftArm.rotation.set(-walk * .3, 0, .06);
     rig.rightArm.rotation.set(walk * .3 - .1, 0, -.08);
+    rig.rightArm.position.z = 0; rig.leftArm.position.z = 0;
     rig.head.rotation.set(0, 0, 0);
     rig.cloak.rotation.x = .13 + (reducedMotion ? 0 : Math.sin(time * 2.3 + rig.phase) * .04) + speed * .13;
     rig.cloak.rotation.z = reducedMotion ? 0 : Math.sin(time * 1.7 + rig.phase) * .025;
@@ -446,6 +544,24 @@ export class GameView {
       } else if (action.kind === 'ability') {
         rig.leftArm.rotation.x = -1.7 * wind * returnToRest; rig.rightArm.rotation.x = -1.1 * wind * returnToRest;
         rig.head.rotation.x = -.1 * returnToRest;
+      } else if (action.id === 'rapier' || action.id === 'pike') {
+        rig.rightArm.rotation.x = -1.2 * wind * returnToRest;
+        rig.rightArm.rotation.y = -.1 * returnToRest;
+        rig.rightArm.position.z = Math.sin(swing * Math.PI) * .45 * returnToRest;
+        rig.torso.rotation.y = -.22 * returnToRest;
+        if (action.id === 'pike') { rig.leftArm.rotation.x = -.9 * wind * returnToRest; rig.leftArm.rotation.y = -.65 * returnToRest; }
+      } else if (action.id === 'warhammer' || action.id === 'greatblade') {
+        rig.rightArm.rotation.x = (-2.5 * wind + 2.0 * ease(swing)) * returnToRest;
+        rig.leftArm.rotation.x = (-2.1 * wind + 1.7 * ease(swing)) * returnToRest;
+        rig.leftArm.rotation.y = -.65 * returnToRest;
+        rig.torso.rotation.x = (-.15 * wind + .36 * Math.sin(swing * Math.PI)) * returnToRest;
+      } else if (action.id === 'twin-knives') {
+        const alternating = Math.sin(swing * Math.PI * 2);
+        rig.rightArm.rotation.x = (-.8 * wind + .65 * Math.max(0, alternating)) * returnToRest;
+        rig.leftArm.rotation.x = (-.8 * wind - .65 * Math.min(0, alternating)) * returnToRest;
+        rig.rightArm.rotation.y = (-.75 + 1.4 * swing) * returnToRest;
+        rig.leftArm.rotation.y = (.75 - 1.4 * swing) * returnToRest;
+        rig.torso.rotation.y = alternating * .17 * returnToRest;
       } else {
         rig.rightArm.rotation.x = (-1.1 * wind + .6 * ease(swing)) * returnToRest;
         rig.rightArm.rotation.y = (-1.2 * wind + 2.1 * ease(swing)) * returnToRest;
@@ -456,28 +572,115 @@ export class GameView {
     if (actor.state === 'dodge') { rig.torso.rotation.x = -.55; rig.torso.position.y = -.22; rig.leftLeg.rotation.x = -.8; rig.rightLeg.rotation.x = .45; }
     if (actor.state === 'stagger') { rig.torso.rotation.x = -.23; rig.rightArm.rotation.x = .5; }
     if (actor.state === 'dead') { rig.root.rotation.x = -1.45; rig.root.position.y = .25; }
+    if (rig.weapon.userData.chainLinks) {
+      const links = rig.weapon.userData.chainLinks as THREE.Mesh[];
+      const active = action?.kind === 'weapon' && action.id === 'chain-lash';
+      const extension = active ? Math.sin(clamp(action.elapsed / Math.max(.01, action.windup + action.active), 0, 1) * Math.PI) : 0;
+      links.forEach((link, i) => {
+        link.position.set((reducedMotion ? 0 : Math.sin(time * 4 - i * .5)) * .035 * i / 9, -.045 * i * (1 - extension), .44 + i * (.115 + extension * .1));
+        link.rotation.x = Math.PI / 2; link.rotation.z = i % 2 ? Math.PI / 2 : 0;
+      });
+      const tail = links[links.length - 1];
+      (rig.weapon.userData.chainWeight as THREE.Mesh).position.copy(tail.position).add(new THREE.Vector3(0, -.035, .13));
+    }
+    this.animateStatuses(rig, actor, time, reducedMotion);
     rig.glow.visible = actor.flash > 0 && !reducedMotion;
     (rig.glow.material as THREE.MeshBasicMaterial).opacity = Math.min(.55, actor.flash * 4);
     rig.ring.visible = actor.state !== 'dead';
     const windup = actor.state === 'windup' && !!action;
-    rig.telegraph.visible = windup; rig.warning.visible = windup;
+    rig.telegraph.visible = windup; rig.warning.visible = windup; rig.telegraphPath.visible = false;
     if (windup && action) {
       const progress = clamp(action.elapsed / Math.max(.01, action.windup), 0, 1);
-      let range: number, arc: number;
+      let range: number, arc: number, centerX = x, centerZ = z, warningX = x, warningZ = z;
       if (action.kind === 'weapon') {
         const definition = weaponById(action.id);
         range = definition.range + (definition.shots ? 0 : .45 + (definition.kind === 'blade' && action.combo === 2 ? .35 : 0));
         arc = definition.arc + (definition.shots ? 0 : .3);
+        if (definition.kind === 'pike') {
+          const endpoint = this.movementEndpoint(actor, world, action.facing, 4, .2);
+          centerX = endpoint.x; centerZ = endpoint.z;
+          this.showTelegraphPath(rig, x, z, centerX, centerZ, .25);
+        }
       } else {
         const definition = abilityById(action.id);
         range = Math.max(.8, definition.range);
-        arc = definition.policy.role === 'move' || /bolt|volley/.test(action.id) ? .45 : TAU;
+        arc = TAU;
+        if (action.id === 'rupture') {
+          range = 2.5; centerX += Math.sin(action.facing) * 3; centerZ += Math.cos(action.facing) * 3;
+        } else if (action.id === 'rush' || action.id === 'blink') {
+          const endpoint = this.movementEndpoint(actor, world, action.facing, action.id === 'rush' ? 12 : 16, action.id === 'rush' ? .32 : .3);
+          centerX = endpoint.x; centerZ = endpoint.z; range = action.id === 'rush' ? 2.3 : .65;
+          this.showTelegraphPath(rig, x, z, centerX, centerZ, .35);
+        } else if (action.id === 'tether') {
+          arc = 1.4;
+          const target = world.actors
+            .filter(t => t.side !== actor.side && t.hp > 0 && dist(actor.pos, t.pos) < definition.range
+              && Math.abs(angleDelta(action.facing, Math.atan2(t.pos.x - actor.pos.x, t.pos.z - actor.pos.z))) < .7
+              && lineOfSight(world, actor.pos, t.pos))
+            .sort((a, b) => dist(actor.pos, a.pos) - dist(actor.pos, b.pos))[0];
+          if (target) {
+            warningX = target.pos.x; warningZ = target.pos.z;
+            this.showTelegraphPath(rig, x, z, warningX, warningZ, .09);
+          }
+        } else if (action.id === 'volley') arc = .75;
+        else if (action.id === 'ember') arc = .45;
+        else if (action.id === 'bolt') arc = .12;
+        else if (action.id === 'nova' || action.id === 'frost') range += .5;
+        else if (definition.damage === 0) range = 1;
       }
       rig.telegraph.geometry = this.sectorGeometry(arc);
-      rig.telegraph.position.set(x, .04, z); rig.telegraph.rotation.y = action.facing;
+      rig.telegraph.position.set(centerX, .04, centerZ); rig.telegraph.rotation.y = action.facing;
       rig.telegraph.scale.set(range, 1, range);
       (rig.telegraph.material as THREE.MeshBasicMaterial).opacity = .12 + progress * .22;
-      rig.warning.position.set(x, .05, z); rig.warning.scale.setScalar(.7 + (1 - progress) * .65);
+      rig.warning.position.set(warningX, .05, warningZ); rig.warning.scale.setScalar(.7 + (1 - progress) * .65);
+    }
+  }
+
+  private movementEndpoint(actor: Actor, world: World, facing: number, steps: number, stepLength: number): { x: number; z: number } {
+    const p = { ...actor.pos }, dx = Math.sin(facing) * stepLength, dz = Math.cos(facing) * stepLength;
+    // Read-only preview of the executor's bounded movement; never writes actor state.
+    for (let i = 0; i < steps; i++) {
+      p.x += dx; p.z += dz;
+      const boundary = world.arenaRadius - .6, distance = Math.hypot(p.x, p.z);
+      if (distance > boundary) { p.x *= boundary / distance; p.z *= boundary / distance; }
+      for (const o of world.obstacles) {
+        const ox = p.x - o.x, oz = p.z - o.z, d = Math.hypot(ox, oz), minimum = o.r + .55;
+        if (d < minimum) { p.x = o.x + (d > 1e-6 ? ox / d : 1) * minimum; p.z = o.z + (d > 1e-6 ? oz / d : 0) * minimum; }
+      }
+    }
+    return p;
+  }
+
+  private showTelegraphPath(rig: Rig, x: number, z: number, tx: number, tz: number, width: number): void {
+    rig.telegraphPath.visible = true;
+    rig.telegraphPath.position.set((x + tx) / 2, .039, (z + tz) / 2);
+    rig.telegraphPath.rotation.set(-Math.PI / 2, 0, Math.atan2(tx - x, tz - z));
+    rig.telegraphPath.scale.set(width, Math.hypot(tx - x, tz - z), 1);
+  }
+
+  private animateStatuses(rig: Rig, actor: Actor, time: number, reducedMotion: boolean): void {
+    for (const [id, mesh] of Object.entries(rig.statuses)) mesh.visible = actor.hp > 0 && (actor.statuses[id] ?? 0) > 0;
+    if (rig.statuses.ward.visible) rig.statuses.ward.rotation.y = reducedMotion ? 0 : time * .18;
+    if (rig.statuses.riposte.visible) rig.statuses.riposte.rotation.z = Math.PI / 4;
+    if (rig.statuses.focus.visible) rig.statuses.focus.rotation.z = reducedMotion ? 0 : time * .45;
+    if (rig.statuses.haste.visible) rig.statuses.haste.position.z = reducedMotion ? 0 : -.08 * (Math.sin(time * 8) + 1);
+    const orbit = rig.statuses.orbit as THREE.InstancedMesh;
+    if (orbit.visible) {
+      for (let i = 0; i < 3; i++) {
+        const angle = (reducedMotion ? 0 : time * 2.4) + i * TAU / 3;
+        this.matrix.position.set(Math.sin(angle) * 2.8, .85 + (reducedMotion ? 0 : Math.sin(time * 3 + i) * .1), Math.cos(angle) * 2.8);
+        this.matrix.rotation.set(Math.PI / 4, angle, Math.PI / 4); this.matrix.scale.set(.65, 1.6, .65); this.matrix.updateMatrix(); orbit.setMatrixAt(i, this.matrix.matrix);
+      }
+      orbit.instanceMatrix.needsUpdate = true;
+    }
+    const burn = rig.statuses.burn as THREE.InstancedMesh;
+    if (burn.visible) {
+      for (let i = 0; i < 4; i++) {
+        const a = i * TAU / 4, rise = reducedMotion ? .5 : (time * .8 + i * .25) % 1;
+        this.matrix.position.set(Math.sin(a) * .35, .35 + rise * 1.4, Math.cos(a) * .28);
+        this.matrix.rotation.set(0, a, -.12); this.matrix.scale.set(1, 1 - rise * .5, 1); this.matrix.updateMatrix(); burn.setMatrixAt(i, this.matrix.matrix);
+      }
+      burn.instanceMatrix.needsUpdate = true;
     }
   }
 
@@ -504,9 +707,9 @@ export class GameView {
         rig = this.makeRig(actor, i); this.rigs[i] = rig;
       }
       rig.root.visible = true;
-      this.animateRig(rig, actor, alpha, time, dt, view.reducedMotion);
+      this.animateRig(rig, actor, alpha, time, dt, view.reducedMotion, world);
     }
-    for (let i = world.actors.length; i < this.rigs.length; i++) { this.rigs[i].root.visible = false; this.rigs[i].telegraph.visible = false; this.rigs[i].warning.visible = false; }
+    for (let i = world.actors.length; i < this.rigs.length; i++) { this.rigs[i].root.visible = false; this.rigs[i].telegraph.visible = false; this.rigs[i].telegraphPath.visible = false; this.rigs[i].warning.visible = false; }
     const projectiles = world.projectiles.slice(0, 96);
     this.projectiles.count = this.trails.count = projectiles.length;
     for (let i = 0; i < projectiles.length; i++) {

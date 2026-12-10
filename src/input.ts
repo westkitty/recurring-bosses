@@ -44,6 +44,8 @@ export class GameInput {
   private touchHeld = new Set<string>();
   private touchRoot: HTMLDivElement | null = null;
   private touchKnob: HTMLSpanElement | null = null;
+  private touchAbilityNames: string[] = [];
+  private touchCanInteract = false;
   private listeners: Array<() => void> = [];
   private touchListeners: Array<() => void> = [];
   private gamepadPrevious: boolean[] = [];
@@ -247,6 +249,29 @@ export class GameInput {
     if (!value && document.pointerLockElement === this.canvas) document.exitPointerLock?.();
   }
 
+  /** Match touch actions to the equipped slots and the current interaction context. */
+  setTouchContext(abilityNames: string[], canInteract: boolean): void {
+    if (this.disposed) return;
+    this.touchAbilityNames = abilityNames.slice(0, 4).map(name => name.trim());
+    this.touchCanInteract = canInteract;
+    if (!this.touchRoot) return;
+    for (let i = 0; i < 4; i++) {
+      const action = `skill${i + 1}`;
+      const button = this.touchRoot.querySelector<HTMLButtonElement>(`[data-action="${action}"]`)!;
+      const name = this.touchAbilityNames[i] ?? '';
+      button.hidden = !name;
+      button.disabled = !name;
+      button.querySelector<HTMLElement>('.champion-touch-skill-name')!.textContent = name;
+      button.setAttribute('aria-label', name ? `Use ${name} (ability ${i + 1})` : `Ability ${i + 1} unavailable`);
+      button.title = name;
+      if (!name) this.pulses.delete(action);
+    }
+    const interact = this.touchRoot.querySelector<HTMLButtonElement>('[data-action="interact"]')!;
+    interact.hidden = !canInteract;
+    interact.disabled = !canInteract;
+    if (!canInteract) this.pulses.delete('interact');
+  }
+
   rebind(action: string, key: string): void {
     if (!Object.hasOwn(DEFAULT_BINDINGS, action)) throw new Error(`Unknown action: ${action}`);
     if (!/^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|Escape|Shift(Left|Right)|Enter|Backquote|Minus|Equal|Bracket(Left|Right)|Backslash|Semicolon|Quote|Comma|Period|Slash)$/.test(key)) throw new Error('Choose a letter, number, arrow, Shift, or punctuation key.');
@@ -279,7 +304,7 @@ export class GameInput {
     root.className = 'champion-touch'; root.hidden = !this.enabled;
     root.innerHTML = `<style>
       .champion-touch{position:fixed;inset:0;z-index:30;pointer-events:none;display:none;font:11px/1.1 system-ui,sans-serif;color:#f2ead8;user-select:none;-webkit-user-select:none;touch-action:none}
-      .champion-touch[hidden]{display:none!important}
+      .champion-touch[hidden],.champion-touch [hidden]{display:none!important}
       @media(pointer:coarse),(max-width:800px){.champion-touch{display:block}}
       .champion-touch button{pointer-events:auto;touch-action:none;border:1px solid #d7bd8270;border-radius:50%;background:#101c2bc9;backdrop-filter:blur(4px);color:inherit;padding:0;display:grid;place-items:center;min-width:44px;min-height:44px;font:inherit;box-shadow:0 2px 20px #0004}
       .champion-touch button:focus-visible{outline:2px solid #f2db9b;outline-offset:3px}
@@ -295,7 +320,9 @@ export class GameInput {
       .champion-touch-actions [data-action=swap]{right:132px;bottom:65px}
       .champion-touch-actions [data-action=lock]{right:22px;bottom:124px;width:44px;height:44px}
       .champion-touch-skills{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:flex-end}
-      .champion-touch-skills button{position:static;width:42px;height:42px;min-width:42px;min-height:42px;border-radius:12px}
+      .champion-touch-skills button{position:static;width:42px;height:42px;min-width:42px;min-height:42px;border-radius:12px;padding:3px 2px;grid-template-rows:auto 1fr;gap:2px}
+      .champion-touch-skill-number{font-size:9px;color:#d7bd82}
+      .champion-touch-skill-name{font-size:7px;line-height:1.05;overflow-wrap:anywhere}
       .champion-touch-menu{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(72px + env(safe-area-inset-top));display:flex;gap:8px}
       .champion-touch-menu button{width:44px;height:44px;font-size:10px}
       @media(max-width:500px){.champion-touch-stick{width:110px;height:110px;left:16px;bottom:25px}.champion-touch-actions{transform:scale(.88);transform-origin:bottom right;right:12px}}
@@ -308,11 +335,12 @@ export class GameInput {
       <button type="button" data-action="dodge" aria-label="Dodge">Evade</button>
       <button type="button" data-action="swap" aria-label="Swap weapon">Swap</button>
       <button type="button" data-action="lock" aria-label="Toggle target lock">Lock</button>
-      <div class="champion-touch-skills">${[1, 2, 3, 4].map(i => `<button type="button" data-action="skill${i}" aria-label="Use ability ${i}">${i}</button>`).join('')}</div>
+      <div class="champion-touch-skills">${[1, 2, 3, 4].map(i => `<button type="button" data-action="skill${i}" aria-label="Ability ${i} unavailable" hidden disabled><span class="champion-touch-skill-number" aria-hidden="true">${i}</span><span class="champion-touch-skill-name"></span></button>`).join('')}</div>
     </div>
-    <div class="champion-touch-menu"><button type="button" data-action="interact" aria-label="Interact or inspect">Inspect</button><button type="button" data-action="pause" aria-label="Pause game">Pause</button></div>`;
+    <div class="champion-touch-menu"><button type="button" data-action="interact" aria-label="Interact or inspect" hidden disabled>Inspect</button><button type="button" data-action="pause" aria-label="Pause game">Pause</button></div>`;
     parent.append(root); this.touchRoot = root;
     this.touchKnob = root.querySelector<HTMLSpanElement>('.champion-touch-knob');
+    this.setTouchContext(this.touchAbilityNames, this.touchCanInteract);
     const joystick = root.querySelector<HTMLElement>('.champion-touch-stick')!;
     this.listen(joystick, 'pointerdown', event => {
       const e = event as PointerEvent;
@@ -327,7 +355,7 @@ export class GameInput {
       const action = button.dataset.action!;
       this.listen(button, 'pointerdown', event => {
         const e = event as PointerEvent;
-        if (!this.enabled) return;
+        if (!this.enabled || button.hidden || button.disabled) return;
         e.preventDefault(); e.stopPropagation();
         this.touchPointers.set(e.pointerId, { action, element: button });
         this.pulses.add(action);
@@ -337,7 +365,7 @@ export class GameInput {
       this.listen(button, 'lostpointercapture', event => this.pointerEnd(event as PointerEvent, true), true);
       this.listen(button, 'click', event => {
         // Native keyboard and assistive activation has detail=0; pointer activation is handled above.
-        if (this.enabled && (event as MouseEvent).detail === 0) this.pulses.add(action);
+        if (this.enabled && !button.hidden && !button.disabled && (event as MouseEvent).detail === 0) this.pulses.add(action);
       }, true);
     });
   }

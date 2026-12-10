@@ -1,0 +1,115 @@
+{
+  "mode": "smoke",
+  "startedAt": "2026-12-10T03:41:12.494Z",
+  "evidenceLevel": "actual browser DOM/keyboard interactions; read-only observation",
+  "checks": [
+    {
+      "label": "Movement changes authoritative position",
+      "passed": true
+    },
+    {
+      "label": "Normal input defeats autonomous opponent",
+      "passed": true,
+      "details": {
+        "seconds": 7,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 86,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 52.044768000000005,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 6,
+              "abilities": {
+                "ward": 1,
+                "rush": 1,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 52.044768000000005,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 2,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "mend": 1,
+                "riposte": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Pause button and Escape resume",
+      "passed": true
+    },
+    {
+      "label": "Idle player is defeated",
+      "passed": true,
+      "details": {
+        "seconds": 5.2,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 0,
+              "damageTaken": 138,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 0,
+              "abilities": {}
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 120,
+            "metrics": {
+              "damageDealt": 138,
+              "damageTaken": 0,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "haste": 1,
+                "rush": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Restart restores playable state",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "stats": {
+    "calls": 120,
+    "triangles": 19564,
+    "geometries": 63,
+    "textures": 5,
+    "programs": 20
+  },
+  "passed": true,
+  "finishedAt": "2026-12-10T03:41:49.529Z"
+}

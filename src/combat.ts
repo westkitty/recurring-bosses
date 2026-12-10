@@ -1,5 +1,5 @@
 import type { Actor, Build, CombatEvent, Effect, Intent, Projectile, V2, World } from './types';
-import { abilityById, buildStyle, copyBuild, weaponById } from './data';
+import { WEAPONS, abilityById, buildStyle, copyBuild, weaponById } from './data';
 export const IDLE: Intent = { moveX:0,moveZ:0,attack:false,block:false,dodge:false,skill:null,swap:false };
 const TAU = Math.PI*2;
 export const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
@@ -41,14 +41,14 @@ export function applyHit(w:World,source:Actor,target:Actor,damage:number,stagger
   let amount=damage*power(source)*(1-armorReduction(target))*(target.statuses.ward>0?.62:1);
   const incoming=facingTo(target.pos,origin),front=Math.abs(angleDelta(target.facing,incoming))<1.3;
   if(target.guarding&&front&&target.stamina>0){
-    const drain=Math.max(10,damage*.8);target.stamina=Math.max(0,target.stamina-drain);target.metrics.blocks++;
+    const drain=Math.max(10,damage*.8)*(action==='warhammer'?2:1);target.stamina=Math.max(0,target.stamina-drain);target.metrics.blocks++;
     if(target.stamina>0){amount*=.17;stagger*=.1;effect(w,'guard',target.pos,1.1,0xa8dcf5,.3,'BLOCK');emit(w,'block',target,source,amount,action);}
     else {target.state='stagger';target.stateTime=.9;target.action=null;effect(w,'impact',target.pos,1.5,0xf4ba71,.55,'GUARD BREAK');}
   }
   if(target.statuses.riposte>0&&front){amount*=.15;source.state='stagger';source.stateTime=.85;source.action=null;target.statuses.riposte=0;emit(w,'parry',target,source,0,action);}
-  amount=Math.max(1,amount); target.hp=Math.max(0,target.hp-amount);target.poise-=stagger;target.flash=.14;
+  amount=Math.min(target.hp,Math.max(1,amount)); target.hp=Math.max(0,target.hp-amount);target.poise-=stagger;target.flash=.14;
   source.metrics.damageDealt+=amount;target.metrics.damageTaken+=amount;
-  if(knockback>0){const push=norm(target.pos.x-origin.x,target.pos.z-origin.z);move(w,target,push.x*knockback,push.z*knockback);}
+  if(knockback!==0){const push=norm(target.pos.x-origin.x,target.pos.z-origin.z),distance=dist(target.pos,origin);const displacement=knockback<0?-Math.min(-knockback,Math.max(0,distance-1.1)):knockback;move(w,target,push.x*displacement,push.z*displacement);}
   effect(w,'impact',target.pos,.7,source.side==='player'?0xeac788:0xf69c92,.35,String(Math.round(amount)));
   emit(w,'hit',source,target,amount,action);
   if(target.hp<=0){target.state='dead';target.action=null;target.guarding=false;emit(w,'defeat',source,target,0,action);}
@@ -56,8 +56,12 @@ export function applyHit(w:World,source:Actor,target:Actor,damage:number,stagger
   return true;
 }
 function projectile(w:World,a:Actor,angle:number,damage:number,kind:string,speedValue=22,pierce=0,status?:string):void {
-  if(w.projectiles.length>=64)return;const d=direction(angle);
-  w.projectiles.push({id:w.tick*100+w.projectiles.length,owner:a.id,x:a.pos.x+d.x*.65,z:a.pos.z+d.z*.65,px:a.pos.x,pz:a.pos.z,dx:d.x,dz:d.z,speed:speedValue,damage,radius:kind==='orb'?.3:.17,ttl:2.8,pierce,hitIds:[],kind,color:weaponById(a.build.weapons[a.build.activeWeapon]).color,status,age:0});
+  if(w.projectiles.length>=64)return;
+  const d=direction(angle),definition=a.action?.kind==='ability'?abilityById(a.action.id):weaponById(a.action?.id??a.build.weapons[a.build.activeWeapon]);
+  const outward=Math.max(.01,definition.range-.65)/speedValue;
+  const ttl=kind==='chakram'?outward*2+1.5:outward;
+  w.projectiles.push({id:w.tick*100+w.projectiles.length,owner:a.id,x:a.pos.x+d.x*.65,z:a.pos.z+d.z*.65,px:a.pos.x,pz:a.pos.z,dx:d.x,dz:d.z,speed:speedValue,damage,radius:kind==='orb'?.3:.17,ttl,pierce,hitIds:[],kind,actionId:definition.id,color:definition.color,status,age:0});
+  emit(w,'projectile-fired',a,undefined,damage,definition.id);
 }
 function radial(w:World,a:Actor,radius:number,damage:number,stagger=35,push=1.2,status?:string):void {
   for(const t of w.actors)if(t.side!==a.side&&dist(a.pos,t.pos)<=radius+.5&&lineOfSight(w,a.pos,t.pos)){
@@ -68,21 +72,21 @@ function executeAbility(w:World,a:Actor,id:string):void {
   const ability=abilityById(id),aim=a.action?.facing??a.facing,dir=direction(aim);
   switch(id){
     case 'rush': {for(let i=0;i<12;i++)move(w,a,dir.x*.32,dir.z*.32);radial(w,a,1.8,ability.damage,40,.8);effect(w,'strike',a.pos,2,ability.color,.4,undefined,aim);break;}
-    case 'mend': a.hp=Math.min(a.maxHp,a.hp+32);effect(w,'heal',a.pos,1.7,ability.color,.8,'+32');emit(w,'heal',a,undefined,32,id);break;
+    case 'mend': {const healed=Math.min(32,a.maxHp-a.hp);a.hp+=healed;effect(w,'heal',a.pos,1.7,ability.color,.8,'+'+Math.round(healed));emit(w,'heal',a,undefined,healed,id);break;}
     case 'nova': radial(w,a,ability.range,ability.damage,65,2);effect(w,'burst',a.pos,ability.range,ability.color,.7);break;
     case 'ward': a.statuses.ward=6;effect(w,'guard',a.pos,1.8,ability.color,.8,'WARD');break;
     case 'bolt': projectile(w,a,aim,ability.damage,'orb',17,1);break;
     case 'riposte': a.statuses.riposte=1.1;a.stamina=Math.min(a.maxStamina,a.stamina+10);effect(w,'guard',a.pos,1.3,ability.color,1.1,'COUNTER');break;
     case 'blink': {for(let i=0;i<16;i++)move(w,a,dir.x*.3,dir.z*.3);effect(w,'dodge',a.prev,1.5,ability.color,.5);break;}
-    case 'tether': {const t=w.actors.find(t=>t.side!==a.side&&dist(a.pos,t.pos)<ability.range&&lineOfSight(w,a.pos,t.pos));if(t){t.statuses.slow=4;applyHit(w,a,t,ability.damage,12,0,id);effect(w,'strike',t.pos,1,ability.color,1,'SNARED');}break;}
+    case 'tether': {const t=w.actors.filter(t=>t.side!==a.side&&t.hp>0&&dist(a.pos,t.pos)<ability.range&&Math.abs(angleDelta(aim,facingTo(a.pos,t.pos)))<.7&&lineOfSight(w,a.pos,t.pos)).sort((x,y)=>dist(a.pos,x.pos)-dist(a.pos,y.pos))[0];if(t&&applyHit(w,a,t,ability.damage,12,0,id)){t.statuses.slow=4;effect(w,'strike',t.pos,1,ability.color,1,'SNARED');}break;}
     case 'rupture': {const center={x:a.pos.x+dir.x*3,z:a.pos.z+dir.z*3};for(const t of w.actors)if(t.side!==a.side&&dist(center,t.pos)<2.5&&lineOfSight(w,a.pos,t.pos))applyHit(w,a,t,ability.damage,90,1.3,id);effect(w,'burst',center,2.5,ability.color,.7);break;}
     case 'volley': for(let i=-2;i<=2;i++)projectile(w,a,aim+i*.16,ability.damage,'arrow',21,0);break;
-    case 'siphon': {let hit=false;for(const t of w.actors)if(t.side!==a.side&&dist(a.pos,t.pos)<ability.range&&lineOfSight(w,a.pos,t.pos))hit=applyHit(w,a,t,ability.damage,15,0,id)||hit;if(hit)a.hp=Math.min(a.maxHp,a.hp+20);effect(w,'burst',a.pos,ability.range,ability.color,.6);break;}
+    case 'siphon': {let hit=false;for(const t of w.actors)if(t.side!==a.side&&dist(a.pos,t.pos)<ability.range&&lineOfSight(w,a.pos,t.pos))hit=applyHit(w,a,t,ability.damage,15,0,id)||hit;if(hit){const healed=Math.min(20,a.maxHp-a.hp);a.hp+=healed;emit(w,'heal',a,undefined,healed,id);}effect(w,'burst',a.pos,ability.range,ability.color,.6);break;}
     case 'frost': radial(w,a,ability.range,ability.damage,25,.2,'slow');effect(w,'burst',a.pos,ability.range,ability.color,.8);break;
     case 'focus': a.statuses.focus=7;effect(w,'ring',a.pos,1.4,ability.color,.7,'FOCUS');break;
     case 'haste': a.statuses.haste=6;a.stamina=Math.min(a.maxStamina,a.stamina+30);effect(w,'dodge',a.pos,1.6,ability.color,.6,'QUICKEN');break;
     case 'ember': for(let i=-1;i<=1;i++)projectile(w,a,aim+i*.15,ability.damage,'ember',13,0,'burn');break;
-    case 'orbit': a.statuses.orbit=5;effect(w,'ring',a.pos,2.8,ability.color,.6);break;
+    case 'orbit': a.statuses.orbit=5;a.statuses.orbitPulse=.6;effect(w,'ring',a.pos,2.8,ability.color,.6);break;
   }
   emit(w,'ability-fired',a,undefined,undefined,id);
 }
@@ -106,29 +110,58 @@ function startAction(w:World,a:Actor,intent:Intent):void {
   }
 }
 export function evaluateAI(w:World,a:Actor,target:Actor):Intent {
-  const ai=a.ai!,d=dist(a.pos,target.pos),aim=aimAt(a,target);const dir=norm(target.pos.x-a.pos.x,target.pos.z-a.pos.z);
-  const active=weaponById(a.build.weapons[a.build.activeWeapon]);const ranged=active.shots>0;
-  const preferred=ranged?8.5:Math.max(1.5,active.range-.55);ai.preferredRange=preferred;
-  let approach=d>preferred+1?1:d<preferred-1?-.75:0;
+  const ai=a.ai!,d=dist(a.pos,target.pos),aim=aimAt(a,target),dir=norm(target.pos.x-a.pos.x,target.pos.z-a.pos.z);
+  const active=weaponById(a.build.weapons[a.build.activeWeapon]),ranged=active.shots>0;
+  const preferred=ranged?Math.min(active.range*.7,ai.style==='conduit'?6.5:9.5):Math.max(1.5,active.range-(ai.style==='edge'?.8:.3));
+  ai.preferredRange=preferred;
+  const approachLimit=ranged?preferred+.8:Math.min(preferred+.8,active.range);
+  let approach=d>approachLimit?(ai.style==='bulwark'?.78:1):d<preferred-.8?-.75:0;
   if(a.stamina<22)approach=-.65;
   if(!lineOfSight(w,a.pos,target.pos))approach=.8;
-  const strafe=ai.strafe*(d<12?.38:.12),intent:Intent={...IDLE,aim,moveX:dir.x*approach-dir.z*strafe,moveZ:dir.z*approach+dir.x*strafe};
-  const incoming=target.action&&target.state==='windup'&&d<weaponById(target.build.weapons[target.build.activeWeapon]).range+1;
-  if(incoming&&a.stamina>28){if(ai.style==='bulwark'||(w.tick+Math.floor(ai.nextDecision*17))%3===0)intent.block=true;else if(ai.style==='distance'||ai.style==='conduit')intent.dodge=true;}
+  const strafe=ai.strafe*(d<12?(ai.style==='distance'?.58:ai.style==='bulwark'?.12:ai.style==='edge'?.22:.34):.12);
+  const intent:Intent={...IDLE,aim,moveX:dir.x*approach-dir.z*strafe,moveZ:dir.z*approach+dir.x*strafe};
+  const threat=target.action?(target.action.kind==='weapon'?weaponById(target.action.id).range:abilityById(target.action.id).range):0;
+  const incoming=Boolean(target.action&&target.state==='windup'&&d<threat+1);
+  if(incoming&&a.stamina>28){
+    if(ai.style==='bulwark'||(w.tick+Math.floor(ai.nextDecision*17))%3===0)intent.block=true;
+    else if(ai.style==='distance'||ai.style==='conduit')intent.dodge=true;
+  }
   if(d<=active.range+.2&&!intent.block&&lineOfSight(w,a.pos,target.pos))intent.attack=true;
-  let bestScore=0;for(let i=0;i<a.build.abilities.length;i++){
-    const ab=abilityById(a.build.abilities[i]);if(a.cooldowns[ab.id]>0||a.stamina<ab.cost+8||d<ab.policy.minRange||d>ab.policy.maxRange)continue;
+  let bestScore=0;
+  for(let i=0;i<a.build.abilities.length;i++){
+    const ab=abilityById(a.build.abilities[i]);
+    if(a.cooldowns[ab.id]>0||a.stamina<ab.cost+8||d<ab.policy.minRange||d>ab.policy.maxRange)continue;
     let score=0;
-    if(ab.policy.role==='heal')score=a.hp<a.maxHp*.6?90:0;
-    else if(ab.policy.role==='defend')score=d<7&&!(a.statuses.ward>0)&&incoming?65:0;
+    if(ab.id==='mend')score=a.hp<a.maxHp*.6?90:0;
+    else if(ab.id==='siphon')score=a.hp<a.maxHp*.8&&lineOfSight(w,a.pos,target.pos)?75:0;
+    else if(ab.id==='ward')score=incoming&&!a.statuses.ward?65:0;
+    else if(ab.id==='riposte')score=incoming&&!a.statuses.riposte?70:0;
+    else if(ab.id==='focus')score=!a.statuses.focus?22:0;
+    else if(ab.id==='haste')score=!a.statuses.haste&&(a.stamina<55||d>5)?25:0;
+    else if(ab.id==='orbit')score=!a.statuses.orbit&&d<3.5?42:0;
     else if(ab.policy.role==='move')score=d>3.5?35:0;
-    else score=lineOfSight(w,a.pos,target.pos)?30+(target.state==='recover'?20:0):0;
+    else if(lineOfSight(w,a.pos,target.pos)){
+      const useful=ab.id==='frost'||ab.id==='tether'?!target.statuses.slow:ab.id==='ember'?!target.statuses.burn:true;
+      score=useful?30+(target.state==='recover'?20:0):0;
+    }
     if(score>bestScore){bestScore=score;intent.skill=i;}
   }
   if(intent.skill!==null)intent.attack=false;
   const alternate=weaponById(a.build.weapons[a.build.activeWeapon===0?1:0]);
-  if(a.state==='idle'&&((d>11&&!ranged&&alternate.shots>0)||(d<3&&ranged&&alternate.shots===0))){intent.swap=true;intent.attack=false;intent.skill=null;}
+  const swapForReach=d>active.range+1&&alternate.range>active.range+1;
+  const swapForClose=d<2.3&&((ranged&&alternate.shots===0)||(active.kind==='halberd'&&alternate.kind==='hammer'));
+  if(a.state==='idle'&&(swapForReach||swapForClose)){intent.swap=true;intent.attack=false;intent.skill=null;}
   return intent;
+}
+
+/** Ongoing burn is attributed, finite damage; evading prevents application, not an existing burn. */
+function tickBurn(w:World,target:Actor,dt:number):void {
+  const source=w.actors[Math.trunc(target.statuses.burnSource??-1)];
+  const amount=Math.min(target.hp,3*dt*(source?power(source):1)*(1-armorReduction(target))*(target.statuses.ward>0?.62:1));
+  if(amount<=0)return;
+  target.hp=Math.max(0,target.hp-amount);target.metrics.damageTaken+=amount;
+  if(source){source.metrics.damageDealt+=amount;emit(w,'burn',source,target,amount,'ember-burn');}
+  if(target.hp<=0){target.state='dead';target.action=null;target.queued=null;target.guarding=false;if(source)emit(w,'defeat',source,target,0,'ember-burn');}
 }
 function updateActor(w:World,a:Actor,intent:Intent,dt:number):void {
   if(intent.skill!==null||intent.dodge||intent.swap)a.queued={skill:intent.skill,dodge:intent.dodge,swap:intent.swap,expires:w.time+.85};
@@ -138,9 +171,11 @@ function updateActor(w:World,a:Actor,intent:Intent,dt:number):void {
   a.prev={...a.pos};a.flash=Math.max(0,a.flash-dt);a.invulnerable=Math.max(0,a.invulnerable-dt);
   if(a.hp<=0)return;
   for(const key in a.cooldowns)a.cooldowns[key]=Math.max(0,a.cooldowns[key]-dt);
-  for(const key in a.statuses)a.statuses[key]=Math.max(0,a.statuses[key]-dt);
-  if(a.statuses.burn>0){a.hp=Math.max(1,a.hp-dt*3);}
-  if(a.statuses.orbit>0&&w.tick%36===0){radial(w,a,2.8,8,8,.1);effect(w,'ring',a.pos,2.8,0xb99eee,.35);}
+  const burning=a.statuses.burn||0;
+  for(const key in a.statuses)if(key!=='burnSource')a.statuses[key]=Math.max(0,a.statuses[key]-dt);
+  if(burning>0)tickBurn(w,a,Math.min(dt,burning));
+  if(a.hp<=0)return;
+  if(a.statuses.orbit>0&&a.statuses.orbitPulse<=0){a.statuses.orbitPulse=.6;radial(w,a,2.8,8,8,.1);effect(w,'ring',a.pos,2.8,0xb99eee,.35);}
   a.stamina=Math.min(a.maxStamina,a.stamina+dt*(a.action?10:a.guarding?12:25)*(a.build.charm==='flow'?1.2:1));
   a.poise=Math.min(a.maxPoise,a.poise+dt*9);
   if(a.state==='stagger'){a.stateTime-=dt;if(a.stateTime<=0)a.state='idle';a.guarding=false;return;}
@@ -157,27 +192,49 @@ function updateActor(w:World,a:Actor,intent:Intent,dt:number):void {
   if(action.elapsed<=action.windup+action.active){a.state='active';
     if(action.kind==='ability'){if(!action.fired){action.fired=true;executeAbility(w,a,action.id);}}
     else {const def=weaponById(action.id);
-      if(def.shots){if(!action.fired){action.fired=true;for(let i=0;i<def.shots;i++)projectile(w,a,action.facing+(i-(def.shots-1)/2)*.09,def.damage,def.kind,def.projectileSpeed,def.pierce);}}
-      else {const hitPhase=def.kind==='twin'?Math.floor((action.elapsed-action.windup)/action.active*2):0;
+      if(def.shots){
+        for(let i=0;i<def.shots;i++){
+          const key='shot:'+i,delay=def.kind==='repeater'?i*.12:0;
+          if(action.elapsed-action.windup+1e-8<delay||action.hitIds.includes(key))continue;
+          action.hitIds.push(key);projectile(w,a,action.facing+(i-(def.shots-1)/2)*.025,def.damage,def.kind,def.projectileSpeed,def.pierce);
+        }
+        action.fired=action.hitIds.filter(id=>id.startsWith('shot:')).length===def.shots;
+      }
+      else {
+        if(!action.fired&&def.kind==='pike'){const dv=direction(action.facing);for(let i=0;i<4;i++)move(w,a,dv.x*.2,dv.z*.2);}
+        const hitPhase=def.kind==='twin'?Math.min(1,Math.floor((action.elapsed-action.windup)/action.active*2)):0;
         for(const target of w.actors){const hitKey=target.id+':'+hitPhase;
           if(target.side===a.side||action.hitIds.includes(hitKey)||!lineOfSight(w,a.pos,target.pos))continue;
           const reach=def.range+(def.kind==='blade'&&action.combo===2?.35:0);
           if(dist(a.pos,target.pos)>reach+.45||Math.abs(angleDelta(action.facing,facingTo(a.pos,target.pos)))>def.arc/2+.15)continue;
-          action.hitIds.push(hitKey);applyHit(w,a,target,def.damage*(def.kind==='blade'&&action.combo===2?1.25:1),def.stagger,def.knockback,action.id);
+          let modifier=def.kind==='blade'&&action.combo===2?1.25:1;
+          if(def.kind==='rapier'&&target.state==='recover')modifier*=1.55;
+          if(def.kind==='halberd'){const spacing=dist(a.pos,target.pos);modifier*=spacing>=2.6?1.25:spacing<1.8?.55:1;}
+          action.hitIds.push(hitKey);applyHit(w,a,target,def.damage*modifier,def.stagger,def.knockback,action.id);
         }
-        if(!action.fired){action.fired=true;effect(w,'strike',a.pos,def.range,def.color,.22,undefined,action.facing);if(def.kind==='pike'){const dv=direction(action.facing);move(w,a,dv.x*.8,dv.z*.8);}}
+        if(!action.fired){action.fired=true;effect(w,'strike',a.pos,def.range,def.color,.22,undefined,action.facing);}
       }
     }
   } else if(action.elapsed<action.windup+action.active+action.recovery)a.state='recover';else {a.action=null;a.state='idle';}
 }
 function updateProjectiles(w:World,dt:number):void {
-  for(const p of w.projectiles){p.ttl-=dt;p.age+=dt;p.px=p.x;p.pz=p.z;
-    const owner=w.actors.find(a=>a.id===p.owner);if(!owner){p.ttl=0;continue;}
-    if(p.kind==='chakram'&&p.age>.55){if(!p.returning){p.returning=true;p.hitIds=[];}const dv=norm(owner.pos.x-p.x,owner.pos.z-p.z);p.dx=dv.x;p.dz=dv.z;if(dist(owner.pos,p)<.6){p.ttl=0;continue;}}
-    p.x+=p.dx*p.speed*dt;p.z+=p.dz*p.speed*dt;
+  for(const p of w.projectiles){
+    const travelTime=Math.min(dt,Math.max(0,p.ttl));p.ttl-=dt;p.age+=travelTime;p.px=p.x;p.pz=p.z;
+    const owner=w.actors.find(a=>a.id===p.owner);if(!owner||travelTime<=0){p.ttl=0;continue;}
+    if(p.kind==='chakram'&&p.age>=(weaponById('chakram').range-.65)/p.speed){
+      if(!p.returning){p.returning=true;p.hitIds=[];p.pierce=weaponById('chakram').pierce;}
+      const dv=norm(owner.pos.x-p.x,owner.pos.z-p.z);p.dx=dv.x;p.dz=dv.z;
+      if(dist(owner.pos,p)<.6){p.ttl=0;continue;}
+    }
+    p.x+=p.dx*p.speed*travelTime;p.z+=p.dz*p.speed*travelTime;
     if(w.obstacles.some(o=>segmentDistance({x:p.px,z:p.pz},p,o)<o.r+p.radius)){p.ttl=0;continue;}
-    for(const a of w.actors){if(a.side===owner.side||p.hitIds.includes(a.id)||a.hp<=0)continue;
-      if(segmentDistance({x:p.px,z:p.pz},p,a.pos)<.55+p.radius){p.hitIds.push(a.id);const hit=applyHit(w,owner,a,p.damage,18,.18,p.kind,{x:p.px,z:p.pz});if(hit&&p.status)a.statuses[p.status]=4;if(p.pierce--<=0&&p.kind!=='chakram')p.ttl=0;}
+    for(const a of w.actors){
+      if(a.side===owner.side||p.hitIds.includes(a.id)||a.hp<=0||(p.kind==='chakram'&&p.pierce<0))continue;
+      if(segmentDistance({x:p.px,z:p.pz},p,a.pos)<.55+p.radius){
+        p.hitIds.push(a.id);const weapon=WEAPONS.find(item=>item.id===p.actionId);const hit=applyHit(w,owner,a,p.damage,weapon?.stagger??18,weapon?.knockback??.18,p.actionId??p.kind,{x:p.px,z:p.pz});
+        if(hit&&p.status){a.statuses[p.status]=4;if(p.status==='burn')a.statuses.burnSource=w.actors.indexOf(owner);}
+        if(p.pierce--<=0&&p.kind!=='chakram'){p.ttl=0;break;}
+      }
     }
     if(Math.hypot(p.x,p.z)>w.arenaRadius+2&&p.kind!=='chakram')p.ttl=0;
   }
