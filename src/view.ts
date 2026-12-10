@@ -43,6 +43,10 @@ export class GameView {
   private readonly matrix = new THREE.Object3D();
   private readonly color = new THREE.Color();
   private readonly cameraTarget = new THREE.Vector3(0, 1, 0);
+  private readonly inspectionBounds = new THREE.Box3();
+  private readonly inspectionObjectBounds = new THREE.Box3();
+  private readonly inspectionSize = new THREE.Vector3();
+  private readonly viewportSize = new THREE.Vector2();
   private readonly environment: THREE.WebGLRenderTarget;
   private quality: Quality = 'medium';
   private obstacleKey = '';
@@ -698,19 +702,34 @@ export class GameView {
 
   render(world: World, alpha: number, time: number, view: ViewState, dt: number): void {
     if (this.disposed) return;
+    const inspecting = view.mode === 'inspect';
+    const inspectionIndex = inspecting ? world.actors.findIndex(actor => actor.side === 'enemy') : -1;
+    this.renderer.getSize(this.viewportSize);
+    const bottom = inspecting ? clamp(Math.ceil(view.inspectionBottom ?? 0), 0, Math.max(0, this.viewportSize.y - 1)) : 0;
+    const viewportHeight = Math.max(1, this.viewportSize.y - bottom);
+    this.renderer.setViewport(0, bottom, this.viewportSize.x, viewportHeight);
+    const aspect = this.viewportSize.x / viewportHeight;
+    if (this.camera.aspect !== aspect) { this.camera.aspect = aspect; this.camera.updateProjectionMatrix(); }
     this.arena.scale.set(world.arenaRadius / 14, 1, world.arenaRadius / 14);
     this.syncObstacles(world);
+    // A close model review has no foreground pillars or unrelated combatants.
+    this.architecture.visible = !inspecting; this.obstacleGroup.visible = !inspecting;
     for (let i = 0; i < world.actors.length; i++) {
       const actor = world.actors[i]; let rig = this.rigs[i];
       if (!rig || rig.key !== this.rigKey(actor)) {
         if (rig) this.removeRig(rig, i);
         rig = this.makeRig(actor, i); this.rigs[i] = rig;
       }
-      rig.root.visible = true;
-      this.animateRig(rig, actor, alpha, time, dt, view.reducedMotion, world);
+      rig.root.visible = !inspecting || i === inspectionIndex;
+      if (!rig.root.visible) { rig.telegraph.visible = rig.telegraphPath.visible = rig.warning.visible = false; continue; }
+      this.animateRig(rig, actor, inspecting ? 1 : alpha, inspecting ? 0 : time, dt, view.reducedMotion || inspecting, world);
+      if (inspecting) {
+        rig.root.rotation.y = actor.facing;
+        rig.telegraph.visible = rig.telegraphPath.visible = rig.warning.visible = rig.ring.visible = rig.glow.visible = false;
+      }
     }
     for (let i = world.actors.length; i < this.rigs.length; i++) { this.rigs[i].root.visible = false; this.rigs[i].telegraph.visible = false; this.rigs[i].telegraphPath.visible = false; this.rigs[i].warning.visible = false; }
-    const projectiles = world.projectiles.slice(0, 96);
+    const projectiles = inspecting ? [] : world.projectiles.slice(0, 96);
     this.projectiles.count = this.trails.count = projectiles.length;
     for (let i = 0; i < projectiles.length; i++) {
       const p = projectiles[i];
@@ -726,8 +745,8 @@ export class GameView {
     if (this.trails.instanceColor) this.trails.instanceColor.needsUpdate = true;
     const effectLimit = this.quality === 'low' ? 20 : 48;
     for (let i = 0; i < this.effectPool.length; i++) {
-      const mesh = this.effectPool[i], e = world.effects[i]; mesh.visible = !!e && i < effectLimit;
-      if (!e || i >= effectLimit) continue;
+      const mesh = this.effectPool[i], e = world.effects[i]; mesh.visible = !inspecting && !!e && i < effectLimit;
+      if (!mesh.visible) continue;
       const life = clamp(e.ttl / Math.max(.001, e.maxTtl), 0, 1), grow = 1 - life;
       mesh.position.set(e.x, .065 + i * .001, e.z);
       mesh.rotation.set(-Math.PI / 2, 0, 0);
@@ -737,7 +756,11 @@ export class GameView {
       material.color.setHex(e.color); material.opacity = life * (view.reducedMotion ? .35 : .75);
       if (/impact|strike/.test(e.kind)) { mesh.position.y = 1; mesh.quaternion.copy(this.camera.quaternion); mesh.scale.setScalar(radius * .6); }
     }
-    if (!view.reducedMotion) {
+    if (inspecting) {
+      this.ornaments[0].rotation.y = 0;
+      this.ornaments[1].rotation.y = 0;
+      this.ornaments[2].rotation.z = .45;
+    } else if (!view.reducedMotion) {
       this.ornaments[0].rotation.y = time * .015;
       this.ornaments[1].rotation.y = time * .08;
       this.ornaments[2].rotation.z = .45 + time * .05;
@@ -748,7 +771,36 @@ export class GameView {
 
   private updateCamera(world: World, view: ViewState, time: number, dt: number): void {
     const player = world.actors[0];
-    if (view.mode === 'title' || !player) {
+    const inspectionIndex = view.mode === 'inspect' ? world.actors.findIndex(actor => actor.side === 'enemy') : -1;
+    if (inspectionIndex >= 0) {
+      const actor = world.actors[inspectionIndex], rig = this.rigs[inspectionIndex];
+      this.inspectionBounds.makeEmpty(); rig.root.updateWorldMatrix(true, true);
+      rig.root.traverseVisible(object => {
+        if (!(object instanceof THREE.Mesh)) return;
+        if (object instanceof THREE.InstancedMesh) {
+          object.computeBoundingBox();
+          this.inspectionObjectBounds.copy(object.boundingBox!).applyMatrix4(object.matrixWorld);
+        } else {
+          if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
+          this.inspectionObjectBounds.copy(object.geometry.boundingBox!).applyMatrix4(object.matrixWorld);
+        }
+        this.inspectionBounds.union(this.inspectionObjectBounds);
+      });
+      if (this.inspectionBounds.isEmpty()) {
+        this.target.set(actor.pos.x, 1.1, actor.pos.z); this.inspectionSize.set(1.5, 2.3, 1.5);
+      } else {
+        this.inspectionBounds.getCenter(this.target); this.inspectionBounds.getSize(this.inspectionSize);
+      }
+      const yaw = view.cameraYaw, pitch = clamp(view.cameraPitch, -.12, .8);
+      const sx = this.inspectionSize.x * .5, sy = this.inspectionSize.y * .5, sz = this.inspectionSize.z * .5;
+      const sinYaw = Math.sin(yaw), cosYaw = Math.cos(yaw), sinPitch = Math.sin(pitch), cosPitch = Math.cos(pitch);
+      const horizontal = sx * Math.abs(cosYaw) + sz * Math.abs(sinYaw);
+      const vertical = sx * Math.abs(sinYaw * sinPitch) + sy * cosPitch + sz * Math.abs(cosYaw * sinPitch);
+      const depth = sx * Math.abs(sinYaw * cosPitch) + sy * Math.abs(sinPitch) + sz * Math.abs(cosYaw * cosPitch);
+      const halfFov = THREE.MathUtils.degToRad(this.camera.fov) * .5;
+      const distance = Math.max(3.5, depth + Math.max(horizontal / (Math.tan(halfFov) * this.camera.aspect) * 1.2, vertical / Math.tan(halfFov) * 1.3));
+      this.desired.set(this.target.x + sinYaw * cosPitch * distance, this.target.y + sinPitch * distance, this.target.z + cosYaw * cosPitch * distance);
+    } else if (view.mode === 'title' || !player) {
       const a = view.reducedMotion ? .35 : .35 + Math.sin(time * .045) * .15;
       this.desired.set(Math.sin(a) * 23, 10.5, Math.cos(a) * 23);
       this.target.set(0, 2, -4);
@@ -772,7 +824,7 @@ export class GameView {
         if (projection > .1 && Math.hypot(this.target.x + vx * projection - o.x, this.target.z + vz * projection - o.z) < o.r + .5) this.desired.y = Math.max(this.desired.y, 5);
       }
     }
-    const blend = view.reducedMotion || this.lastMode !== view.mode ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 8);
+    const blend = view.mode === 'inspect' || view.reducedMotion || this.lastMode !== view.mode ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 8);
     this.camera.position.lerp(this.desired, blend);
     this.cameraTarget.lerp(this.target, blend);
     this.camera.lookAt(this.cameraTarget); this.lastMode = view.mode;

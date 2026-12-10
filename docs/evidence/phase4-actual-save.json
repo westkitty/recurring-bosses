@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "champions": [
+    {
+      "schemaVersion": 1,
+      "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "generation": 1,
+      "seed": 789186850,
+      "createdAt": "2026-12-10T03:50:05.606Z",
+      "build": {
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      },
+      "style": "edge",
+      "styleInfluences": {
+        "edge": 3,
+        "bulwark": 2,
+        "distance": 0,
+        "conduit": 3
+      },
+      "strengths": [
+        "Balanced armor: 5.6 movement speed, 60 poise. Reduces incoming damage by 8%.",
+        "Maximum vitality: 150; maximum resolve remains 100.",
+        "Vigor charm: +18 maximum vitality.",
+        "Longsword: the third chained cut deals 25% more damage and reaches 0.35 units farther.",
+        "Chain lash: 4.8 units of base reach and a pull of up to 0.8 units, stopped by collision and minimum separation.",
+        "Driving rush: Commit to a short forward charge and strike. The charge respects collision.",
+        "Second breath: Recover up to 32 vitality. Can be interrupted during the windup.",
+        "Ring of force: A close radial strike that interrupts and pushes enemies away.",
+        "Iron ward: Reduce incoming damage by 38% for six seconds. Defense still costs resolve.",
+        "Power upgrades multiply outgoing damage by 1.06 before charm and timed focus modifiers.",
+        "Haste upgrades multiply ability cooldowns by 0.96 before the Focus charm modifier."
+      ],
+      "weaknesses": [
+        "Balanced armor has 60 poise and 8% damage reduction; it cannot absorb attacks without limit.",
+        "Neither equipped weapon fires projectiles; the longest base melee reach is 4.8 units.",
+        "Second breath can be interrupted during its 0.7-second windup.",
+        "All attacks and casts pay resolve and retain their windup, recovery and cooldown; generation grants no immunity or stat bonus."
+      ],
+      "synergies": [
+        "Driving rush moves up to 3.84 units before its close strike, helping the equipped melee weapon enter reach while respecting collision.",
+        "Chain lash can pull a target toward the equipped close-area abilities; their own distance, line-of-sight and evasion checks still apply.",
+        "Balanced armor and Iron ward multiply incoming damage by 0.92 × 0.62, before guard, counter and the minimum-hit floor."
+      ],
+      "parentIds": [],
+      "victories": 4,
+      "sourceVictories": [
+        {
+          "index": 0,
+          "opponentId": "edge",
+          "duration": 15.416666666667012,
+          "damageDealt": 120,
+          "damageTaken": 84.18653568,
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        },
+        {
+          "index": 1,
+          "opponentId": "bulwark",
+          "duration": 21.283333333333406,
+          "damageDealt": 185,
+          "damageTaken": 27.6,
+          "weapons": [
+            "longsword",
+            "chain-lash"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        },
+        {
+          "index": 2,
+          "opponentId": "distance",
+          "duration": 26.299999999999788,
+          "damageDealt": 120,
+          "damageTaken": 25.196,
+          "weapons": [
+            "longsword",
+            "chain-lash"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        },
+        {
+          "index": 3,
+          "opponentId": "conduit",
+          "duration": 19.100000000000197,
+          "damageDealt": 120.00000000000001,
+          "damageTaken": 25.76,
+          "weapons": [
+            "longsword",
+            "chain-lash"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        }
+      ],
+      "fingerprint": "champion-v1-cb8dbd3cf6bd2aad"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+      "campaignId": "ebbe6898-81e6-4b7c-bd02-b73009975585",
+      "generation": 2,
+      "seed": 3729199919,
+      "createdAt": "2026-12-10T04:09:10.207Z",
+      "build": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      },
+      "style": "conduit",
+      "styleInfluences": {
+        "edge": 0,
+        "bulwark": 3,
+        "distance": 0,
+        "conduit": 7
+      },
+      "strengths": [
+        "Heavy armor: 4.9 movement speed, 80 poise, +15 vitality. Reduces incoming damage by 18%.",
+        "Maximum vitality: 165; maximum resolve remains 100.",
+        "Vigor charm: +18 maximum vitality.",
+        "Conduit scepter: a large, slow 28-damage orb can pass through up to three opponents.",
+        "Chain lash: 4.8 units of base reach and a pull of up to 0.8 units, stopped by collision and minimum separation.",
+        "Piercing bolt: Launch an orb that can pass through two opponents within 13 units.",
+        "Ring of force: A close radial strike that interrupts and pushes enemies away.",
+        "Ember fan: Three embers ignite connected opponents for four seconds. Burning deals 3 damage per second before defenses and can finish a foe.",
+        "Second breath: Recover up to 32 vitality. Can be interrupted during the windup.",
+        "Power upgrades multiply outgoing damage by 1.06 before charm and timed focus modifiers.",
+        "Haste upgrades multiply ability cooldowns by 0.96 before the Focus charm modifier."
+      ],
+      "weaknesses": [
+        "Heavy armor moves at 4.9 units/second, compared with 5.6 balanced and 6.2 light.",
+        "Committed attack windows: Conduit scepter 0.48s windup / 0.55s recovery.",
+        "Second breath can be interrupted during its 0.7-second windup.",
+        "All attacks and casts pay resolve and retain their windup, recovery and cooldown; generation grants no immunity or stat bonus."
+      ],
+      "synergies": [
+        "A ranged and melee pair supports reach-based swaps: the policy requests the longer weapon outside reach and a melee weapon inside 2.3 units. Swapping requires idle state.",
+        "Chain lash can pull a target toward the equipped close-area abilities; their own distance, line-of-sight and evasion checks still apply."
+      ],
+      "parentIds": [
+        "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ],
+      "victories": 4,
+      "sourceVictories": [
+        {
+          "index": 0,
+          "opponentId": "edge",
+          "duration": 16.533333333333676,
+          "damageDealt": 119.99999999999989,
+          "damageTaken": 135.13370400000002,
+          "weapons": [
+            "scepter",
+            "chain-lash"
+          ],
+          "abilities": [
+            "bolt",
+            "nova",
+            "ember",
+            "mend"
+          ]
+        },
+        {
+          "index": 1,
+          "opponentId": "bulwark",
+          "duration": 19.700000000000163,
+          "damageDealt": 185.0000000000016,
+          "damageTaken": 24.6,
+          "weapons": [
+            "scepter",
+            "chain-lash"
+          ],
+          "abilities": [
+            "bolt",
+            "nova",
+            "ember",
+            "mend"
+          ]
+        },
+        {
+          "index": 2,
+          "opponentId": "distance",
+          "duration": 16.850000000000325,
+          "damageDealt": 120,
+          "damageTaken": 49.38860000000001,
+          "weapons": [
+            "scepter",
+            "chain-lash"
+          ],
+          "abilities": [
+            "bolt",
+            "nova",
+            "ember",
+            "mend"
+          ]
+        },
+        {
+          "index": 3,
+          "opponentId": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "duration": 13.816666666666933,
+          "damageDealt": 181.9999999999971,
+          "damageTaken": 56.498000000000005,
+          "weapons": [
+            "scepter",
+            "chain-lash"
+          ],
+          "abilities": [
+            "bolt",
+            "nova",
+            "ember",
+            "mend"
+          ]
+        }
+      ],
+      "fingerprint": "champion-v1-778d0e21ff49c142"
+    }
+  ],
+  "activeCampaign": null,
+  "completedCampaignIds": [
+    "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+    "ebbe6898-81e6-4b7c-bd02-b73009975585"
+  ]
+}

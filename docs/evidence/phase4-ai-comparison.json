@@ -1,0 +1,1012 @@
+{
+  "phase": 4,
+  "evidenceLevel": "Deterministic CPU fixtures using the unchanged shared combat executor and ordinary reference-player key decisions. Not browser gameplay or campaign proof.",
+  "generatedAt": "2026-12-10T04:13:43.011Z",
+  "protocol": {
+    "source": "The exact two-record export produced by actual Phase 4 browser gameplay.",
+    "conditions": "Same fresh reference build, controller configuration, initial positions, arena, fixed step, decision cadence and seed for each champion. Every bout starts independently.",
+    "seeds": [
+      172,
+      173
+    ],
+    "seedEffect": "The production encounter resolver chooses the same initial strafe direction for both opponents at each seed; no random stat or damage adjustment.",
+    "limitSeconds": 40,
+    "stop": "Normal victory/defeat or the 40-second observation limit, whichever comes first.",
+    "decisionEveryTicks": 8,
+    "stepSeconds": 0.016666666666666666,
+    "policy": "scripts/play-policy.mjs",
+    "policyConfig": {
+      "mode": "melee",
+      "range": 2,
+      "strafe": false,
+      "rush": true,
+      "reserve": 10
+    },
+    "exclusions": "No health/stamina refill, cooldown reset, position relocation, AI override, hidden upgrade, outcome injection, or input replay during a bout.",
+    "referenceBuild": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 0,
+        "vitality": 0,
+        "haste": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "label": "The exact two completed champions validate through the production save validator",
+      "passed": true
+    },
+    {
+      "label": "Both actual browser-exported champion fingerprints match the verified records",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 172: exact saved equipment and upgrades enter the executor",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 172: inherited stats equal a player with the same build",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 172: autonomous equipped attacks, abilities and damage are observed",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 172: every observed action belongs to its saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 172: combat changes only the active weapon slot, not the inherited profile",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 172: exact saved equipment and upgrades enter the executor",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 172: inherited stats equal a player with the same build",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 172: autonomous equipped attacks, abilities and damage are observed",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 172: every observed action belongs to its saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 172: combat changes only the active weapon slot, not the inherited profile",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 173: exact saved equipment and upgrades enter the executor",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 173: inherited stats equal a player with the same build",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 173: autonomous equipped attacks, abilities and damage are observed",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 173: every observed action belongs to its saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 1, seed 173: combat changes only the active weapon slot, not the inherited profile",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 173: exact saved equipment and upgrades enter the executor",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 173: inherited stats equal a player with the same build",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 173: autonomous equipped attacks, abilities and damage are observed",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 173: every observed action belongs to its saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 2, seed 173: combat changes only the active weapon slot, not the inherited profile",
+      "passed": true
+    },
+    {
+      "label": "Seed 172: matched exposure shows melee pressure versus actual projectile execution",
+      "passed": true
+    },
+    {
+      "label": "Seed 172: actual weapon and ability choices distinguish the generated opponents",
+      "passed": true
+    },
+    {
+      "label": "Seed 173: matched exposure shows melee pressure versus actual projectile execution",
+      "passed": true
+    },
+    {
+      "label": "Seed 173: actual weapon and ability choices distinguish the generated opponents",
+      "passed": true
+    },
+    {
+      "label": "Both validated source profiles remain byte-for-byte unchanged in memory",
+      "passed": true
+    },
+    {
+      "label": "The actual exported source file remains byte-for-byte unchanged",
+      "passed": true
+    },
+    {
+      "label": "Both profiles still pass production validation after all comparisons",
+      "passed": true
+    }
+  ],
+  "profiles": [
+    {
+      "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "generation": 1,
+      "fingerprint": "champion-v1-cb8dbd3cf6bd2aad",
+      "style": "edge",
+      "build": {
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      }
+    },
+    {
+      "id": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+      "generation": 2,
+      "fingerprint": "champion-v1-778d0e21ff49c142",
+      "style": "conduit",
+      "build": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      }
+    }
+  ],
+  "bouts": [
+    {
+      "generation": 1,
+      "championId": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "fingerprint": "champion-v1-cb8dbd3cf6bd2aad",
+      "seed": 172,
+      "style": "edge",
+      "initialStats": {
+        "armor": "balanced",
+        "maximumHealth": 150,
+        "maximumResolve": 100,
+        "maximumPoise": 60
+      },
+      "observedSeconds": 19.1667,
+      "outcome": "victory",
+      "referencePlayerHP": 70.8536,
+      "championHP": 0,
+      "meanRange": 3.8245,
+      "meanRangeAfterThreeSeconds": 3.6577,
+      "weaponStarts": {
+        "chain-lash": 13
+      },
+      "weaponSwaps": 1,
+      "firedAbilities": {
+        "nova": 1,
+        "rush": 2,
+        "ward": 1
+      },
+      "projectiles": {},
+      "damageDealt": 99.1464,
+      "damageTaken": 150,
+      "blocks": 0,
+      "dodges": 0,
+      "referencePlayerMetrics": {
+        "damageDealt": 150,
+        "damageTaken": 99.14643856,
+        "blocks": 3,
+        "dodges": 6,
+        "attacks": 4,
+        "abilities": {
+          "ward": 2,
+          "rush": 3,
+          "nova": 2,
+          "mend": 1
+        }
+      },
+      "championMetrics": {
+        "damageDealt": 99.14643856,
+        "damageTaken": 150,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 13,
+        "abilities": {
+          "ward": 1,
+          "nova": 1,
+          "rush": 2
+        }
+      },
+      "keyDecisions": 144,
+      "actionTimeline": [
+        {
+          "seconds": 0.4167,
+          "type": "swap"
+        },
+        {
+          "seconds": 1.25,
+          "type": "ability-fired",
+          "action": "ward"
+        },
+        {
+          "seconds": 2.05,
+          "type": "ability-fired",
+          "action": "nova"
+        },
+        {
+          "seconds": 2.7167,
+          "type": "ability-fired",
+          "action": "rush"
+        },
+        {
+          "seconds": 3.25,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 4.3833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 5.2833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 6.1833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 7.55,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 8.45,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 9.4167,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 10.6667,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 12.8,
+          "type": "ability-fired",
+          "action": "rush"
+        },
+        {
+          "seconds": 13.2333,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 14.4833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 15.6,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 16.7167,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 17.9667,
+          "type": "attack-start",
+          "action": "chain-lash"
+        }
+      ]
+    },
+    {
+      "generation": 2,
+      "championId": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+      "fingerprint": "champion-v1-778d0e21ff49c142",
+      "seed": 172,
+      "style": "conduit",
+      "initialStats": {
+        "armor": "heavy",
+        "maximumHealth": 165,
+        "maximumResolve": 100,
+        "maximumPoise": 80
+      },
+      "observedSeconds": 33.15,
+      "outcome": "victory",
+      "referencePlayerHP": 80.6022,
+      "championHP": 0,
+      "meanRange": 7.0791,
+      "meanRangeAfterThreeSeconds": 6.8866,
+      "weaponStarts": {
+        "scepter": 20
+      },
+      "weaponSwaps": 0,
+      "firedAbilities": {
+        "bolt": 2,
+        "ember": 1
+      },
+      "projectiles": {
+        "bolt": 2,
+        "ember": 3,
+        "scepter": 19
+      },
+      "damageDealt": 89.3978,
+      "damageTaken": 165,
+      "blocks": 0,
+      "dodges": 0,
+      "referencePlayerMetrics": {
+        "damageDealt": 165.00000000000003,
+        "damageTaken": 89.39775424000001,
+        "blocks": 1,
+        "dodges": 18,
+        "attacks": 3,
+        "abilities": {
+          "ward": 3,
+          "rush": 4,
+          "nova": 1,
+          "mend": 1
+        }
+      },
+      "championMetrics": {
+        "damageDealt": 89.39775424000001,
+        "damageTaken": 165.00000000000003,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 20,
+        "abilities": {
+          "bolt": 2,
+          "ember": 1
+        }
+      },
+      "keyDecisions": 249,
+      "actionTimeline": [
+        {
+          "seconds": 0.7,
+          "type": "ability-fired",
+          "action": "bolt"
+        },
+        {
+          "seconds": 1.0667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 2.55,
+          "type": "ability-fired",
+          "action": "ember"
+        },
+        {
+          "seconds": 2.9667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 4.0833,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 5.2,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 6.7,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 8.3667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 10.0167,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 11.6833,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 13.35,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 15,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 16.6667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 19.15,
+          "type": "ability-fired",
+          "action": "bolt"
+        },
+        {
+          "seconds": 19.5167,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 21.1667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 22.8167,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 24.4833,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 26.15,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 27.8,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 29.4667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 31.1167,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 32.7833,
+          "type": "attack-start",
+          "action": "scepter"
+        }
+      ]
+    },
+    {
+      "generation": 1,
+      "championId": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "fingerprint": "champion-v1-cb8dbd3cf6bd2aad",
+      "seed": 173,
+      "style": "edge",
+      "initialStats": {
+        "armor": "balanced",
+        "maximumHealth": 150,
+        "maximumResolve": 100,
+        "maximumPoise": 60
+      },
+      "observedSeconds": 19.0333,
+      "outcome": "victory",
+      "referencePlayerHP": 12.5222,
+      "championHP": 0,
+      "meanRange": 3.6964,
+      "meanRangeAfterThreeSeconds": 3.4976,
+      "weaponStarts": {
+        "chain-lash": 10,
+        "longsword": 6
+      },
+      "weaponSwaps": 5,
+      "firedAbilities": {
+        "nova": 1,
+        "rush": 1,
+        "ward": 1
+      },
+      "projectiles": {},
+      "damageDealt": 125.4778,
+      "damageTaken": 150,
+      "blocks": 0,
+      "dodges": 0,
+      "referencePlayerMetrics": {
+        "damageDealt": 150,
+        "damageTaken": 125.47781376,
+        "blocks": 1,
+        "dodges": 7,
+        "attacks": 4,
+        "abilities": {
+          "ward": 2,
+          "rush": 3,
+          "nova": 2,
+          "mend": 1
+        }
+      },
+      "championMetrics": {
+        "damageDealt": 125.47781376,
+        "damageTaken": 150,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 16,
+        "abilities": {
+          "ward": 1,
+          "nova": 1,
+          "rush": 1
+        }
+      },
+      "keyDecisions": 143,
+      "actionTimeline": [
+        {
+          "seconds": 0.4167,
+          "type": "swap"
+        },
+        {
+          "seconds": 1.25,
+          "type": "ability-fired",
+          "action": "ward"
+        },
+        {
+          "seconds": 2.05,
+          "type": "ability-fired",
+          "action": "nova"
+        },
+        {
+          "seconds": 2.7167,
+          "type": "ability-fired",
+          "action": "rush"
+        },
+        {
+          "seconds": 3.25,
+          "type": "swap"
+        },
+        {
+          "seconds": 3.5333,
+          "type": "attack-start",
+          "action": "longsword"
+        },
+        {
+          "seconds": 4.3833,
+          "type": "attack-start",
+          "action": "longsword"
+        },
+        {
+          "seconds": 5.0833,
+          "type": "attack-start",
+          "action": "longsword"
+        },
+        {
+          "seconds": 5.7833,
+          "type": "attack-start",
+          "action": "longsword"
+        },
+        {
+          "seconds": 6.4833,
+          "type": "attack-start",
+          "action": "longsword"
+        },
+        {
+          "seconds": 7.2167,
+          "type": "swap"
+        },
+        {
+          "seconds": 7.7833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 8.4667,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 9.4833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 10.9,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 12,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 12.9,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 14.0167,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 15.4333,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 16.3333,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 17.4167,
+          "type": "swap"
+        },
+        {
+          "seconds": 17.7,
+          "type": "attack-start",
+          "action": "longsword"
+        },
+        {
+          "seconds": 18.55,
+          "type": "swap"
+        },
+        {
+          "seconds": 18.8333,
+          "type": "attack-start",
+          "action": "chain-lash"
+        }
+      ]
+    },
+    {
+      "generation": 2,
+      "championId": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+      "fingerprint": "champion-v1-778d0e21ff49c142",
+      "seed": 173,
+      "style": "conduit",
+      "initialStats": {
+        "armor": "heavy",
+        "maximumHealth": 165,
+        "maximumResolve": 100,
+        "maximumPoise": 80
+      },
+      "observedSeconds": 30.75,
+      "outcome": "victory",
+      "referencePlayerHP": 112.6777,
+      "championHP": 0,
+      "meanRange": 6.1714,
+      "meanRangeAfterThreeSeconds": 5.8795,
+      "weaponStarts": {
+        "chain-lash": 8,
+        "scepter": 11
+      },
+      "weaponSwaps": 1,
+      "firedAbilities": {
+        "bolt": 3,
+        "ember": 2
+      },
+      "projectiles": {
+        "bolt": 3,
+        "ember": 6,
+        "scepter": 11
+      },
+      "damageDealt": 57.3223,
+      "damageTaken": 165,
+      "blocks": 0,
+      "dodges": 0,
+      "referencePlayerMetrics": {
+        "damageDealt": 165.00000000000003,
+        "damageTaken": 57.322256,
+        "blocks": 0,
+        "dodges": 17,
+        "attacks": 2,
+        "abilities": {
+          "ward": 3,
+          "rush": 4,
+          "nova": 2,
+          "mend": 1
+        }
+      },
+      "championMetrics": {
+        "damageDealt": 57.322256,
+        "damageTaken": 165.00000000000003,
+        "blocks": 0,
+        "dodges": 0,
+        "attacks": 19,
+        "abilities": {
+          "bolt": 3,
+          "ember": 2
+        }
+      },
+      "keyDecisions": 231,
+      "actionTimeline": [
+        {
+          "seconds": 0.7,
+          "type": "ability-fired",
+          "action": "bolt"
+        },
+        {
+          "seconds": 1.0667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 2.55,
+          "type": "ability-fired",
+          "action": "ember"
+        },
+        {
+          "seconds": 2.9667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 4.0833,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 5.95,
+          "type": "ability-fired",
+          "action": "bolt"
+        },
+        {
+          "seconds": 6.3167,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 7.7667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 9.4333,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 11.1,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 12.75,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 14.8667,
+          "type": "ability-fired",
+          "action": "bolt"
+        },
+        {
+          "seconds": 15.6,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 17.25,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 19.9,
+          "type": "ability-fired",
+          "action": "ember"
+        },
+        {
+          "seconds": 20.3667,
+          "type": "attack-start",
+          "action": "scepter"
+        },
+        {
+          "seconds": 21.6667,
+          "type": "swap"
+        },
+        {
+          "seconds": 21.95,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 23,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 24.25,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 25.5,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 26.75,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 28.1833,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 29.3167,
+          "type": "attack-start",
+          "action": "chain-lash"
+        },
+        {
+          "seconds": 30.7333,
+          "type": "attack-start",
+          "action": "chain-lash"
+        }
+      ]
+    }
+  ],
+  "matchedWindows": [
+    {
+      "seed": 172,
+      "commonObservationSeconds": 19.1667,
+      "champions": [
+        {
+          "generation": 1,
+          "style": "edge",
+          "meanRange": 3.8245,
+          "weaponStarts": {
+            "chain-lash": 13
+          },
+          "weaponSwaps": 1,
+          "firedAbilities": {
+            "nova": 1,
+            "rush": 2,
+            "ward": 1
+          },
+          "projectileCount": 0,
+          "damageDealt": 99.1464,
+          "blocks": 0,
+          "dodges": 0
+        },
+        {
+          "generation": 2,
+          "style": "conduit",
+          "meanRange": 7.81,
+          "weaponStarts": {
+            "scepter": 11
+          },
+          "weaponSwaps": 0,
+          "firedAbilities": {
+            "bolt": 2,
+            "ember": 1
+          },
+          "projectileCount": 16,
+          "damageDealt": 36.737,
+          "blocks": 0,
+          "dodges": 0
+        }
+      ]
+    },
+    {
+      "seed": 173,
+      "commonObservationSeconds": 19.0333,
+      "champions": [
+        {
+          "generation": 1,
+          "style": "edge",
+          "meanRange": 3.6964,
+          "weaponStarts": {
+            "chain-lash": 10,
+            "longsword": 6
+          },
+          "weaponSwaps": 5,
+          "firedAbilities": {
+            "nova": 1,
+            "rush": 1,
+            "ward": 1
+          },
+          "projectileCount": 0,
+          "damageDealt": 125.4778,
+          "blocks": 0,
+          "dodges": 0
+        },
+        {
+          "generation": 2,
+          "style": "conduit",
+          "meanRange": 7.4096,
+          "weaponStarts": {
+            "scepter": 10
+          },
+          "weaponSwaps": 0,
+          "firedAbilities": {
+            "bolt": 3,
+            "ember": 1
+          },
+          "projectileCount": 16,
+          "damageDealt": 0,
+          "blocks": 0,
+          "dodges": 0
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "source": {
+    "path": "docs/evidence/phase4-actual-save.json",
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766"
+  },
+  "sourceHashes": {
+    "src/combat.ts": "6e23151b015c773638799b230cd0c3f9e46b6c358e9ec06ec25c4ab816887adc",
+    "src/data.ts": "4c50c40cddf0a1564e5ba437b44d629c2ba2dbde91d7be93e6877ace8905647a",
+    "src/inheritance.ts": "5f9478294c18fa48f6c127eb4404620ee097a53f023d9e3170dbfdf834d361ed",
+    "src/champions.ts": "65bafbe415ed7e566d14d2323da8e5deae1a6e57586f32455a35dd5635b33f4f",
+    "scripts/play-policy.mjs": "2b2baa0d7dd8841e4c5d191f3e415fe714b58a70ed3440cade5767089e9f9783"
+  },
+  "finishedAt": "2026-12-10T04:13:43.314Z"
+}

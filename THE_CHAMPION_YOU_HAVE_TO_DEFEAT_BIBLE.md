@@ -47,3 +47,15 @@ Champion snapshots preserve the actual final build, style influences, supported 
 IndexedDB transactions serialize fresh reads and writes, resolve only on complete, and preserve old data on abort. Completion is unique by campaign ID. Exports/imports validate and merge history; conflicting records or active progress are rejected. Invalid existing data is reported, never silently reset. Persistence tests include quota/abort failure, concurrent completion, duplicate retries, invalid imports, and ten history records. Actual browser campaign verification is recorded separately.
 
 Phase 3 actual-gameplay gate passed: one four-encounter campaign created generation 1 from its actual acquired chain-lash build, then restored it byte-for-byte after reload. Practice did not create another record. Save import, conflict/corruption handling and abandonment/restart paths are verified separately. The current build passes 131 automated tests plus 23 campaign and 36 save-flow browser checks. Historical-champion encounters remain Phase 4 work.
+
+## Phase 3 remote gate verified
+
+Checkpoint `542fa1dbfcd83b16283222658d80db917b5d27a2` matches the verified staged tree `4f3660d38f16e4820bcba1ae743d0b54f81e7876`. Validate game run [48468171988](https://github.com/westkitty/recurring-bosses/actions/runs/48468171988) succeeded. Pages run 48468171978 correctly skipped the development branch.
+
+## Phase 4 — the first victory becomes opposition
+
+Historical selection resolves exact validated builds and feeds them to the ordinary shared executor. One archived champion replaces the fourth baseline; with multiple generations, an older champion also appears. No generation-based stats, replayed input or unowned actions are introduced. Compatible melee switching, directional Slipstep and a bounded movement attempt after a stalemate make the policy useful across inherited combinations. Inheritance schema and fingerprints remain unchanged.
+
+A second actual browser expedition used scepter/chain lash, heavy armor, Vigor, and bolt/nova/ember/mend. All four encounters were won: 16.5, 19.7, 16.9 and 13.8 simulation seconds. The fourth opponent was the actual first champion, which attacked, fired its inherited abilities, dealt damage, and reached zero vitality. Completion created generation two, `champion-ebbe6898-81e6-4b7c-bd02-b73009975585`, fingerprint `champion-v1-778d0e21ff49c142`, with generation one as its historical parent.
+
+Fifty-seven actual browser checks passed, including exact final-build inheritance, byte-identical old-record preservation, two usable full-model previews, export, reload, zero console errors and zero failed assets. Both actual snapshots are retained in `docs/evidence/phase4-actual-save.json`; no example champions are preloaded into the product. Inspection confirms distinct balanced Edge and heavy Conduit silhouettes, weapons and emitters. The initial controller defeat is retained separately and was corrected without changing game difficulty.

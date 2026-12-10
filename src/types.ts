@@ -27,7 +27,7 @@ export type Actor = {
   action: ActionState | null; stateTime: number; invulnerable: number; flash: number;
   guarding: boolean; guardTime: number; combo: number; lastAttack: number; dodgeDir: V2;
   cooldowns: Record<string, number>; statuses: Record<string, number>;
-  ai: { nextDecision: number; intent: Intent; preferredRange: number; style: Style; reaction: number; strafe: number } | null;
+  ai: { nextDecision: number; intent: Intent; preferredRange: number; style: Style; reaction: number; strafe: number; lastContact?: number; observedDamage?: number } | null;
   metrics: { damageDealt: number; damageTaken: number; blocks: number; dodges: number; attacks: number; abilities: Record<string, number> };
 };
 export type Intent = { moveX: number; moveZ: number; attack: boolean; block: boolean; dodge: boolean; skill: number | null; swap: boolean; aim?: number };
@@ -35,7 +35,7 @@ export type Projectile = { id: number; owner: string; actionId?: string; x: numb
 export type Effect = { id: number; kind: string; x: number; z: number; radius: number; ttl: number; maxTtl: number; color: number; angle?: number; text?: string };
 export type CombatEvent = { tick: number; type: string; actor: string; target?: string; value?: number; action?: string; x: number; z: number };
 export type World = { actors: Actor[]; projectiles: Projectile[]; effects: Effect[]; events: CombatEvent[]; time: number; tick: number; mode: 'realm' | 'practice' | 'campaign' | 'exhibition'; result: 'running' | 'victory' | 'defeat'; arenaRadius: number; obstacles: Array<V2 & {r:number}>; seed: number };
-export type ViewState = { mode: 'title' | 'realm' | 'combat' | 'construction' | 'replay'; lockOn: boolean; reducedMotion: boolean; cameraYaw: number; cameraPitch: number; constructionProgress?: number };
+export type ViewState = { mode: 'title' | 'realm' | 'combat' | 'construction' | 'replay' | 'inspect'; lockOn: boolean; reducedMotion: boolean; cameraYaw: number; cameraPitch: number; constructionProgress?: number; inspectionBottom?: number };
 export type Quality = 'low' | 'medium' | 'high';
 export type Encounter = { kind: 'baseline' | 'champion'; id: string };
 export type BattleRecord = { index: number; opponentId: string; duration: number; damageDealt: number; damageTaken: number; weapons: [string, string]; abilities: string[] };

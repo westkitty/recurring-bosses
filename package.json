@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:browser": "node scripts/browser-check.mjs",
-    "test:campaign": "node scripts/campaign-check.mjs"
+    "test:campaign": "node scripts/campaign-check.mjs",
+    "test:historical": "node scripts/historical-check.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

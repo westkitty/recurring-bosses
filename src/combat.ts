@@ -21,7 +21,7 @@ export function lineOfSight(w:World,a:V2,b:V2):boolean {return !w.obstacles.some
 export function makeActor(id:string,label:string,side:'player'|'enemy',build:Build,pos:V2):Actor {
   const maxHp=120+build.upgrades.vitality*12+(build.charm==='vigor'?18:0)+(build.armor==='heavy'?15:0);
   const style=buildStyle(build); const maxPoise=build.armor==='heavy'?80:build.armor==='light'?42:60;
-  return {id,label,side,pos:{...pos},prev:{...pos},facing:side==='player'?Math.PI:0,hp:maxHp,maxHp,stamina:100,maxStamina:100,poise:maxPoise,maxPoise,build:copyBuild(build),state:'idle',queued:null,action:null,stateTime:0,invulnerable:0,flash:0,guarding:false,guardTime:0,combo:0,lastAttack:-10,dodgeDir:{x:0,z:0},cooldowns:{},statuses:{},ai:side==='enemy'?{nextDecision:.4,intent:{...IDLE},preferredRange:style==='distance'?9:2.5,style,reaction:.27,strafe:id.length%2?1:-1}:null,metrics:{damageDealt:0,damageTaken:0,blocks:0,dodges:0,attacks:0,abilities:{}}};
+  return {id,label,side,pos:{...pos},prev:{...pos},facing:side==='player'?Math.PI:0,hp:maxHp,maxHp,stamina:100,maxStamina:100,poise:maxPoise,maxPoise,build:copyBuild(build),state:'idle',queued:null,action:null,stateTime:0,invulnerable:0,flash:0,guarding:false,guardTime:0,combo:0,lastAttack:-10,dodgeDir:{x:0,z:0},cooldowns:{},statuses:{},ai:side==='enemy'?{nextDecision:.4,intent:{...IDLE},preferredRange:style==='distance'?9:2.5,style,reaction:.27,strafe:id.length%2?1:-1,lastContact:0,observedDamage:0}:null,metrics:{damageDealt:0,damageTaken:0,blocks:0,dodges:0,attacks:0,abilities:{}}};
 }
 export function makeWorld(mode:World['mode'],build:Build,enemyBuild:Build,label='The First Measure'):World {
   return {actors:[makeActor('player','You', 'player',build,{x:0,z:6}),makeActor('opponent',label,'enemy',enemyBuild,{x:0,z:-5})],projectiles:[],effects:[],events:[],time:0,tick:0,mode,result:'running',arenaRadius:14,obstacles:[],seed:173};
@@ -101,7 +101,8 @@ function startAction(w:World,a:Actor,intent:Intent):void {
   if(intent.skill!==null&&a.build.abilities[intent.skill]){
     const def=abilityById(a.build.abilities[intent.skill]);if((a.cooldowns[def.id]||0)>0||a.stamina<def.cost)return;
     a.stamina-=def.cost;a.cooldowns[def.id]=def.cooldown*(1-a.build.upgrades.haste*.04)*(a.build.charm==='focus'?.9:1);
-    a.action={id:def.id,kind:'ability',elapsed:0,windup:def.windup,active:.05,recovery:def.recovery,facing:a.facing,hitIds:[],fired:false,combo:0};
+    const committedFacing=def.id==='blink'&&Math.hypot(intent.moveX,intent.moveZ)>.1?Math.atan2(intent.moveX,intent.moveZ):a.facing;
+    a.action={id:def.id,kind:'ability',elapsed:0,windup:def.windup,active:.05,recovery:def.recovery,facing:committedFacing,hitIds:[],fired:false,combo:0};
     a.state='windup';a.guarding=false;a.metrics.abilities[def.id]=(a.metrics.abilities[def.id]||0)+1;emit(w,'ability-start',a,undefined,undefined,def.id);return;
   }
   if(intent.attack&&!intent.block){const def=weaponById(a.build.weapons[a.build.activeWeapon]);if(a.stamina<def.cost)return;
@@ -111,6 +112,9 @@ function startAction(w:World,a:Actor,intent:Intent):void {
 }
 export function evaluateAI(w:World,a:Actor,target:Actor):Intent {
   const ai=a.ai!,d=dist(a.pos,target.pos),aim=aimAt(a,target),dir=norm(target.pos.x-a.pos.x,target.pos.z-a.pos.z);
+  const damageContact=a.metrics.damageDealt+a.metrics.damageTaken;
+  if(ai.lastContact===undefined||ai.observedDamage===undefined||damageContact!==ai.observedDamage){ai.lastContact=w.time;ai.observedDamage=damageContact;}
+  const stalledFor=w.time-ai.lastContact;
   const active=weaponById(a.build.weapons[a.build.activeWeapon]),ranged=active.shots>0;
   const preferred=ranged?Math.min(active.range*.7,ai.style==='conduit'?6.5:9.5):Math.max(1.5,active.range-(ai.style==='edge'?.8:.3));
   ai.preferredRange=preferred;
@@ -130,7 +134,8 @@ export function evaluateAI(w:World,a:Actor,target:Actor):Intent {
   let bestScore=0;
   for(let i=0;i<a.build.abilities.length;i++){
     const ab=abilityById(a.build.abilities[i]);
-    if(a.cooldowns[ab.id]>0||a.stamina<ab.cost+8||d<ab.policy.minRange||d>ab.policy.maxRange)continue;
+    const retreatBlink=ab.id==='blink'&&ranged&&d<Math.min(5.5,preferred-.8);
+    if(a.cooldowns[ab.id]>0||a.stamina<ab.cost+8||(!retreatBlink&&d<ab.policy.minRange)||d>ab.policy.maxRange)continue;
     let score=0;
     if(ab.id==='mend')score=a.hp<a.maxHp*.6?90:0;
     else if(ab.id==='siphon')score=a.hp<a.maxHp*.8&&lineOfSight(w,a.pos,target.pos)?75:0;
@@ -139,6 +144,7 @@ export function evaluateAI(w:World,a:Actor,target:Actor):Intent {
     else if(ab.id==='focus')score=!a.statuses.focus?22:0;
     else if(ab.id==='haste')score=!a.statuses.haste&&(a.stamina<55||d>5)?25:0;
     else if(ab.id==='orbit')score=!a.statuses.orbit&&d<3.5?42:0;
+    else if(ab.id==='blink')score=ranged?(retreatBlink?55:0):d>3.5?35:0;
     else if(ab.policy.role==='move')score=d>3.5?35:0;
     else if(lineOfSight(w,a.pos,target.pos)){
       const useful=ab.id==='frost'||ab.id==='tether'?!target.statuses.slow:ab.id==='ember'?!target.statuses.burn:true;
@@ -146,11 +152,21 @@ export function evaluateAI(w:World,a:Actor,target:Actor):Intent {
     }
     if(score>bestScore){bestScore=score;intent.skill=i;}
   }
-  if(intent.skill!==null)intent.attack=false;
+  if(intent.skill!==null){
+    intent.attack=false;
+    if(a.build.abilities[intent.skill]==='blink'&&ranged){intent.moveX=-dir.x;intent.moveZ=-dir.z;intent.dodge=false;intent.block=false;}
+  }
   const alternate=weaponById(a.build.weapons[a.build.activeWeapon===0?1:0]);
   const swapForReach=d>active.range+1&&alternate.range>active.range+1;
-  const swapForClose=d<2.3&&((ranged&&alternate.shots===0)||(active.kind==='halberd'&&alternate.kind==='hammer'));
+  const fasterMelee=!ranged&&alternate.shots===0&&d<=alternate.range+.2&&alternate.windup<active.windup&&alternate.windup+alternate.active+alternate.recovery<=active.windup+active.active+active.recovery-.15;
+  const swapForClose=d<2.3&&((ranged&&alternate.shots===0)||(active.kind==='halberd'&&alternate.kind==='hammer')||fasterMelee);
   if(a.state==='idle'&&(swapForReach||swapForClose)){intent.swap=true;intent.attack=false;intent.skill=null;}
+  // A short movement-only attempt breaks circling or obstacle pinning, without an enrage bonus.
+  if(stalledFor>=8&&(stalledFor-8)%4<1.25){
+    const turn=ai.strafe*(Math.floor((stalledFor-8)/4)%2?-1:1),advance=lineOfSight(w,a.pos,target.pos)?(d>Math.min(active.range*.65,4)?.85:0):.35;
+    intent.moveX=dir.x*advance-dir.z*turn;intent.moveZ=dir.z*advance+dir.x*turn;
+    intent.attack=false;intent.skill=null;intent.swap=false;
+  }
   return intent;
 }
 

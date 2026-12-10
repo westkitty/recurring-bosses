@@ -1,0 +1,223 @@
+{
+  "phase": 4,
+  "startedAt": "2026-12-10T04:02:31.144Z",
+  "evidenceLevel": "Actual rendered Chromium gameplay through visible UI and ordinary keyboard input; read-only runtime snapshots.",
+  "protocol": "Import the genuine Phase 3 champion, choose a distinct Conduit build in the Armory, win three baseline encounters and the historical champion, keep gear and take power/vitality/haste, then inspect, preview, export and reload both records.",
+  "buildVariant": "defensive",
+  "noStateInjection": true,
+  "performanceClaim": false,
+  "checks": [
+    {
+      "label": "Requested Conduit build variant is supported",
+      "passed": true,
+      "details": "defensive"
+    },
+    {
+      "label": "Input is the genuine one-champion Phase 3 export",
+      "passed": true
+    },
+    {
+      "label": "Test begins with a fresh browser profile",
+      "passed": true
+    },
+    {
+      "label": "UI import preserves the original champion byte-for-byte",
+      "passed": true
+    },
+    {
+      "label": "Actual Armory build matches the selected Conduit variant",
+      "passed": true,
+      "details": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      }
+    },
+    {
+      "label": "New run uses a substantially different combat build",
+      "passed": true
+    },
+    {
+      "label": "One historical record schedules three baselines then the actual champion",
+      "passed": true,
+      "details": [
+        {
+          "kind": "baseline",
+          "id": "edge"
+        },
+        {
+          "kind": "baseline",
+          "id": "bulwark"
+        },
+        {
+          "kind": "baseline",
+          "id": "distance"
+        },
+        {
+          "kind": "champion",
+          "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+        }
+      ]
+    },
+    {
+      "label": "Actual encounter won: 1",
+      "passed": false,
+      "details": {
+        "seconds": 18.1,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 146.95999999999935,
+              "damageTaken": 152.99999999999997,
+              "blocks": 1,
+              "dodges": 3,
+              "attacks": 5,
+              "abilities": {
+                "bolt": 3,
+                "nova": 2,
+                "ember": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 5,
+            "metrics": {
+              "damageDealt": 152.99999999999997,
+              "damageTaken": 146.95999999999935,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 9,
+              "abilities": {
+                "haste": 2,
+                "rush": 3,
+                "mend": 1,
+                "riposte": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "outcome": "FAIL: actual first encounter defeat; controller never requested the equipped Mend and did not preserve healing resources.",
+  "battles": [
+    {
+      "bout": 0,
+      "encounter": {
+        "kind": "baseline",
+        "id": "edge"
+      },
+      "summary": {
+        "seconds": 18.1,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 146.95999999999935,
+              "damageTaken": 152.99999999999997,
+              "blocks": 1,
+              "dodges": 3,
+              "attacks": 5,
+              "abilities": {
+                "bolt": 3,
+                "nova": 2,
+                "ember": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 5,
+            "metrics": {
+              "damageDealt": 152.99999999999997,
+              "damageTaken": 146.95999999999935,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 9,
+              "abilities": {
+                "haste": 2,
+                "rush": 3,
+                "mend": 1,
+                "riposte": 2
+              }
+            }
+          }
+        ]
+      },
+      "finalPlayerBuild": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "enemyBuildAtStart": {
+        "weapons": [
+          "longsword",
+          "twin-knives"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "riposte",
+          "haste",
+          "mend"
+        ],
+        "armor": "light",
+        "charm": "edge",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "configuration": {
+        "mode": "ranged",
+        "range": 6,
+        "strafe": false,
+        "reserve": 10,
+        "spells": true
+      },
+      "observedResourceBounds": {
+        "playerMinimumStamina": 1.0333333333333334,
+        "enemyMinimumStamina": 50.83333333333384
+      }
+    }
+  ],
+  "sourceSHA256": "b4296422932bf3e97a575d7424807594111c4c2d1d4a35fe21b020194b6f9a45",
+  "scope": "Preserved failed browser attempt. Controller corrections are separate from runtime rules; no victory injected."
+}

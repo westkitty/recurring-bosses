@@ -7,6 +7,7 @@ import { GameInput } from './input';
 import { openArmory } from './armory';
 import { createCampaign, recordVictory, rewardOffers, takeReward, type Upgrade } from './campaign';
 import { openSaveStore, type SaveStore } from './save';
+import { encounterDetails, makeEncounterWorld, planExpedition } from './champions';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!;
 canvas.tabIndex = 0;
@@ -28,6 +29,7 @@ const escapeHTML = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<
 let build = freshBuild();
 let state: 'title' | 'combat' | 'pause' | 'result' | 'reward' | 'saving' = 'title';
 let menu = 'home';
+let previewChampion: Champion | null = null;
 let selectedOpponent = 'edge';
 const opponent = () => BASELINES.find(b => b.id === selectedOpponent) || BASELINES[0];
 let world = makeWorld('practice', build, opponent().build, opponent().name);
@@ -41,7 +43,7 @@ let combatOpponentId = '';
 const clock = new FixedClock();
 let previous = performance.now() / 1000, elapsed = 0, lastHUD = 0, resultHandled = false;
 let pending: Intent = { ...IDLE };
-let lastBattle: { campaignId: string | null; bout: number | null; opponentId: string; mode: World['mode']; summary: ReturnType<typeof summarizeCombat>; build: Build; abilityEvents: World['events'] } | null = null;
+let lastBattle: { campaignId: string | null; bout: number | null; opponentId: string; mode: World['mode']; summary: ReturnType<typeof summarizeCombat>; build: Build; enemyBuild: Build; events: World['events']; abilityEvents: World['events'] } | null = null;
 let toastTimer: ReturnType<typeof setTimeout>;
 
 function toast(text: string) {
@@ -49,6 +51,7 @@ function toast(text: string) {
   toastTimer = setTimeout(() => ui('toast').classList.remove('show'), 2400);
 }
 function title() {
+  document.body.classList.remove('inspection-view'); screen.classList.remove('preview-screen'); previewChampion = null;
   state = 'title'; menu = 'home'; hud.hidden = true; screen.hidden = false; input?.setEnabled(false);
   world = makeWorld('practice', build, opponent().build, opponent().name);
   screen.innerHTML = `
@@ -96,10 +99,11 @@ function startCampaignBout() {
   campaign = save.activeCampaign;
   if (!campaign || campaign.status !== 'ready') return;
   const encounter = campaign.encounters[campaign.bout];
-  const baseline = BASELINES.find(b => b.id === encounter.id);
-  if (encounter.kind !== 'baseline' || !baseline) { storageError = 'This expedition references an opponent that is not available in this build.'; title(); return; }
-  const next = makeWorld('campaign', campaign.build, baseline.build, baseline.name); next.seed = campaign.seed ^ campaign.bout;
-  startCombat(next, encounter.id); toast(`Encounter ${campaign.bout + 1} of 4 · ${baseline.name}`);
+  try {
+    const details = encounterDetails(encounter, save.champions);
+    const next = makeEncounterWorld(campaign.build, encounter, save.champions, (campaign.seed ^ campaign.bout) >>> 0);
+    startCombat(next, encounter.id); toast(`Encounter ${campaign.bout + 1} of 4 · ${details.label}`);
+  } catch (error) { storageError = String(error); title(); }
 }
 async function loadStorage() {
   try { storage?.close(); storage = await openSaveStore(); save = await storage.read(); storageError = ''; }
@@ -111,7 +115,8 @@ async function beginExpedition() {
   if (save.activeCampaign?.status === 'reward') { showReward(); return; }
   if (save.activeCampaign?.status === 'ready') { startCampaignBout(); return; }
   if (save.activeCampaign?.status === 'complete') { await persistAndAdvance(save.activeCampaign); return; }
-  await persistAndAdvance(createCampaign(build));
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  await persistAndAdvance(createCampaign(build, { seed, encounters: planExpedition(save.champions, seed) }));
 }
 function savingScreen() {
   state = 'saving'; input.setEnabled(false); hud.hidden = true; screen.hidden = false;
@@ -167,6 +172,7 @@ function showCompletion(champion: Champion, created: boolean) {
   ui('inspect-new').onclick = () => inspectChampion(champion); ui('leave').onclick = title; ui('inspect-new').focus();
 }
 function showArchive() {
+  document.body.classList.remove('inspection-view'); screen.classList.remove('preview-screen');
   state = 'title'; menu = 'archive'; input.setEnabled(false); hud.hidden = true; screen.hidden = false;
   screen.innerHTML = `<div class="panel archive-panel"><p class="eyebrow">THE LINEAGE · ${save.champions.length} PRESERVED</p><h2>Victory has<br>a memory.</h2><p>${save.champions.length ? 'Every record is an immutable snapshot of a completed expedition.' : 'No champions yet. Complete all four encounters to create the first.'}</p><div class="archive-grid">${[...save.champions].reverse().map(c => `<button class="gear-card" data-champion="${c.id}"><span class="card-family">GENERATION ${String(c.generation).padStart(2, '0')} · ${STYLES[c.style].name}</span><strong>${c.build.weapons.map(id => weaponById(id).name).join(' + ')}</strong><span>${c.build.armor} armor · ${c.build.abilities.map(id => abilityById(id).name).join(' / ')}</span><small>${escapeHTML(c.fingerprint)}</small></button>`).join('')}</div><div class="save-actions"><button id="export-save" class="secondary">EXPORT ARCHIVE</button><label class="secondary import-label">IMPORT & MERGE<input id="import-save" type="file" accept="application/json,.json"></label></div><p class="entry-note">Imports merge valid history. Conflicting records or different active expeditions are rejected. Export a backup before changing browsers.</p><p id="import-status" role="status"></p><button id="archive-back" class="text-button">RETURN</button></div>`;
   screen.querySelectorAll<HTMLButtonElement>('[data-champion]').forEach(b => b.onclick = () => { const c = save.champions.find(c => c.id === b.dataset.champion); if (c) inspectChampion(c); });
@@ -180,10 +186,20 @@ function showArchive() {
   ui('archive-back').focus();
 }
 function inspectChampion(c: Champion) {
+  document.body.classList.remove('inspection-view'); screen.classList.remove('preview-screen'); previewChampion = c;
   state = 'title'; menu = 'inspect'; input.setEnabled(false); hud.hidden = true; screen.hidden = false;
   world = makeWorld('practice', build, c.build, `Generation ${c.generation}`);
-  screen.innerHTML = `<div class="panel inspection-panel"><p class="eyebrow">GENERATION ${String(c.generation).padStart(2, '0')} · ${STYLES[c.style].name}</p><h2>A strategy,<br>preserved.</h2><dl class="inspection-data"><dt>Weapons</dt><dd>${c.build.weapons.map(id => weaponById(id).name).join(' / ')}</dd><dt>Armor / talisman</dt><dd>${c.build.armor} / ${c.build.charm}</dd><dt>Upgrades</dt><dd>Power ${c.build.upgrades.power} · Vitality ${c.build.upgrades.vitality} · Haste ${c.build.upgrades.haste}</dd><dt>Abilities</dt><dd>${c.build.abilities.map(id => abilityById(id).name).join(' / ')}</dd><dt>Expedition began</dt><dd>${new Date(c.createdAt).toLocaleString()}</dd><dt>Campaign</dt><dd>${escapeHTML(c.campaignId)}</dd><dt>Build fingerprint</dt><dd>${escapeHTML(c.fingerprint)}</dd></dl><div class="inspection-columns"><section><h3>Strengths</h3><ul>${c.strengths.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul></section><section><h3>Openings</h3><ul>${c.weaknesses.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul></section></div><h3>Supported combinations</h3><ul>${c.synergies.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul><p class="entry-note">${c.parentIds.length ? 'Historical opposition: ' + c.parentIds.map(escapeHTML).join(', ') : 'Foundational expedition · no historical parent.'}</p><button id="inspect-back" class="primary">BACK TO THE RECORDS</button></div>`;
-  ui('inspect-back').onclick = showArchive; ui('inspect-back').focus();
+  screen.innerHTML = `<div class="panel inspection-panel"><p class="eyebrow">GENERATION ${String(c.generation).padStart(2, '0')} · ${STYLES[c.style].name}</p><h2>A strategy,<br>preserved.</h2><dl class="inspection-data"><dt>Weapons</dt><dd>${c.build.weapons.map(id => weaponById(id).name).join(' / ')}</dd><dt>Armor / talisman</dt><dd>${c.build.armor} / ${c.build.charm}</dd><dt>Upgrades</dt><dd>Power ${c.build.upgrades.power} · Vitality ${c.build.upgrades.vitality} · Haste ${c.build.upgrades.haste}</dd><dt>Abilities</dt><dd>${c.build.abilities.map(id => abilityById(id).name).join(' / ')}</dd><dt>Expedition began</dt><dd>${new Date(c.createdAt).toLocaleString()}</dd><dt>Campaign</dt><dd>${escapeHTML(c.campaignId)}</dd><dt>Build fingerprint</dt><dd>${escapeHTML(c.fingerprint)}</dd></dl><div class="inspection-columns"><section><h3>Strengths</h3><ul>${c.strengths.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul></section><section><h3>Openings</h3><ul>${c.weaknesses.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul></section></div><h3>Supported combinations</h3><ul>${c.synergies.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul><p class="entry-note">${c.parentIds.length ? 'Historical opposition: ' + c.parentIds.map(escapeHTML).join(', ') : 'Foundational expedition · no historical parent.'}</p><button id="preview-champion" class="primary">VIEW THE CHAMPION MODEL</button><button id="inspect-back" class="secondary">BACK TO THE RECORDS</button></div>`;
+  ui('inspect-back').onclick = showArchive; ui('preview-champion').onclick = () => showChampionModel(c); ui('preview-champion').focus();
+}
+function showChampionModel(c: Champion) {
+  previewChampion = c; state = 'title'; menu = 'preview'; hud.hidden = true; screen.hidden = false;
+  world = makeWorld('practice', build, c.build, `Generation ${c.generation}`);
+  screen.classList.add('preview-screen'); document.body.classList.add('inspection-view');
+  input.reset(); input.setTouchContext([], false); input.setEnabled(true); input.yaw = .45; input.pitch = .32;
+  screen.innerHTML = `<div class="preview-caption"><p class="eyebrow">GENERATION ${String(c.generation).padStart(2, '0')} · ${STYLES[c.style].name}</p><h2>${c.build.weapons.map(id => weaponById(id).name).join(' + ')}</h2><p>${c.build.armor} armor · ${c.build.abilities.map(id => abilityById(id).name).join(' / ')}</p><div class="preview-buttons"><button id="preview-left" class="secondary" aria-label="Rotate champion view left">ROTATE LEFT</button><button id="preview-right" class="secondary" aria-label="Rotate champion view right">ROTATE RIGHT</button><button id="preview-back" class="secondary">BACK TO INSPECTION</button></div><p class="entry-note">Middle drag or J L I K to orbit · Drag on the right with touch · Escape to return</p></div>`;
+  ui('preview-left').onclick = () => { input.yaw -= .5; }; ui('preview-right').onclick = () => { input.yaw += .5; }; ui('preview-back').onclick = () => inspectChampion(c);
+  canvas.focus({ preventScroll: true });
 }
 function downloadJSON(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -202,7 +218,7 @@ function pause() {
 function resume() { state = 'combat'; screen.hidden = true; input.reset(); pending = { ...IDLE }; input.setEnabled(true); canvas.focus({ preventScroll: true }); clock.reset(); }
 function result() {
   resultHandled = true; input.setEnabled(false); const won = world.result === 'victory';
-  lastBattle = { campaignId: campaign?.id ?? null, bout: campaign?.bout ?? null, opponentId: combatOpponentId, mode: world.mode, summary: summarizeCombat(world), build: structuredClone(world.actors[0].build), abilityEvents: world.events.filter(e => e.type === 'ability-fired').slice(-64) };
+  lastBattle = { campaignId: campaign?.id ?? null, bout: campaign?.bout ?? null, opponentId: combatOpponentId, mode: world.mode, summary: summarizeCombat(world), build: structuredClone(world.actors[0].build), enemyBuild: structuredClone(world.actors[1].build), events: world.events.slice(-240), abilityEvents: world.events.filter(e => e.type === 'ability-fired').slice(-64) };
   if (world.mode === 'campaign' && campaign) {
     if (won) { try { void persistAndAdvance(recordVictory(campaign, world, combatOpponentId)); } catch (error) { saveFailure(error, title); } }
     else void clearCampaign(() => showBattleResult(false, true));
@@ -246,9 +262,11 @@ try {
         if (world.result !== 'running' && !resultHandled) result();
       }
     }
-    const vs: ViewState = { mode: state === 'title' ? 'title' : 'combat', lockOn, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, cameraYaw: input.yaw, cameraPitch: input.pitch };
+    if (menu === 'preview' && state === 'title') { const peek = input.read(); if (peek.pause && previewChampion) inspectChampion(previewChampion); }
+    const vs: ViewState = { mode: menu === 'preview' && state === 'title' ? 'inspect' : state === 'title' ? 'title' : 'combat', lockOn, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, cameraYaw: input.yaw, cameraPitch: input.pitch, inspectionBottom: menu === 'preview' ? (screen.querySelector<HTMLElement>('.preview-caption')?.offsetHeight ?? 180) + 12 : 0 };
     view.render(world, alpha, elapsed, vs, dt); if (now - lastHUD > .07) { lastHUD = now; updateHUD(); }
   });
+  window.addEventListener('keydown', event => { if (menu === 'preview' && event.code === 'Tab' && event.target === canvas) { event.preventDefault(); event.stopImmediatePropagation(); ui(event.shiftKey ? 'preview-back' : 'preview-left').focus(); } }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'combat') pause(); clock.reset(); });
   window.addEventListener('resize', () => view.resize()); window.addEventListener('blur', () => { if (state === 'combat') pause(); });
   window.addEventListener('pagehide', event => { if (!event.persisted) { storage?.close(); view.renderer.setAnimationLoop(null); input.dispose(); view.dispose(); } });
