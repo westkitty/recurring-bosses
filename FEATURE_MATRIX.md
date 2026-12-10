@@ -18,4 +18,6 @@
 | Replay | Actual encounter capture, playback, pause, seek, speed and return; authoritative world/save unchanged; bounded 45-second recorder |
 | Audio and settings | Native running AudioContext, bounded voices, actual graphics presets, persistent rebindings/sensitivity/motion/mute;195 automated tests and48 scoped browser checks |
 | Long-session resource stability | Six transition cycles/170-second acceptance; warmed96 geometries / 7 textures / 16 programs; hardware FPS unverified |
-| Final integration/publication | Phase 7 pending |
+| Production release | Fresh four-bout campaign against built repository-subpath assets: 49 checks passed, exact successor/construction/replay/export/reload |
+| Standalone file |39 offline file-origin checks, including combat/historical exhibition and save restoration; no network dependencies |
+| Public Pages deployment | Pending final main push/workflow evaluation; missing repository Pages configuration previously blocked deployment |

@@ -216,6 +216,29 @@ describe('atomic IndexedDB persistence', () => {
 });
 
 describe('save imports preserve existing progress', () => {
+  it('rejects complete checkpoints with unrecorded final equipment before any IndexedDB write', async () => {
+    const store = await open(); await finish(store, completedFixture('fixture-preserved-before-final-mismatch'));
+    const before = await store.read(), exported = await store.exportJSON();
+    const put = vi.spyOn(IDBObjectStore.prototype, 'put');
+    for (const kind of ['weapon', 'ability'] as const) {
+      const complete = completedFixture('fixture-invalid-final-' + kind);
+      if (kind === 'weapon') complete.build.weapons[0] = 'rapier'; else complete.build.abilities[0] = 'bolt';
+      await expect(store.importJSON(JSON.stringify(profile([], complete)))).rejects.toThrow(/equipment differs from the final recorded victory/);
+      expect(await store.read()).toEqual(before);
+      expect(await store.exportJSON()).toBe(exported);
+    }
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it('imports a consistent completed checkpoint and can commit its matching champion', async () => {
+    const store = await open(), complete = completedFixture('fixture-valid-final-import');
+    expect((await store.importJSON(JSON.stringify(profile([], complete)))).activeCampaign).toEqual(complete);
+    const result = await store.completeCampaign(complete);
+    expect(result.created).toBe(true); expect(result.save.activeCampaign).toBeNull();
+    expect(result.champion.build.weapons).toEqual(complete.victories[3].weapons);
+    expect(result.champion.build.abilities).toEqual(complete.victories[3].abilities);
+  });
+
   it('merges new records and active references against existing history without clearing current progress', async () => {
     const store = await open(), first = (await finish(store, completedFixture('fixture-import-first'))).champion;
     const current = readyFixture(completedFixture('fixture-import-active', first));await store.setCampaign(current);

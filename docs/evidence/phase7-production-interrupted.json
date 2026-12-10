@@ -1,0 +1,28 @@
+{
+  "phase": 7,
+  "passed": false,
+  "aborted": true,
+  "reason": "Release owner requested stop for two independently discovered runtime edge-case repairs before final build acceptance.",
+  "executionExitCode": 130,
+  "completionClaim": false,
+  "completedBouts": 0,
+  "saveExported": false,
+  "productionPrefix": "/recurring-bosses/",
+  "port": 4212,
+  "verifiedBeforeStop": {
+    "javascriptSha256": "442a8871b2ec249b7e34e27fd9763962012233934900afc2e0bfffb68898d13d",
+    "stylesheetSha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868",
+    "productionAssetsLoaded": true,
+    "freshProfile": true,
+    "defaultBuild": true,
+    "fourBaselinesScheduled": true
+  },
+  "lastObserved": {
+    "bout": 1,
+    "seconds": 5.016666666666654,
+    "playerHP": 124.447296,
+    "enemyHP": 98.8
+  },
+  "screenshot": "test-results/phase7-production-title-2026-12-10T04-53-30-123Z.png",
+  "cleanup": "Exec session terminated by Ctrl-C. The harness did not reach its normal finally evidence writer; no normal cleanup or frozen-readback pass is claimed."
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "champions": [
+    {
+      "schemaVersion": 1,
+      "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "generation": 1,
+      "seed": 4237237910,
+      "createdAt": "2026-12-10T04:56:20.221Z",
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      },
+      "style": "edge",
+      "styleInfluences": {
+        "edge": 3,
+        "bulwark": 2,
+        "distance": 2,
+        "conduit": 1
+      },
+      "strengths": [
+        "Balanced armor: 5.6 movement speed, 60 poise. Reduces incoming damage by 8%.",
+        "Maximum vitality: 150; maximum resolve remains 100.",
+        "Vigor charm: +18 maximum vitality.",
+        "Longsword: the third chained cut deals 25% more damage and reaches 0.35 units farther.",
+        "Recurve bow: a 23-unit/second arrow reaches 18 units; movement continues at 80% during its action.",
+        "Driving rush: Commit to a short forward charge and strike. The charge respects collision.",
+        "Second breath: Recover up to 32 vitality. Can be interrupted during the windup.",
+        "Ring of force: A close radial strike that interrupts and pushes enemies away.",
+        "Iron ward: Reduce incoming damage by 38% for six seconds. Defense still costs resolve.",
+        "Power upgrades multiply outgoing damage by 1.06 before charm and timed focus modifiers.",
+        "Haste upgrades multiply ability cooldowns by 0.96 before the Focus charm modifier."
+      ],
+      "weaknesses": [
+        "Balanced armor has 60 poise and 8% damage reduction; it cannot absorb attacks without limit.",
+        "Second breath can be interrupted during its 0.7-second windup.",
+        "All attacks and casts pay resolve and retain their windup, recovery and cooldown; generation grants no immunity or stat bonus."
+      ],
+      "synergies": [
+        "A ranged and melee pair supports reach-based swaps: the policy requests the longer weapon outside reach and a melee weapon inside 2.3 units. Swapping requires idle state.",
+        "Driving rush moves up to 3.84 units before its close strike, helping the equipped melee weapon enter reach while respecting collision.",
+        "Balanced armor and Iron ward multiply incoming damage by 0.92 × 0.62, before guard, counter and the minimum-hit floor."
+      ],
+      "parentIds": [],
+      "victories": 4,
+      "sourceVictories": [
+        {
+          "index": 0,
+          "opponentId": "edge",
+          "duration": 5.933333333333318,
+          "damageDealt": 120,
+          "damageTaken": 27.105408,
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        },
+        {
+          "index": 1,
+          "opponentId": "bulwark",
+          "duration": 24.983333333333196,
+          "damageDealt": 153,
+          "damageTaken": 58.9536,
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        },
+        {
+          "index": 2,
+          "opponentId": "distance",
+          "duration": 26.283333333333122,
+          "damageDealt": 120,
+          "damageTaken": 48.769200000000005,
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        },
+        {
+          "index": 3,
+          "opponentId": "conduit",
+          "duration": 11.033333333333461,
+          "damageDealt": 120.00000000000001,
+          "damageTaken": 5.686704000000001,
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ]
+        }
+      ],
+      "fingerprint": "champion-v1-62ed5803a3b51dce"
+    }
+  ],
+  "activeCampaign": null,
+  "completedCampaignIds": [
+    "363bb0de-cbd2-4920-babb-382d409bbdc4"
+  ]
+}

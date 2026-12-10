@@ -72,3 +72,7 @@ npm run typecheck
 ```
 
 These tests supplement actual browser campaign, refresh, save and import checks. They do not replace genuine gameplay evidence or target-browser IndexedDB verification.
+
+## Completed checkpoint consistency
+
+A completed active campaign must contain the same ordered weapons and abilities as its fourth recorded victory. Validation rejects disagreement before any imported data is written. This check applies only to completed runs; normal between-bout equipment rewards remain valid. Champion schema version and fingerprints are unchanged.

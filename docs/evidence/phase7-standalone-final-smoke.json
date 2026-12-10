@@ -1,0 +1,322 @@
+{
+  "phase": 7,
+  "mode": "smoke",
+  "startedAt": "2026-12-10T05:01:17.476Z",
+  "passed": true,
+  "evidenceLevel": "Actual built standalone HTML opened with file:// in headless Chromium. Browser context is offline and every HTTP(S) request is additionally aborted. No development or HTTP server is used.",
+  "protocol": "Bounded packaging-only verification: first require identical compiled JavaScript and CSS to the prior passing full offline run, then verify fresh file-origin startup, exact embedded licenses, earned-profile UI import, inspection, archive download, and same-file reload. No combat is performed in this bounded rerun.",
+  "campaignClaim": "This run does not complete a campaign or earn a new champion. The two historical records are imported from the separately recorded actual Phase 4 gameplay evidence.",
+  "stateInjection": false,
+  "limitations": [
+    "Headless Chromium with software SwiftShader is the tested environment. File-origin IndexedDB behavior may differ across browsers, profiles, and file locations. No physical-device performance claim is made."
+  ],
+  "artifact": {
+    "path": "/workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+    "bytes": 804960,
+    "sha256": "8b86ed41066f5e49a4f06c327f7eda4c947f693876baea0247441026b1393e2d",
+    "sourceInputs": [
+      {
+        "path": "index.html",
+        "bytes": 857,
+        "sha256": "ed5f50885381e7c218743c35024f724e6dddc4e46a139976285aa0d39397a4f0"
+      },
+      {
+        "path": "assets/index-D05sipxS.js",
+        "bytes": 778076,
+        "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+      },
+      {
+        "path": "assets/index-8tncF_Hj.css",
+        "bytes": 22685,
+        "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+      },
+      {
+        "path": "LICENSES.txt",
+        "bytes": 3430,
+        "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+      }
+    ]
+  },
+  "importedProfile": {
+    "path": "docs/evidence/phase4-actual-save.json",
+    "bytes": 9066,
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+    "champions": [
+      {
+        "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+        "generation": 1,
+        "fingerprint": "champion-v1-cb8dbd3cf6bd2aad"
+      },
+      {
+        "id": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+        "generation": 2,
+        "fingerprint": "champion-v1-778d0e21ff49c142"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "label": "The file is exactly the current production build with its scripts and CSS inlined",
+      "passed": true,
+      "details": {
+        "path": "/workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+        "bytes": 804960,
+        "sha256": "8b86ed41066f5e49a4f06c327f7eda4c947f693876baea0247441026b1393e2d",
+        "sourceInputs": [
+          {
+            "path": "index.html",
+            "bytes": 857,
+            "sha256": "ed5f50885381e7c218743c35024f724e6dddc4e46a139976285aa0d39397a4f0"
+          },
+          {
+            "path": "assets/index-D05sipxS.js",
+            "bytes": 778076,
+            "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+          },
+          {
+            "path": "assets/index-8tncF_Hj.css",
+            "bytes": 22685,
+            "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+          },
+          {
+            "path": "LICENSES.txt",
+            "bytes": 3430,
+            "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Two independent exports from the same build are byte-identical",
+      "passed": true,
+      "details": {
+        "sha256": "8b86ed41066f5e49a4f06c327f7eda4c947f693876baea0247441026b1393e2d"
+      }
+    },
+    {
+      "label": "Compiled gameplay JavaScript and CSS are byte-identical to the passing full offline combat run",
+      "passed": true,
+      "details": {
+        "path": "docs/evidence/phase7-standalone-browser.json",
+        "artifactSHA256": "0dd6789de53604856a98f55d834d8142c751e3743d6a6e4de236a849eefd1cb0",
+        "passed": true,
+        "runtimeInputs": [
+          {
+            "path": "assets/index-D05sipxS.js",
+            "bytes": 778076,
+            "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+          },
+          {
+            "path": "assets/index-8tncF_Hj.css",
+            "bytes": 22685,
+            "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+          }
+        ]
+      }
+    },
+    {
+      "label": "The import source is the two-record previously earned profile",
+      "passed": true
+    },
+    {
+      "label": "The inert embedded license notice preserves the exact app, Three.js and Vite license text",
+      "passed": true,
+      "details": {
+        "bytes": 3430,
+        "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+      }
+    },
+    {
+      "label": "Opening the local HTML displays the normal fresh title",
+      "passed": true
+    },
+    {
+      "label": "The fresh file-origin profile starts empty",
+      "passed": true
+    },
+    {
+      "label": "Practice and expedition controls are enabled after file-origin storage opens",
+      "passed": true
+    },
+    {
+      "label": "The visible quality selector switches to low detail",
+      "passed": true
+    },
+    {
+      "label": "Visible archive import preserves the exact two earned records and completion markers",
+      "passed": true
+    },
+    {
+      "label": "Both imported records appear as selectable archive cards",
+      "passed": true
+    },
+    {
+      "label": "Generation 1: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Generation 1: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 1: all four source victories remain inspectable",
+      "passed": true
+    },
+    {
+      "label": "Generation 2: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Generation 2: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 2: all four source victories remain inspectable",
+      "passed": true
+    },
+    {
+      "label": "Visible archive export downloads the exact saved profile while offline",
+      "passed": true,
+      "details": {
+        "path": "test-results/phase7-standalone-export-2026-12-10T05-01-17-476Z.json",
+        "bytes": 9066,
+        "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+        "suggestedFilename": "champion-lineage.json"
+      }
+    },
+    {
+      "label": "Reloading the same file restores both exact champions from IndexedDB",
+      "passed": true,
+      "details": {
+        "champions": 2,
+        "activeCampaign": null,
+        "sha256": "147656be7d08afa0e4d82234e81344f0a640510e354df5e6e4363adab1c956bf"
+      }
+    },
+    {
+      "label": "File-origin localStorage also restores the selected quality",
+      "passed": true
+    },
+    {
+      "label": "Reloaded generation 2: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Reloaded generation 2: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "The complete run attempted no HTTP, WebSocket, or additional file dependency",
+      "passed": true,
+      "details": {
+        "external": [],
+        "additionalFiles": []
+      }
+    },
+    {
+      "label": "No resource request failed",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No browser console or page errors occurred",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "test-results/phase7-standalone-title-2026-12-10T05-01-17-476Z.png",
+      "bytes": 530844,
+      "sha256": "fe84442a5c62a2c9fb38a9b8cee441d9cadaea6c4caf1a705736a7dcaed3edef",
+      "capture": "Unmodified visible browser viewport."
+    },
+    {
+      "path": "test-results/phase7-standalone-reloaded-inspection-2026-12-10T05-01-17-476Z.png",
+      "bytes": 346031,
+      "sha256": "dffdaad45601157a775a9ace1cc8813ca627a66d6f055b62fcf84f34e2a0a86b",
+      "capture": "Unmodified visible browser viewport."
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "unexpectedFileRequests": [],
+  "requests": [
+    {
+      "url": "file:///workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+      "type": "document"
+    },
+    {
+      "url": "file:///workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+      "type": "document"
+    }
+  ],
+  "fullCombatValidation": {
+    "path": "docs/evidence/phase7-standalone-browser.json",
+    "artifactSHA256": "0dd6789de53604856a98f55d834d8142c751e3743d6a6e4de236a849eefd1cb0",
+    "passed": true,
+    "runtimeInputs": [
+      {
+        "path": "assets/index-D05sipxS.js",
+        "bytes": 778076,
+        "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+      },
+      {
+        "path": "assets/index-8tncF_Hj.css",
+        "bytes": 22685,
+        "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+      }
+    ]
+  },
+  "storage": {
+    "available": true,
+    "protocol": "file:",
+    "scope": "Same file path and same Chromium browser context across reloads."
+  },
+  "environment": {
+    "browserVersion": "158.0.8127.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "offlineContext": true,
+    "httpRequestsAborted": true,
+    "viewport": {
+      "width": 1100,
+      "height": 700
+    },
+    "renderer": {
+      "calls": 290,
+      "triangles": 43758,
+      "geometries": 49,
+      "textures": 5,
+      "programs": 10,
+      "graphics": {
+        "quality": "medium",
+        "pixelRatio": 1,
+        "shadows": true,
+        "shadowMapSize": 1024,
+        "effectLimit": 32,
+        "stars": true,
+        "antialias": true
+      },
+      "camera": {
+        "x": 7.913416332957622,
+        "y": 10.5,
+        "z": 21.59577886966414,
+        "targetX": 0,
+        "targetY": 2,
+        "targetZ": -4,
+        "obstructionLimited": false,
+        "mode": "title"
+      }
+    }
+  },
+  "exportedProfile": {
+    "path": "test-results/phase7-standalone-export-2026-12-10T05-01-17-476Z.json",
+    "bytes": 9066,
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+    "suggestedFilename": "champion-lineage.json"
+  },
+  "browserClosed": true,
+  "finishedAt": "2026-12-10T05:01:44.626Z",
+  "wallSeconds": 27.15
+}

@@ -10,9 +10,13 @@ GitHub's trigger filter accepts branch pushes, then the build job compares the e
 
 ## What gets published
 
-The build validates the checkout and stages only `index.html`, `styles.css`, `app.js`, and `.nojekyll` into `dist-pages/`. Add public files to the staging step when needed. Use site-relative asset references such as `./styles.css` because project Pages sites can be served below a repository path. Keep Git metadata, source tooling, local configuration, and anything private out of the artifact.
+The workflow installs the pinned lockfile with Node 24, runs the game tests, builds the Vite application and runs the Python repository checks. It adds `.nojekyll` and uploads `dist/`, whose root contains `index.html` and repository-relative bundled JavaScript/CSS assets. The development sources, save fixtures, test screenshots and local configuration are not copied into that artifact. Production source maps are included for debugging; they contain the game source, not credentials.
 
-With a framework, add the necessary dependency installation, validation, and build steps. Upload the static export directory with `index.html` at its root. Set the framework's base path for the configured Pages URL, confirm asset references, and adapt the starter tests to the new entry point. Pages serves static output. An application requiring a server needs a separate host for the server component.
+The upload occurs before `configure-pages`, so a missing Pages site does not discard the validated deployment artifact. A failed configure step still fails the job and prevents deployment; no successful publication is implied. Enable the repository's supported Pages source and rerun the workflow on the default branch to publish that build.
+
+The game needs only a static host with WebGL2-capable clients. Champion generation, audio and saves run locally. `base: './'` supports the repository subpath. Release validation serves the production build beneath `/recurring-bosses/` rather than relying only on the dev server.
+
+The standalone exporter additionally combines the compiled runtime and styles into one downloadable HTML file. It is a separate distributable, not a successful Pages deployment. Browser storage belongs to each origin; export/import is the supported way to move champion history between the hosted game and an offline file.
 
 ## Diagnose a failed or skipped run
 

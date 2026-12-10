@@ -30,7 +30,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/configure-pages@v5
       - name: Validate repository
         run: python3 -m unittest discover -s tests -v
       - name: Stage public files
@@ -39,6 +38,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Retain the deployable artifact even if repository Pages setup is unavailable.
+      - uses: actions/configure-pages@v5
 
   deploy:
     needs: build

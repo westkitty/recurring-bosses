@@ -27,6 +27,10 @@ export function validateCampaign(value: unknown): Campaign {
     const equipment = validateBuild({ ...build, weapons: r.weapons, abilities: r.abilities });
     return { index, opponentId: encounters[index].id, duration: number(r.duration, 86400), damageDealt: number(r.damageDealt, 1e7), damageTaken: number(r.damageTaken, 1e7), weapons: equipment.weapons, abilities: equipment.abilities };
   });
+  if (status === 'complete') {
+    const last = victories[3];
+    if (JSON.stringify(build.weapons) !== JSON.stringify(last.weapons) || JSON.stringify(build.abilities) !== JSON.stringify(last.abilities)) fail('equipment differs from the final recorded victory');
+  }
   const awarded = Math.min(3, bout - (status === 'reward' ? 1 : 0));
   if (Object.values(build.upgrades).reduce((a, b) => a + b, 0) > awarded) fail('upgrade budget exceeds completed rewards');
   return { schemaVersion: 1, id, seed, startedAt, build, bout, status, encounters, victories };

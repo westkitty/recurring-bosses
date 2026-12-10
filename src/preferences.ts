@@ -17,7 +17,7 @@ export function validatePreferences(value: unknown): Preferences {
   const bindings = v.bindings;
   if (bindings && typeof bindings === 'object') {
     const entries = Object.entries(bindings), keys = Object.keys(DEFAULT_BINDINGS);
-    if (entries.length === keys.length && keys.every(k => Object.hasOwn(bindings, k)) && entries.every(([, code]) => typeof code === 'string' && KEY.test(code)) && new Set(entries.map(([, code]) => code === 'ShiftRight' ? 'ShiftLeft' : code)).size === keys.length) defaults.bindings = Object.fromEntries(entries);
+    if (entries.length === keys.length && keys.every(k => Object.hasOwn(bindings, k)) && entries.every(([action, code]) => typeof code === 'string' && KEY.test(code) && (code !== 'Tab' || action === 'lock')) && new Set(entries.map(([, code]) => code === 'ShiftRight' ? 'ShiftLeft' : code)).size === keys.length) defaults.bindings = Object.fromEntries(entries);
   }
   return defaults;
 }

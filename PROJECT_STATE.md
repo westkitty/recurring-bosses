@@ -10,10 +10,11 @@ Verified Phase 2: 3fdf4f495822c577485705a7ea784fcb04cbfa2b
 Verified Phase 3: 542fa1dbfcd83b16283222658d80db917b5d27a2
 Verified Phase 4: cae49cf6be4df7980b9d78f0589ad30aba7e76e4
 Verified Phase 5: f897d4754e1698b7b6e930ccfcf852f50d48a8f0
-Updated: 2026-12-09 (America/New_York)
+Verified Phase 6: 0cb96a2b56d445a49aac60aff381c21d0328d1f6
+Updated: 2026-12-10 (America/New_York)
 
 ## Current phase
-Phase 6 implemented and validated: 195 automated tests,50 CPU camera checks,35 integrated browser checks over 170.025 seconds and 13 actual camera checks. Preparing the Phase 6 remote checkpoint; Phase 7 implementation has not begun. Phase 5 GitHub Validate run 48473593299 succeeded.
+Phase 7 release candidate implemented and production-tested. All 204 automated tests pass; a fresh real production campaign passes 49 browser checks, and the standalone passes 39 offline checks. The final packaged file passes 25 additional bounded offline checks with the tested JavaScript/CSS byte-identical. Preparing safe main integration and actual Pages workflow readback. No new game implementation remains planned.
 
 ## Commands
 `npm ci`; `npm run typecheck`; `npm test`; `npm run build`; `python3 -m unittest discover -s tests -v`.
@@ -24,4 +25,4 @@ Preview: `npm run dev` (127.0.0.1:4173).
 Existing Actions Pages site configuration could not be found in original main run 48461075239. Repository is private, authenticated settings UI unavailable. Default branch and visibility preserved. Final workflow deployment must be evaluated.
 
 ## Next gate
-Publish/read back Phase 6, then perform final contract audit, clean production build/browser journey and main/Pages release. Preserve precise deployment blockers and hardware-testing limits.
+Publish/read back the release candidate, safely fast-forward unchanged main, then inspect validation/deployment jobs and the actual Pages URL. Record the final publication outcome. Physical-device FPS/gamepad/touch and speaker listening remain unverified.

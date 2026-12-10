@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { defaultPreferences, validatePreferences, readPreferences, writePreferences, reduceMotion } from '../src/preferences';
+import { GameInput, DEFAULT_BINDINGS } from '../src/input';
 describe('validated device preferences', () => {
+  it('reserves Tab for menu navigation and the lock action when restoring older preferences', () => { const p=defaultPreferences(); p.bindings.lock='KeyY'; p.bindings.forward='Tab'; expect(validatePreferences(p).bindings).toEqual(defaultPreferences().bindings); p.bindings.forward='KeyW'; expect(validatePreferences(p).bindings.lock).toBe('KeyY'); });
+  it('rejects a Tab movement binding without changing current controls', () => { const input=Object.create(GameInput.prototype) as GameInput; input.bindings={...DEFAULT_BINDINGS}; input.reset=()=>{}; input.rebind('lock','KeyY'); expect(()=>input.rebind('forward','Tab')).toThrow('reserved'); expect(input.bindings.forward).toBe('KeyW'); input.rebind('lock','Tab'); expect(input.bindings.lock).toBe('Tab'); });
   it('keeps valid swapped keys without sequential rebinding conflicts', () => { const p=defaultPreferences(); [p.bindings.forward,p.bindings.left]=[p.bindings.left,p.bindings.forward]; expect(validatePreferences(p)).toEqual(p); });
   it.each([null, {}, {schemaVersion:2}, '<bad>'])('rejects unknown schemas without changing defaults', value => expect(validatePreferences(value)).toEqual(defaultPreferences()));
   it('rejects incomplete and duplicate-equivalent binding maps', () => { const p=defaultPreferences(); p.bindings.attack='ShiftRight'; expect(validatePreferences(p).bindings).toEqual(defaultPreferences().bindings); delete p.bindings.forward; expect(validatePreferences(p).bindings).toEqual(defaultPreferences().bindings); });

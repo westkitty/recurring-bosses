@@ -22,7 +22,7 @@ Music and effects share a sixteen-voice maximum. Temporary nodes disconnect afte
 
 `champion-preferences-v1` is separate from the version-one champion database and does not affect champion fingerprints. It stores only rendering quality, sensitivity, reduced-motion choice, audio volume/mute and the complete keyboard map. Unknown schemas, invalid JSON, nonfinite values, unsupported keys and duplicate bindings fall back safely. Missing or blocked local storage leaves settings usable for the current visit and reports the persistence limitation.
 
-Settings is available at the threshold and from the pause menu. Returning from settings restores pause; Resume returns to the same authoritative encounter/realm state and restores its HUD. Keyboard capture rejects duplicates, supports Escape cancellation and offers Reset Keyboard. Dynamic HUD, realm interaction and help labels follow the actual bindings. Mouse, touch and standard gamepad adapters remain available.
+Settings is available at the threshold and from the pause menu. Returning from settings restores pause; Resume returns to the same authoritative encounter/realm state and restores its HUD. Keyboard capture rejects duplicates, reserves Tab for lock/navigation, supports Escape cancellation and offers Reset Keyboard. Dynamic HUD, realm interaction and help labels follow the actual bindings. Mouse, touch and standard gamepad adapters remain available.
 
 Reduced motion can follow the device, be enabled or be disabled. It removes cinematic camera orbits, suppresses ambient animation, disables CSS transitions and shortens construction to three simulation seconds. Action telegraphs and recovery information remain visible. Essential combat status also appears as text rather than depending only on color.
 
@@ -30,7 +30,7 @@ Reduced motion can follow the device, be enabled or be disabled. It removes cine
 
 Low disables shadows and stars; medium/high use distinct effect budgets and shadow-map resolutions, with pixel-ratio caps. Old shadow maps are disposed on preset changes. A single renderer and animation loop serve realm, combat, construction, inspection and replay. Hall models are instanced in bounded twelve-record pages; one label atlas serves a page. Tall Hall columns shorten the final smoothed camera segment, while low podiums do not obstruct it.
 
-The main loop samples at most 300 frame intervals and 300 render-call CPU timings. These observations identify the current environment and are not claims of hardware FPS. Browser acceptance checks resource plateaus after warm-up across realm, exhibition, construction, replay and quality changes. Hidden tabs pause active play, stop audio and freeze cinematic progression. Page disposal closes the save store, input listeners, audio context and renderer.
+The main loop samples at most 300 positive finite frame intervals, including intervals longer than one second, and 300 render-call CPU timings. These observations identify the current environment and are not claims of hardware FPS. Browser acceptance checks resource plateaus after warm-up across realm, exhibition, construction, replay and quality changes. Hidden tabs pause active play, stop audio and freeze cinematic progression. Page disposal closes the save store, input listeners, audio context and renderer.
 
 ## Validation commands
 

@@ -16,13 +16,17 @@
     "test:construction": "node scripts/construction-campaign-check.mjs",
     "test:lineage-ui": "node scripts/lineage-ui-check.mjs",
     "test:polish": "node scripts/polish-check.mjs",
-    "test:camera": "node scripts/camera-check.mjs"
+    "test:camera": "node scripts/camera-check.mjs",
+    "test:release": "node scripts/release-check.mjs",
+    "test:standalone": "node scripts/standalone-check.mjs",
+    "export:standalone": "node scripts/export-standalone.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
     "@types/three": "0.187.0",
+    "es-module-lexer": "2.3.2",
     "fake-indexeddb": "6.2.9",
     "playwright": "1.62.1",
     "typescript": "7.0.2",

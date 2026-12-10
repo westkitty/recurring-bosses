@@ -1,0 +1,1738 @@
+{
+  "phase": 7,
+  "startedAt": "2026-12-10T04:56:13.875Z",
+  "evidenceLevel": "Actual rendered Chromium production-build gameplay under /recurring-bosses/ through visible UI and ordinary keyboard input. Runtime snapshots are read-only. No development server or source assets are served.",
+  "protocol": "Fresh profile; default mixed build; all four baseline wins; keep equipment and select power/vitality/haste; observe newly committed champion construction, skip to completion, enter its physical Hall pedestal, inspect with E, export, inspect the final combat replay, reload and re-enter the Hall. Built asset and runtime hashes are checked before and after.",
+  "importedProgress": false,
+  "stateInjection": false,
+  "performanceClaim": false,
+  "controller": {
+    "path": "scripts/play-policy.mjs",
+    "configuration": {
+      "mode": "melee",
+      "range": 2,
+      "strafe": false,
+      "rush": true,
+      "reserve": 10
+    },
+    "decisionEveryTicks": 8,
+    "pollMilliseconds": 15
+  },
+  "checks": [
+    {
+      "label": "Built production JS and CSS exist before launch",
+      "passed": true
+    },
+    {
+      "label": "Built .js matches the independently supplied frozen release hash",
+      "passed": true,
+      "details": {
+        "expected": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f",
+        "files": [
+          {
+            "path": "assets/index-D05sipxS.js",
+            "bytes": 778076,
+            "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Built .css matches the independently supplied frozen release hash",
+      "passed": true,
+      "details": {
+        "expected": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868",
+        "files": [
+          {
+            "path": "assets/index-8tncF_Hj.css",
+            "bytes": 22685,
+            "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Production document resolves its runtime assets beneath the repository URL prefix",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:4212/recurring-bosses/",
+        "scripts": [
+          "http://127.0.0.1:4212/recurring-bosses/assets/index-D05sipxS.js"
+        ],
+        "styles": [
+          "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css"
+        ],
+        "stylesheets": [
+          {
+            "href": "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css",
+            "rules": 238
+          }
+        ]
+      }
+    },
+    {
+      "label": "Built production stylesheets are loaded and readable",
+      "passed": true
+    },
+    {
+      "label": "Fresh browser profile has no champion or campaign progress",
+      "passed": true
+    },
+    {
+      "label": "Actual starting equipment is the known default mixed build",
+      "passed": true,
+      "details": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      }
+    },
+    {
+      "label": "Fresh expedition schedules all four baseline opponents",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 1",
+      "passed": true,
+      "details": {
+        "seconds": 5.9,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 110.9,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 27.105408,
+              "blocks": 0,
+              "dodges": 1,
+              "attacks": 4,
+              "abilities": {
+                "ward": 1,
+                "rush": 1,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 27.105408,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 4,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "riposte": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 1",
+      "passed": true,
+      "details": "edge"
+    },
+    {
+      "label": "Actual victory checkpoint is committed: 1",
+      "passed": true
+    },
+    {
+      "label": "Keep-equipment choice avoids any loot dependence: 1",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 2",
+      "passed": true,
+      "details": {
+        "seconds": 25,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 111,
+            "metrics": {
+              "damageDealt": 153,
+              "damageTaken": 58.9536,
+              "blocks": 1,
+              "dodges": 10,
+              "attacks": 5,
+              "abilities": {
+                "ward": 2,
+                "rush": 4,
+                "nova": 3,
+                "mend": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 58.9536,
+              "damageTaken": 153,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 14,
+              "abilities": {
+                "riposte": 3,
+                "rupture": 2,
+                "ward": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 2",
+      "passed": true,
+      "details": "bulwark"
+    },
+    {
+      "label": "Actual victory checkpoint is committed: 2",
+      "passed": true
+    },
+    {
+      "label": "Keep-equipment choice avoids any loot dependence: 2",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 3",
+      "passed": true,
+      "details": {
+        "seconds": 26.3,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 101.2,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 48.769200000000005,
+              "blocks": 1,
+              "dodges": 14,
+              "attacks": 1,
+              "abilities": {
+                "ward": 3,
+                "rush": 3,
+                "nova": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 48.769200000000005,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 1,
+              "attacks": 22,
+              "abilities": {
+                "volley": 2,
+                "haste": 2,
+                "tether": 2,
+                "blink": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 3",
+      "passed": true,
+      "details": "distance"
+    },
+    {
+      "label": "Actual victory checkpoint is committed: 3",
+      "passed": true
+    },
+    {
+      "label": "Keep-equipment choice avoids any loot dependence: 3",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 4",
+      "passed": true,
+      "details": {
+        "seconds": 11,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 144.3,
+            "metrics": {
+              "damageDealt": 120.00000000000001,
+              "damageTaken": 5.686704000000001,
+              "blocks": 2,
+              "dodges": 5,
+              "attacks": 2,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 5.686704000000001,
+              "damageTaken": 120.00000000000001,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 7,
+              "abilities": {
+                "bolt": 2,
+                "ember": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 4",
+      "passed": true,
+      "details": "conduit"
+    },
+    {
+      "label": "The new champion is committed before its construction ceremony",
+      "passed": true
+    },
+    {
+      "label": "Automatic construction belongs to the actual new completion, not a recall",
+      "passed": true,
+      "details": {
+        "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+        "elapsed": 0,
+        "recall": false
+      }
+    },
+    {
+      "label": "Construction subject uses the exact saved champion build",
+      "passed": true,
+      "details": {
+        "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+        "build": {
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "activeWeapon": 0,
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ],
+          "armor": "balanced",
+          "charm": "vigor",
+          "upgrades": {
+            "power": 1,
+            "vitality": 1,
+            "haste": 1
+          }
+        }
+      }
+    },
+    {
+      "label": "The constructed champion preserves this actual four-win campaign",
+      "passed": true
+    },
+    {
+      "label": "Construction profile equals the final actual winning build",
+      "passed": true
+    },
+    {
+      "label": "Only the three selected ordinary upgrades are inherited",
+      "passed": true
+    },
+    {
+      "label": "A middle assembly stage is observed before ceremony completion",
+      "passed": true,
+      "details": {
+        "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+        "elapsed": 5.033199999999908,
+        "recall": false
+      }
+    },
+    {
+      "label": "Skipping the ceremony reaches both completion actions",
+      "passed": true
+    },
+    {
+      "label": "Skip changes presentation without creating or rewriting a champion",
+      "passed": true
+    },
+    {
+      "label": "Completion enters the walkable physical Hall",
+      "passed": true
+    },
+    {
+      "label": "The newly constructed champion occupies its approachable physical pedestal",
+      "passed": true,
+      "details": {
+        "gallery": [
+          {
+            "slot": 0,
+            "position": {
+              "x": -9,
+              "z": -14
+            },
+            "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+            "generation": 1
+          }
+        ],
+        "nearby": {
+          "kind": "champion",
+          "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+          "label": "Generation 01 · Edge",
+          "position": {
+            "x": -9,
+            "z": -14
+          }
+        },
+        "player": {
+          "x": -6.3,
+          "z": -13
+        }
+      }
+    },
+    {
+      "label": "Ordinary E interaction opens the exact new historical record",
+      "passed": true
+    },
+    {
+      "label": "Physical inspection preserves the single committed profile unchanged",
+      "passed": true
+    },
+    {
+      "label": "Visible archive export contains exactly the actual committed profile",
+      "passed": true
+    },
+    {
+      "label": "Actual final encounter has a bounded presentation replay",
+      "passed": true,
+      "details": {
+        "available": true,
+        "duration": 11.033333333333461,
+        "frameCount": 167,
+        "serializedBytes": 414079,
+        "position": 0,
+        "playing": false,
+        "speed": 1,
+        "recorder": {
+          "frameCount": 0,
+          "capacity": 676,
+          "sampleRate": 15,
+          "maxDuration": 45,
+          "duration": 0,
+          "startTime": null,
+          "endTime": null,
+          "acceptedSamples": 0,
+          "skippedSamples": 0,
+          "discardedFrames": 0,
+          "actorSnapshots": 0,
+          "projectileSnapshots": 0,
+          "effectSnapshots": 0,
+          "metadataVersions": 0,
+          "worldVersions": 0,
+          "truncatedActors": 0,
+          "truncatedProjectiles": 0,
+          "truncatedEffects": 0
+        },
+        "sampledTime": null
+      }
+    },
+    {
+      "label": "Replay plays and can be scrubbed through its visible timeline",
+      "passed": true,
+      "details": {
+        "available": true,
+        "duration": 11.033333333333461,
+        "frameCount": 167,
+        "serializedBytes": 414079,
+        "position": 5.52,
+        "playing": false,
+        "speed": 1,
+        "recorder": {
+          "frameCount": 0,
+          "capacity": 676,
+          "sampleRate": 15,
+          "maxDuration": 45,
+          "duration": 0,
+          "startTime": null,
+          "endTime": null,
+          "acceptedSamples": 0,
+          "skippedSamples": 0,
+          "discardedFrames": 0,
+          "actorSnapshots": 0,
+          "projectileSnapshots": 0,
+          "effectSnapshots": 0,
+          "metadataVersions": 0,
+          "worldVersions": 0,
+          "truncatedActors": 0,
+          "truncatedProjectiles": 0,
+          "truncatedEffects": 0
+        },
+        "sampledTime": 0.46670000000002576
+      }
+    },
+    {
+      "label": "Presentation replay leaves the authoritative world, actual result and committed profile unchanged",
+      "passed": true
+    },
+    {
+      "label": "Replay returns to the threshold with the actual champion unchanged",
+      "passed": true
+    },
+    {
+      "label": "Reload restores one identical champion and no active expedition",
+      "passed": true
+    },
+    {
+      "label": "Reload does not automatically replay a new construction ceremony",
+      "passed": true
+    },
+    {
+      "label": "Re-entering the Hall shows one existing monument without a new ceremony",
+      "passed": true
+    },
+    {
+      "label": "Hall re-entry creates no duplicate champion or campaign",
+      "passed": true
+    },
+    {
+      "label": "Every browser HTTP request stays within the production prefix; no source or Vite development assets are requested",
+      "passed": true,
+      "details": [
+        {
+          "url": "http://127.0.0.1:4212/recurring-bosses/",
+          "resourceType": "document"
+        },
+        {
+          "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-D05sipxS.js",
+          "resourceType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:4212/recurring-bosses/",
+          "resourceType": "document"
+        },
+        {
+          "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-D05sipxS.js",
+          "resourceType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css",
+          "resourceType": "stylesheet"
+        }
+      ]
+    },
+    {
+      "label": "Every served response matches the frozen dist file bytes",
+      "passed": true
+    },
+    {
+      "label": "Runtime sources, controller, release script and built assets remain byte-for-byte frozen throughout the actual journey",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No failed requests or missing assets",
+      "passed": true,
+      "details": {
+        "requests": [],
+        "http": []
+      }
+    }
+  ],
+  "battles": [
+    {
+      "bout": 0,
+      "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "opponentId": "edge",
+      "summary": {
+        "seconds": 5.9,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 110.9,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 27.105408,
+              "blocks": 0,
+              "dodges": 1,
+              "attacks": 4,
+              "abilities": {
+                "ward": 1,
+                "rush": 1,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 27.105408,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 4,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "riposte": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "longsword",
+          "twin-knives"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "riposte",
+          "haste",
+          "mend"
+        ],
+        "armor": "light",
+        "charm": "edge",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 36,
+      "observations": 6,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ],
+      "instrumentedTiming": {
+        "frame": {
+          "samples": 119,
+          "medianMs": 216.59999999999792,
+          "p95Ms": 483.30000000000337,
+          "maxMs": 3533.2000000000007,
+          "intervalsOverOneSecond": 1
+        },
+        "renderCPU": {
+          "samples": 119,
+          "medianMs": 1.799999998882413,
+          "p95Ms": 7.300000000745058,
+          "maxMs": 453.80000000074506,
+          "intervalsOverOneSecond": 0
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "bout": 1,
+      "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "opponentId": "bulwark",
+      "summary": {
+        "seconds": 25,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 111,
+            "metrics": {
+              "damageDealt": 153,
+              "damageTaken": 58.9536,
+              "blocks": 1,
+              "dodges": 10,
+              "attacks": 5,
+              "abilities": {
+                "ward": 2,
+                "rush": 4,
+                "nova": 3,
+                "mend": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 58.9536,
+              "damageTaken": 153,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 14,
+              "abilities": {
+                "riposte": 3,
+                "rupture": 2,
+                "ward": 2
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "warhammer",
+          "halberd"
+        ],
+        "activeWeapon": 1,
+        "abilities": [
+          "ward",
+          "riposte",
+          "rupture",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 150,
+      "observations": 24,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova",
+        "mend"
+      ],
+      "instrumentedTiming": {
+        "frame": {
+          "samples": 300,
+          "medianMs": 333.30000000000837,
+          "p95Ms": 616.6000000000054,
+          "maxMs": 866.6999999999945,
+          "intervalsOverOneSecond": 0
+        },
+        "renderCPU": {
+          "samples": 300,
+          "medianMs": 1.599999999627471,
+          "p95Ms": 6.300000000745058,
+          "maxMs": 19.09999999962747,
+          "intervalsOverOneSecond": 0
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "bout": 2,
+      "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "opponentId": "distance",
+      "summary": {
+        "seconds": 26.3,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 101.2,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 48.769200000000005,
+              "blocks": 1,
+              "dodges": 14,
+              "attacks": 1,
+              "abilities": {
+                "ward": 3,
+                "rush": 3,
+                "nova": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 48.769200000000005,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 1,
+              "attacks": 22,
+              "abilities": {
+                "volley": 2,
+                "haste": 2,
+                "tether": 2,
+                "blink": 2
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 0
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "recurve",
+          "chakram"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "blink",
+          "tether",
+          "volley",
+          "haste"
+        ],
+        "armor": "light",
+        "charm": "flow",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 158,
+      "observations": 26,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ],
+      "instrumentedTiming": {
+        "frame": {
+          "samples": 300,
+          "medianMs": 183.19999999999936,
+          "p95Ms": 416.69999999999163,
+          "maxMs": 866.6000000000054,
+          "intervalsOverOneSecond": 0
+        },
+        "renderCPU": {
+          "samples": 300,
+          "medianMs": 1.5,
+          "p95Ms": 3.800000000745058,
+          "maxMs": 15.599999999627471,
+          "intervalsOverOneSecond": 0
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "bout": 3,
+      "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "opponentId": "conduit",
+      "summary": {
+        "seconds": 11,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 144.3,
+            "metrics": {
+              "damageDealt": 120.00000000000001,
+              "damageTaken": 5.686704000000001,
+              "blocks": 2,
+              "dodges": 5,
+              "attacks": 2,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 5.686704000000001,
+              "damageTaken": 120.00000000000001,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 7,
+              "abilities": {
+                "bolt": 2,
+                "ember": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 1,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "orbit"
+        ],
+        "armor": "balanced",
+        "charm": "focus",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 67,
+      "observations": 11,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ],
+      "instrumentedTiming": {
+        "frame": {
+          "samples": 300,
+          "medianMs": 166.5999999999883,
+          "p95Ms": 316.6999999999689,
+          "maxMs": 416.69999999999163,
+          "intervalsOverOneSecond": 0
+        },
+        "renderCPU": {
+          "samples": 300,
+          "medianMs": 1.400000000372529,
+          "p95Ms": 2.099999999627471,
+          "maxMs": 15.599999999627471,
+          "intervalsOverOneSecond": 0
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "test-results/phase7-production-title-2026-12-10T04-56-13-875Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    },
+    {
+      "path": "test-results/phase7-production-construction-middle-2026-12-10T04-56-13-875Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    },
+    {
+      "path": "test-results/phase7-production-construction-completion-2026-12-10T04-56-13-875Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    },
+    {
+      "path": "test-results/phase7-production-new-champion-monument-2026-12-10T04-56-13-875Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    },
+    {
+      "path": "test-results/phase7-production-final-combat-replay-2026-12-10T04-56-13-875Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "failedHTTP": [],
+  "network": [
+    {
+      "url": "http://127.0.0.1:4212/recurring-bosses/",
+      "resourceType": "document"
+    },
+    {
+      "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-D05sipxS.js",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css",
+      "resourceType": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:4212/recurring-bosses/",
+      "resourceType": "document"
+    },
+    {
+      "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-D05sipxS.js",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css",
+      "resourceType": "stylesheet"
+    }
+  ],
+  "served": [
+    {
+      "url": "/recurring-bosses/",
+      "status": 200,
+      "localFile": "dist/index.html",
+      "bytes": 793,
+      "sha256": "7dbc977826beffdb3111a2f6d3c1e00b6ecce0fc909680fde58a6b1545fe4f6d"
+    },
+    {
+      "url": "/recurring-bosses/assets/index-8tncF_Hj.css",
+      "status": 200,
+      "localFile": "dist/assets/index-8tncF_Hj.css",
+      "bytes": 22685,
+      "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+    },
+    {
+      "url": "/recurring-bosses/assets/index-D05sipxS.js",
+      "status": 200,
+      "localFile": "dist/assets/index-D05sipxS.js",
+      "bytes": 778076,
+      "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+    },
+    {
+      "url": "/recurring-bosses/",
+      "status": 200,
+      "localFile": "dist/index.html",
+      "bytes": 793,
+      "sha256": "7dbc977826beffdb3111a2f6d3c1e00b6ecce0fc909680fde58a6b1545fe4f6d"
+    },
+    {
+      "url": "/recurring-bosses/assets/index-8tncF_Hj.css",
+      "status": 200,
+      "localFile": "dist/assets/index-8tncF_Hj.css",
+      "bytes": 22685,
+      "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+    },
+    {
+      "url": "/recurring-bosses/assets/index-D05sipxS.js",
+      "status": 200,
+      "localFile": "dist/assets/index-D05sipxS.js",
+      "bytes": 778076,
+      "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+    }
+  ],
+  "passed": true,
+  "freezeBefore": {
+    "scriptSha256": "9cdfcfad8561d595982e51fd441a8ab1959393156040d341b71ce42c3063f6e3",
+    "controllerSha256": "2b2baa0d7dd8841e4c5d191f3e415fe714b58a70ed3440cade5767089e9f9783",
+    "runtime": [
+      {
+        "path": "armory.ts",
+        "bytes": 5708,
+        "sha256": "7b7b80e046f9d83b8d8c4f459b39bddbb569d69fadaaa47ed68e9cb01005e55b"
+      },
+      {
+        "path": "audio.ts",
+        "bytes": 19607,
+        "sha256": "0678bae9acab5c9a024e955725820b96e46bb264f8202d4637192a645eabc2d8"
+      },
+      {
+        "path": "campaign.ts",
+        "bytes": 8318,
+        "sha256": "352eab62fe5f30b64cbd50d9125b5ecc153e8ce3dc134230e8b66304206eb16d"
+      },
+      {
+        "path": "champions.ts",
+        "bytes": 4053,
+        "sha256": "65bafbe415ed7e566d14d2323da8e5deae1a6e57586f32455a35dd5635b33f4f"
+      },
+      {
+        "path": "clock.ts",
+        "bytes": 564,
+        "sha256": "f3ca365ef140a67a8364dc268cb705f1f7de869febd254898c9a882aafd6d5c7"
+      },
+      {
+        "path": "combat.ts",
+        "bytes": 23804,
+        "sha256": "3788240854ac9bc8888258f628f88a023458230cda977cee7db37c280963ace1"
+      },
+      {
+        "path": "data.ts",
+        "bytes": 14102,
+        "sha256": "4c50c40cddf0a1564e5ba437b44d629c2ba2dbde91d7be93e6877ace8905647a"
+      },
+      {
+        "path": "inheritance.ts",
+        "bytes": 19763,
+        "sha256": "5f9478294c18fa48f6c127eb4404620ee097a53f023d9e3170dbfdf834d361ed"
+      },
+      {
+        "path": "input.ts",
+        "bytes": 22944,
+        "sha256": "0b802c84be3c4a562fa060a2ed4fbe9a29c8eb7568d11528980fd4c843fd8e25"
+      },
+      {
+        "path": "main.ts",
+        "bytes": 64053,
+        "sha256": "cf188c9ac0e76666360c9185c7ee733f4fd21aaaef3db9644c4f770a68e475d9"
+      },
+      {
+        "path": "preferences.ts",
+        "bytes": 2929,
+        "sha256": "5bd9994ddf8592baabcd4c7c58691b69b6bf94abf1f5fbbc38e53aa0be1b8540"
+      },
+      {
+        "path": "realm.ts",
+        "bytes": 4421,
+        "sha256": "1aea7a370adf771bd5a7da6a46a4e77114e86a056bca8220092031cc10187b95"
+      },
+      {
+        "path": "replay.ts",
+        "bytes": 17775,
+        "sha256": "7ff0e5984a1740cee01634fda66cff13108d352763e874cfbb705516de9521e9"
+      },
+      {
+        "path": "save.ts",
+        "bytes": 13925,
+        "sha256": "c3fc5e7166b0b584299b96eb2c8e043539030cb32ae1d63888425c6a75163a41"
+      },
+      {
+        "path": "types.ts",
+        "bytes": 4592,
+        "sha256": "51dab1f0881041a4b7791ab0845bc77303207876dcf57420b52e8f9f2ccb3532"
+      },
+      {
+        "path": "view.ts",
+        "bytes": 92335,
+        "sha256": "7633e3156bab452fa65ab57f897d868ebfa1d721e2a227d8f6d269b15ad568f5"
+      },
+      {
+        "path": "index.html",
+        "bytes": 735,
+        "sha256": "5de5053f00138bc4d45c43cc2126fa915ec4df9660ff9c182467168bb53f67e3"
+      },
+      {
+        "path": "styles.css",
+        "bytes": 22886,
+        "sha256": "160d13167c3db41a211c7625f8df49d7a9be1a8470ebb01d3ec40d0fd48a9dba"
+      },
+      {
+        "path": "vite.config.ts",
+        "bytes": 251,
+        "sha256": "c416bcfd77c6a1528474133851ef12c39ed21995f4119830dd3aa2b0f3380c75"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 53615,
+        "sha256": "e7876b553ae8b506b9b11d76583791d4e0900a20e6f4ffb00892a6a90fa35b87"
+      }
+    ],
+    "dist": [
+      {
+        "path": "assets/index-8tncF_Hj.css",
+        "bytes": 22685,
+        "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+      },
+      {
+        "path": "assets/index-D05sipxS.js",
+        "bytes": 778076,
+        "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+      },
+      {
+        "path": "assets/index-D05sipxS.js.map",
+        "bytes": 3484310,
+        "sha256": "d642739ba2c186afe266a9903bf519192ea1ebb39a3bce7619de7b9c3090c7ae"
+      },
+      {
+        "path": "index.html",
+        "bytes": 793,
+        "sha256": "7dbc977826beffdb3111a2f6d3c1e00b6ecce0fc909680fde58a6b1545fe4f6d"
+      },
+      {
+        "path": "LICENSES.txt",
+        "bytes": 3430,
+        "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+      }
+    ]
+  },
+  "server": {
+    "kind": "Node static HTTP server",
+    "root": "dist",
+    "prefix": "/recurring-bosses/",
+    "origin": "http://127.0.0.1:4212",
+    "sourceServer": false
+  },
+  "loadedAssets": {
+    "url": "http://127.0.0.1:4212/recurring-bosses/",
+    "scripts": [
+      "http://127.0.0.1:4212/recurring-bosses/assets/index-D05sipxS.js"
+    ],
+    "styles": [
+      "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css"
+    ],
+    "stylesheets": [
+      {
+        "href": "http://127.0.0.1:4212/recurring-bosses/assets/index-8tncF_Hj.css",
+        "rules": 238
+      }
+    ]
+  },
+  "startingBuild": {
+    "weapons": [
+      "longsword",
+      "recurve"
+    ],
+    "activeWeapon": 0,
+    "abilities": [
+      "rush",
+      "mend",
+      "nova",
+      "ward"
+    ],
+    "armor": "balanced",
+    "charm": "vigor",
+    "upgrades": {
+      "power": 0,
+      "vitality": 0,
+      "haste": 0
+    }
+  },
+  "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+  "encounters": [
+    {
+      "kind": "baseline",
+      "id": "edge"
+    },
+    {
+      "kind": "baseline",
+      "id": "bulwark"
+    },
+    {
+      "kind": "baseline",
+      "id": "distance"
+    },
+    {
+      "kind": "baseline",
+      "id": "conduit"
+    }
+  ],
+  "champion": {
+    "schemaVersion": 1,
+    "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+    "campaignId": "363bb0de-cbd2-4920-babb-382d409bbdc4",
+    "generation": 1,
+    "seed": 4237237910,
+    "createdAt": "2026-12-10T04:56:20.221Z",
+    "build": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 1,
+        "vitality": 1,
+        "haste": 1
+      }
+    },
+    "style": "edge",
+    "styleInfluences": {
+      "edge": 3,
+      "bulwark": 2,
+      "distance": 2,
+      "conduit": 1
+    },
+    "strengths": [
+      "Balanced armor: 5.6 movement speed, 60 poise. Reduces incoming damage by 8%.",
+      "Maximum vitality: 150; maximum resolve remains 100.",
+      "Vigor charm: +18 maximum vitality.",
+      "Longsword: the third chained cut deals 25% more damage and reaches 0.35 units farther.",
+      "Recurve bow: a 23-unit/second arrow reaches 18 units; movement continues at 80% during its action.",
+      "Driving rush: Commit to a short forward charge and strike. The charge respects collision.",
+      "Second breath: Recover up to 32 vitality. Can be interrupted during the windup.",
+      "Ring of force: A close radial strike that interrupts and pushes enemies away.",
+      "Iron ward: Reduce incoming damage by 38% for six seconds. Defense still costs resolve.",
+      "Power upgrades multiply outgoing damage by 1.06 before charm and timed focus modifiers.",
+      "Haste upgrades multiply ability cooldowns by 0.96 before the Focus charm modifier."
+    ],
+    "weaknesses": [
+      "Balanced armor has 60 poise and 8% damage reduction; it cannot absorb attacks without limit.",
+      "Second breath can be interrupted during its 0.7-second windup.",
+      "All attacks and casts pay resolve and retain their windup, recovery and cooldown; generation grants no immunity or stat bonus."
+    ],
+    "synergies": [
+      "A ranged and melee pair supports reach-based swaps: the policy requests the longer weapon outside reach and a melee weapon inside 2.3 units. Swapping requires idle state.",
+      "Driving rush moves up to 3.84 units before its close strike, helping the equipped melee weapon enter reach while respecting collision.",
+      "Balanced armor and Iron ward multiply incoming damage by 0.92 × 0.62, before guard, counter and the minimum-hit floor."
+    ],
+    "parentIds": [],
+    "victories": 4,
+    "sourceVictories": [
+      {
+        "index": 0,
+        "opponentId": "edge",
+        "duration": 5.933333333333318,
+        "damageDealt": 120,
+        "damageTaken": 27.105408,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 1,
+        "opponentId": "bulwark",
+        "duration": 24.983333333333196,
+        "damageDealt": 153,
+        "damageTaken": 58.9536,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 2,
+        "opponentId": "distance",
+        "duration": 26.283333333333122,
+        "damageDealt": 120,
+        "damageTaken": 48.769200000000005,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 3,
+        "opponentId": "conduit",
+        "duration": 11.033333333333461,
+        "damageDealt": 120.00000000000001,
+        "damageTaken": 5.686704000000001,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      }
+    ],
+    "fingerprint": "champion-v1-62ed5803a3b51dce"
+  },
+  "constructionStart": {
+    "state": "construction",
+    "construction": {
+      "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "elapsed": 0,
+      "recall": false
+    },
+    "subjectId": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+    "subjectBuild": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 1,
+        "vitality": 1,
+        "haste": 1
+      }
+    },
+    "championCount": 1
+  },
+  "constructionMiddle": {
+    "construction": {
+      "id": "champion-363bb0de-cbd2-4920-babb-382d409bbdc4",
+      "elapsed": 5.033199999999908,
+      "recall": false
+    },
+    "stage": "balanced armor takes its place.",
+    "progressStyle": "width: 41.9433%;"
+  },
+  "archiveStats": {
+    "page": 0,
+    "pageCount": 1,
+    "total": 1,
+    "capacity": 12,
+    "visibleChampions": 1,
+    "visibleIds": [
+      "champion-363bb0de-cbd2-4920-babb-382d409bbdc4"
+    ],
+    "batches": 23,
+    "labels": 1,
+    "labelTextures": 1,
+    "rebuilds": 1,
+    "constructionChampionId": null,
+    "constructionProgress": 0,
+    "demonstrationAbility": null
+  },
+  "export": {
+    "path": "docs/evidence/phase7-production-actual-save.json",
+    "sha256": "1f2364428abbb34226a37e3b4b6f33a47e66fce1ad60ec7956d287d31c4390c5",
+    "championCount": 1
+  },
+  "replay": {
+    "available": true,
+    "duration": 11.033333333333461,
+    "frameCount": 167,
+    "serializedBytes": 414079,
+    "position": 5.52,
+    "playing": false,
+    "speed": 1,
+    "recorder": {
+      "frameCount": 0,
+      "capacity": 676,
+      "sampleRate": 15,
+      "maxDuration": 45,
+      "duration": 0,
+      "startTime": null,
+      "endTime": null,
+      "acceptedSamples": 0,
+      "skippedSamples": 0,
+      "discardedFrames": 0,
+      "actorSnapshots": 0,
+      "projectileSnapshots": 0,
+      "effectSnapshots": 0,
+      "metadataVersions": 0,
+      "worldVersions": 0,
+      "truncatedActors": 0,
+      "truncatedProjectiles": 0,
+      "truncatedEffects": 0
+    },
+    "sampledTime": 0.46670000000002576,
+    "actualBout": {
+      "seconds": 11,
+      "result": "victory",
+      "actors": [
+        {
+          "id": "player",
+          "hp": 144.3,
+          "metrics": {
+            "damageDealt": 120.00000000000001,
+            "damageTaken": 5.686704000000001,
+            "blocks": 2,
+            "dodges": 5,
+            "attacks": 2,
+            "abilities": {
+              "ward": 1,
+              "rush": 2,
+              "nova": 1
+            }
+          }
+        },
+        {
+          "id": "opponent",
+          "hp": 0,
+          "metrics": {
+            "damageDealt": 5.686704000000001,
+            "damageTaken": 120.00000000000001,
+            "blocks": 0,
+            "dodges": 0,
+            "attacks": 7,
+            "abilities": {
+              "bolt": 2,
+              "ember": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "browserVersion": "158.0.8127.0",
+  "renderStats": {
+    "calls": 117,
+    "triangles": 25162,
+    "geometries": 64,
+    "textures": 5,
+    "programs": 13,
+    "graphics": {
+      "quality": "low",
+      "pixelRatio": 1,
+      "shadows": false,
+      "shadowMapSize": 0,
+      "effectLimit": 20,
+      "stars": false,
+      "antialias": true
+    },
+    "camera": {
+      "x": 0,
+      "y": 3.8366008014617496,
+      "z": -1.5924071902297356,
+      "targetX": 0,
+      "targetY": 1.25,
+      "targetZ": -10,
+      "obstructionLimited": false,
+      "mode": "realm"
+    }
+  },
+  "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "quality": "low"
+  },
+  "freezeAfter": {
+    "scriptSha256": "9cdfcfad8561d595982e51fd441a8ab1959393156040d341b71ce42c3063f6e3",
+    "controllerSha256": "2b2baa0d7dd8841e4c5d191f3e415fe714b58a70ed3440cade5767089e9f9783",
+    "runtime": [
+      {
+        "path": "armory.ts",
+        "bytes": 5708,
+        "sha256": "7b7b80e046f9d83b8d8c4f459b39bddbb569d69fadaaa47ed68e9cb01005e55b"
+      },
+      {
+        "path": "audio.ts",
+        "bytes": 19607,
+        "sha256": "0678bae9acab5c9a024e955725820b96e46bb264f8202d4637192a645eabc2d8"
+      },
+      {
+        "path": "campaign.ts",
+        "bytes": 8318,
+        "sha256": "352eab62fe5f30b64cbd50d9125b5ecc153e8ce3dc134230e8b66304206eb16d"
+      },
+      {
+        "path": "champions.ts",
+        "bytes": 4053,
+        "sha256": "65bafbe415ed7e566d14d2323da8e5deae1a6e57586f32455a35dd5635b33f4f"
+      },
+      {
+        "path": "clock.ts",
+        "bytes": 564,
+        "sha256": "f3ca365ef140a67a8364dc268cb705f1f7de869febd254898c9a882aafd6d5c7"
+      },
+      {
+        "path": "combat.ts",
+        "bytes": 23804,
+        "sha256": "3788240854ac9bc8888258f628f88a023458230cda977cee7db37c280963ace1"
+      },
+      {
+        "path": "data.ts",
+        "bytes": 14102,
+        "sha256": "4c50c40cddf0a1564e5ba437b44d629c2ba2dbde91d7be93e6877ace8905647a"
+      },
+      {
+        "path": "inheritance.ts",
+        "bytes": 19763,
+        "sha256": "5f9478294c18fa48f6c127eb4404620ee097a53f023d9e3170dbfdf834d361ed"
+      },
+      {
+        "path": "input.ts",
+        "bytes": 22944,
+        "sha256": "0b802c84be3c4a562fa060a2ed4fbe9a29c8eb7568d11528980fd4c843fd8e25"
+      },
+      {
+        "path": "main.ts",
+        "bytes": 64053,
+        "sha256": "cf188c9ac0e76666360c9185c7ee733f4fd21aaaef3db9644c4f770a68e475d9"
+      },
+      {
+        "path": "preferences.ts",
+        "bytes": 2929,
+        "sha256": "5bd9994ddf8592baabcd4c7c58691b69b6bf94abf1f5fbbc38e53aa0be1b8540"
+      },
+      {
+        "path": "realm.ts",
+        "bytes": 4421,
+        "sha256": "1aea7a370adf771bd5a7da6a46a4e77114e86a056bca8220092031cc10187b95"
+      },
+      {
+        "path": "replay.ts",
+        "bytes": 17775,
+        "sha256": "7ff0e5984a1740cee01634fda66cff13108d352763e874cfbb705516de9521e9"
+      },
+      {
+        "path": "save.ts",
+        "bytes": 13925,
+        "sha256": "c3fc5e7166b0b584299b96eb2c8e043539030cb32ae1d63888425c6a75163a41"
+      },
+      {
+        "path": "types.ts",
+        "bytes": 4592,
+        "sha256": "51dab1f0881041a4b7791ab0845bc77303207876dcf57420b52e8f9f2ccb3532"
+      },
+      {
+        "path": "view.ts",
+        "bytes": 92335,
+        "sha256": "7633e3156bab452fa65ab57f897d868ebfa1d721e2a227d8f6d269b15ad568f5"
+      },
+      {
+        "path": "index.html",
+        "bytes": 735,
+        "sha256": "5de5053f00138bc4d45c43cc2126fa915ec4df9660ff9c182467168bb53f67e3"
+      },
+      {
+        "path": "styles.css",
+        "bytes": 22886,
+        "sha256": "160d13167c3db41a211c7625f8df49d7a9be1a8470ebb01d3ec40d0fd48a9dba"
+      },
+      {
+        "path": "vite.config.ts",
+        "bytes": 251,
+        "sha256": "c416bcfd77c6a1528474133851ef12c39ed21995f4119830dd3aa2b0f3380c75"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 53615,
+        "sha256": "e7876b553ae8b506b9b11d76583791d4e0900a20e6f4ffb00892a6a90fa35b87"
+      }
+    ],
+    "dist": [
+      {
+        "path": "assets/index-8tncF_Hj.css",
+        "bytes": 22685,
+        "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+      },
+      {
+        "path": "assets/index-D05sipxS.js",
+        "bytes": 778076,
+        "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+      },
+      {
+        "path": "assets/index-D05sipxS.js.map",
+        "bytes": 3484310,
+        "sha256": "d642739ba2c186afe266a9903bf519192ea1ebb39a3bce7619de7b9c3090c7ae"
+      },
+      {
+        "path": "index.html",
+        "bytes": 793,
+        "sha256": "7dbc977826beffdb3111a2f6d3c1e00b6ecce0fc909680fde58a6b1545fe4f6d"
+      },
+      {
+        "path": "LICENSES.txt",
+        "bytes": 3430,
+        "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+      }
+    ]
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "runtimeFrozen": true,
+  "finishedAt": "2026-12-10T05:00:37.231Z"
+}

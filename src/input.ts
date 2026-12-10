@@ -274,6 +274,7 @@ export class GameInput {
 
   rebind(action: string, key: string): void {
     if (!Object.hasOwn(DEFAULT_BINDINGS, action)) throw new Error(`Unknown action: ${action}`);
+    if (key === 'Tab' && action !== 'lock') throw new Error('Tab is reserved for target lock and keyboard menu navigation. Choose another key.');
     if (!/^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|Escape|Shift(Left|Right)|Enter|Backquote|Minus|Equal|Bracket(Left|Right)|Backslash|Semicolon|Quote|Comma|Period|Slash)$/.test(key)) throw new Error('Choose a letter, number, arrow, Shift, or punctuation key.');
     const conflict = Object.entries(this.bindings).find(([name, code]) => name !== action && this.equivalent(code) === this.equivalent(key));
     if (conflict) throw new Error(`${key} is already assigned to ${conflict[0]}.`);

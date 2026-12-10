@@ -1,0 +1,792 @@
+{
+  "phase": 7,
+  "startedAt": "2026-12-10T04:56:24.647Z",
+  "passed": true,
+  "evidenceLevel": "Actual built standalone HTML opened with file:// in headless Chromium. Browser context is offline and every HTTP(S) request is additionally aborted. No development or HTTP server is used.",
+  "protocol": "Fresh empty profile; visible title; practice with normal movement and attack input followed by an actual autonomous defeat; replay controls; UI import of the two previously earned Phase 4 champions; exact inspection; actual exhibition; UI archive download; same-file reload and exact persistence readback.",
+  "campaignClaim": "This run does not complete a campaign or earn a new champion. The two historical records are imported from the separately recorded actual Phase 4 gameplay evidence.",
+  "stateInjection": false,
+  "limitations": [
+    "Headless Chromium with software SwiftShader is the tested environment. File-origin IndexedDB behavior may differ across browsers, profiles, and file locations. No physical-device performance claim is made."
+  ],
+  "artifact": {
+    "path": "/workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+    "bytes": 804896,
+    "sha256": "0dd6789de53604856a98f55d834d8142c751e3743d6a6e4de236a849eefd1cb0",
+    "sourceInputs": [
+      {
+        "path": "index.html",
+        "bytes": 793,
+        "sha256": "7dbc977826beffdb3111a2f6d3c1e00b6ecce0fc909680fde58a6b1545fe4f6d"
+      },
+      {
+        "path": "assets/index-D05sipxS.js",
+        "bytes": 778076,
+        "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+      },
+      {
+        "path": "assets/index-8tncF_Hj.css",
+        "bytes": 22685,
+        "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+      },
+      {
+        "path": "LICENSES.txt",
+        "bytes": 3430,
+        "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+      }
+    ]
+  },
+  "importedProfile": {
+    "path": "docs/evidence/phase4-actual-save.json",
+    "bytes": 9066,
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+    "champions": [
+      {
+        "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+        "generation": 1,
+        "fingerprint": "champion-v1-cb8dbd3cf6bd2aad"
+      },
+      {
+        "id": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+        "generation": 2,
+        "fingerprint": "champion-v1-778d0e21ff49c142"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "label": "The file is exactly the current production build with its scripts and CSS inlined",
+      "passed": true,
+      "details": {
+        "path": "/workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+        "bytes": 804896,
+        "sha256": "0dd6789de53604856a98f55d834d8142c751e3743d6a6e4de236a849eefd1cb0",
+        "sourceInputs": [
+          {
+            "path": "index.html",
+            "bytes": 793,
+            "sha256": "7dbc977826beffdb3111a2f6d3c1e00b6ecce0fc909680fde58a6b1545fe4f6d"
+          },
+          {
+            "path": "assets/index-D05sipxS.js",
+            "bytes": 778076,
+            "sha256": "d97b2afa02c38e3eeefc7e75396e5ddd653d302f1f3ed58413d64e4a0cb4113f"
+          },
+          {
+            "path": "assets/index-8tncF_Hj.css",
+            "bytes": 22685,
+            "sha256": "85e5b2d920b9f6c770fc7b4a2853b7491725451feb519b9b288394f9c6243868"
+          },
+          {
+            "path": "LICENSES.txt",
+            "bytes": 3430,
+            "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Two independent exports from the same build are byte-identical",
+      "passed": true,
+      "details": {
+        "sha256": "0dd6789de53604856a98f55d834d8142c751e3743d6a6e4de236a849eefd1cb0"
+      }
+    },
+    {
+      "label": "The import source is the two-record previously earned profile",
+      "passed": true
+    },
+    {
+      "label": "The inert embedded license notice preserves the exact app, Three.js and Vite license text",
+      "passed": true,
+      "details": {
+        "bytes": 3430,
+        "sha256": "1c67528a3c13d1a6be078112fa52105f8ec7a54058d3b60f40d71fb5aa4f84a8"
+      }
+    },
+    {
+      "label": "Opening the local HTML displays the normal fresh title",
+      "passed": true
+    },
+    {
+      "label": "The fresh file-origin profile starts empty",
+      "passed": true
+    },
+    {
+      "label": "Practice and expedition controls are enabled after file-origin storage opens",
+      "passed": true
+    },
+    {
+      "label": "The settings UI can rebind target lock to an unused key",
+      "passed": true
+    },
+    {
+      "label": "Tab remains reserved for navigation after lock is rebound; forward stays W",
+      "passed": true,
+      "details": {
+        "forward": "KeyW",
+        "lock": "KeyY",
+        "status": "Error: Tab is reserved for target lock and keyboard menu navigation. Choose another key."
+      }
+    },
+    {
+      "label": "Escape cancels capture and Reset Keyboard restores the default bindings",
+      "passed": true
+    },
+    {
+      "label": "The visible quality selector switches to low detail",
+      "passed": true
+    },
+    {
+      "label": "Ordinary keyboard input starts actual practice weapon attacks",
+      "passed": true
+    },
+    {
+      "label": "Ordinary movement changes the actual player position",
+      "passed": true
+    },
+    {
+      "label": "The autonomous opponent actually defeats the practice player",
+      "passed": true,
+      "details": {
+        "seconds": 5.4,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 28.5,
+              "damageTaken": 138,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 6,
+              "abilities": {}
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 91.5,
+            "metrics": {
+              "damageDealt": 138,
+              "damageTaken": 28.5,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "riposte": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Practice does not create or alter champion records",
+      "passed": true,
+      "details": {
+        "champions": 0,
+        "activeCampaign": null,
+        "sha256": "0d589966c63822831642d9961806c9d8731bf60a7b05f53eba411ff0f7da2a16"
+      }
+    },
+    {
+      "label": "Replay can pause and seek to its beginning through the visible controls",
+      "passed": true
+    },
+    {
+      "label": "Offline replay advances independently of authoritative combat",
+      "passed": true
+    },
+    {
+      "label": "Visible archive import preserves the exact two earned records and completion markers",
+      "passed": true
+    },
+    {
+      "label": "Both imported records appear as selectable archive cards",
+      "passed": true
+    },
+    {
+      "label": "Generation 1: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Generation 1: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 1: all four source victories remain inspectable",
+      "passed": true
+    },
+    {
+      "label": "Generation 2: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Generation 2: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "Generation 2: all four source victories remain inspectable",
+      "passed": true
+    },
+    {
+      "label": "Exhibition subject: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Exhibition subject: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "The offline exhibition loads the exact imported champion build",
+      "passed": true
+    },
+    {
+      "label": "The saved champion autonomously finishes the offline exhibition",
+      "passed": true,
+      "details": {
+        "seconds": 7.1,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 0,
+              "damageTaken": 138,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 0,
+              "abilities": {}
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 150,
+            "metrics": {
+              "damageDealt": 138,
+              "damageTaken": 0,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "rush": 1,
+                "nova": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Exhibition defeat preserves the complete imported archive byte for byte",
+      "passed": true,
+      "details": {
+        "champions": 2,
+        "activeCampaign": null,
+        "sha256": "147656be7d08afa0e4d82234e81344f0a640510e354df5e6e4363adab1c956bf"
+      }
+    },
+    {
+      "label": "Leaving the exhibition returns to the realm containing both saved monuments",
+      "passed": true
+    },
+    {
+      "label": "Visible archive export downloads the exact saved profile while offline",
+      "passed": true,
+      "details": {
+        "path": "test-results/phase7-standalone-export-2026-12-10T04-56-24-646Z.json",
+        "bytes": 9066,
+        "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+        "suggestedFilename": "champion-lineage.json"
+      }
+    },
+    {
+      "label": "Reloading the same file restores both exact champions from IndexedDB",
+      "passed": true,
+      "details": {
+        "champions": 2,
+        "activeCampaign": null,
+        "sha256": "147656be7d08afa0e4d82234e81344f0a640510e354df5e6e4363adab1c956bf"
+      }
+    },
+    {
+      "label": "File-origin localStorage also restores the selected quality",
+      "passed": true
+    },
+    {
+      "label": "Reloaded generation 2: source campaign and fingerprint are visible",
+      "passed": true
+    },
+    {
+      "label": "Reloaded generation 2: rendered opponent uses the exact saved build",
+      "passed": true
+    },
+    {
+      "label": "The complete run attempted no HTTP, WebSocket, or additional file dependency",
+      "passed": true,
+      "details": {
+        "external": [],
+        "additionalFiles": []
+      }
+    },
+    {
+      "label": "No resource request failed",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No browser console or page errors occurred",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "test-results/phase7-standalone-title-2026-12-10T04-56-24-646Z.png",
+      "bytes": 530964,
+      "sha256": "c50c22ef070fd1c8926c87d94ebdca1b6e6c89e9c01fab8d81a802dc58c11dcd",
+      "capture": "Unmodified visible browser viewport."
+    },
+    {
+      "path": "test-results/phase7-standalone-replay-2026-12-10T04-56-24-646Z.png",
+      "bytes": 274648,
+      "sha256": "f665db4280f2048ecb97c1f9fb2c9b7e05ca3ad3fbce5446c0480b85989796d3",
+      "capture": "Unmodified visible browser viewport."
+    },
+    {
+      "path": "test-results/phase7-standalone-champion-2026-12-10T04-56-24-646Z.png",
+      "bytes": 189007,
+      "sha256": "9d68bc809a6fbed93e7ff2a6cb63bb02058682425e769bbadec7be2dfc4a7852",
+      "capture": "Unmodified visible browser viewport."
+    },
+    {
+      "path": "test-results/phase7-standalone-reloaded-inspection-2026-12-10T04-56-24-646Z.png",
+      "bytes": 346705,
+      "sha256": "b8b369842206ef971ec0a6245e4b7902b4d21fe9d434c3bb0cabd0f7bb2293cb",
+      "capture": "Unmodified visible browser viewport."
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "unexpectedFileRequests": [],
+  "requests": [
+    {
+      "url": "file:///workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+      "type": "document"
+    },
+    {
+      "url": "file:///workspace/scratch/6d65b3c0507f/release/THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+      "type": "document"
+    }
+  ],
+  "storage": {
+    "available": true,
+    "protocol": "file:",
+    "scope": "Same file path and same Chromium browser context across reloads."
+  },
+  "environment": {
+    "browserVersion": "158.0.8127.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "offlineContext": true,
+    "httpRequestsAborted": true,
+    "viewport": {
+      "width": 1100,
+      "height": 700
+    },
+    "renderer": {
+      "calls": 290,
+      "triangles": 43758,
+      "geometries": 49,
+      "textures": 5,
+      "programs": 10,
+      "graphics": {
+        "quality": "medium",
+        "pixelRatio": 1,
+        "shadows": true,
+        "shadowMapSize": 1024,
+        "effectLimit": 32,
+        "stars": true,
+        "antialias": true
+      },
+      "camera": {
+        "x": 7.937143205540487,
+        "y": 10.5,
+        "z": 21.587067377028138,
+        "targetX": 0,
+        "targetY": 2,
+        "targetZ": -4,
+        "obstructionLimited": false,
+        "mode": "title"
+      }
+    }
+  },
+  "practice": {
+    "mode": "practice",
+    "result": "defeat",
+    "time": 5.416666666666653,
+    "summary": {
+      "seconds": 5.4,
+      "result": "defeat",
+      "actors": [
+        {
+          "id": "player",
+          "hp": 0,
+          "metrics": {
+            "damageDealt": 28.5,
+            "damageTaken": 138,
+            "blocks": 0,
+            "dodges": 0,
+            "attacks": 6,
+            "abilities": {}
+          }
+        },
+        {
+          "id": "opponent",
+          "hp": 91.5,
+          "metrics": {
+            "damageDealt": 138,
+            "damageTaken": 28.5,
+            "blocks": 1,
+            "dodges": 0,
+            "attacks": 5,
+            "abilities": {
+              "haste": 1,
+              "rush": 1,
+              "riposte": 1
+            }
+          }
+        }
+      ]
+    },
+    "build": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 0,
+        "vitality": 0,
+        "haste": 0
+      }
+    },
+    "enemyBuild": {
+      "weapons": [
+        "longsword",
+        "twin-knives"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "riposte",
+        "haste",
+        "mend"
+      ],
+      "armor": "light",
+      "charm": "edge",
+      "upgrades": {
+        "power": 0,
+        "vitality": 0,
+        "haste": 0
+      }
+    },
+    "abilitiesFired": [
+      "opponent:haste",
+      "opponent:rush",
+      "opponent:riposte"
+    ],
+    "eventSample": [
+      {
+        "tick": 199,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 21.8592,
+        "action": "longsword",
+        "x": -1.4243345427513825,
+        "z": 4.51785267731557
+      },
+      {
+        "tick": 228,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "longsword",
+        "x": -1.669338619417178,
+        "z": 4.239524906048477
+      },
+      {
+        "tick": 239,
+        "type": "attack-start",
+        "actor": "player",
+        "action": "longsword",
+        "x": -0.012624139642480117,
+        "z": 3.16872201010098
+      },
+      {
+        "tick": 241,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 27.324000000000005,
+        "action": "longsword",
+        "x": -1.7552090037997181,
+        "z": 4.105850956623643
+      },
+      {
+        "tick": 252,
+        "type": "hit",
+        "actor": "player",
+        "target": "opponent",
+        "value": 27.5,
+        "action": "longsword",
+        "x": 0.08824882725927456,
+        "z": 3.1138870321238645
+      },
+      {
+        "tick": 270,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "longsword",
+        "x": -2.235745066689007,
+        "z": 3.920734113182702
+      },
+      {
+        "tick": 283,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 21.8592,
+        "action": "longsword",
+        "x": -2.2905848345319426,
+        "z": 3.7717697113636413
+      },
+      {
+        "tick": 312,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "longsword",
+        "x": -1.4583580202063926,
+        "z": 3.216895090184578
+      },
+      {
+        "tick": 325,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 18.271199999999986,
+        "action": "longsword",
+        "x": -1.8530401866749944,
+        "z": 3.0884601268509306
+      },
+      {
+        "tick": 325,
+        "type": "defeat",
+        "actor": "opponent",
+        "target": "player",
+        "value": 0,
+        "action": "longsword",
+        "x": -1.8530401866749944,
+        "z": 3.0884601268509306
+      }
+    ]
+  },
+  "exhibition": {
+    "championId": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+    "mode": "exhibition",
+    "result": "defeat",
+    "time": 7.066666666666647,
+    "summary": {
+      "seconds": 7.1,
+      "result": "defeat",
+      "actors": [
+        {
+          "id": "player",
+          "hp": 0,
+          "metrics": {
+            "damageDealt": 0,
+            "damageTaken": 138,
+            "blocks": 0,
+            "dodges": 0,
+            "attacks": 0,
+            "abilities": {}
+          }
+        },
+        {
+          "id": "opponent",
+          "hp": 150,
+          "metrics": {
+            "damageDealt": 138,
+            "damageTaken": 0,
+            "blocks": 0,
+            "dodges": 0,
+            "attacks": 5,
+            "abilities": {
+              "rush": 1,
+              "nova": 1
+            }
+          }
+        }
+      ]
+    },
+    "build": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 0,
+        "vitality": 0,
+        "haste": 0
+      }
+    },
+    "enemyBuild": {
+      "weapons": [
+        "longsword",
+        "chain-lash"
+      ],
+      "activeWeapon": 1,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 1,
+        "vitality": 1,
+        "haste": 1
+      }
+    },
+    "abilitiesFired": [
+      "opponent:rush",
+      "opponent:nova"
+    ],
+    "eventSample": [
+      {
+        "tick": 208,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 18.5288,
+        "action": "chain-lash",
+        "x": 1.4822726208651025,
+        "z": 4.599950047527032
+      },
+      {
+        "tick": 243,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "chain-lash",
+        "x": 1.7309053384490043,
+        "z": 4.791185872924155
+      },
+      {
+        "tick": 262,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 18.5288,
+        "action": "chain-lash",
+        "x": 1.8547070556664198,
+        "z": 4.898507383130504
+      },
+      {
+        "tick": 297,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "chain-lash",
+        "x": 2.420494846923662,
+        "z": 4.75498051293939
+      },
+      {
+        "tick": 316,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 18.5288,
+        "action": "chain-lash",
+        "x": 2.5296506724849674,
+        "z": 4.87715744320485
+      },
+      {
+        "tick": 351,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "chain-lash",
+        "x": 3.1206955599145467,
+        "z": 4.825371314338719
+      },
+      {
+        "tick": 370,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 18.5288,
+        "action": "chain-lash",
+        "x": 3.3413160052335336,
+        "z": 4.881347783089812
+      },
+      {
+        "tick": 405,
+        "type": "attack-start",
+        "actor": "opponent",
+        "action": "chain-lash",
+        "x": 4.169966651333236,
+        "z": 4.762937158216453
+      },
+      {
+        "tick": 424,
+        "type": "hit",
+        "actor": "opponent",
+        "target": "player",
+        "value": 10.248799999999996,
+        "action": "chain-lash",
+        "x": 4.449859915151443,
+        "z": 4.816348011306623
+      },
+      {
+        "tick": 424,
+        "type": "defeat",
+        "actor": "opponent",
+        "target": "player",
+        "value": 0,
+        "action": "chain-lash",
+        "x": 4.449859915151443,
+        "z": 4.816348011306623
+      }
+    ]
+  },
+  "exportedProfile": {
+    "path": "test-results/phase7-standalone-export-2026-12-10T04-56-24-646Z.json",
+    "bytes": 9066,
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+    "suggestedFilename": "champion-lineage.json"
+  },
+  "browserClosed": true,
+  "finishedAt": "2026-12-10T04:58:57.170Z",
+  "wallSeconds": 152.523
+}
