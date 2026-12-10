@@ -1,0 +1,1087 @@
+{
+  "phase": 6,
+  "startedAt": "2026-12-10T04:46:37.615Z",
+  "protocol": "Native UI and keyboard interaction. Reuse exact two previously earned champions through visible import. Real practice fight creates replay. No state injection. Software-rendered Chromium; no hardware FPS or speaker-listening certification.",
+  "checks": [
+    {
+      "label": "Two actual earned records imported",
+      "passed": true
+    },
+    {
+      "label": "Low preset disables shadow rendering",
+      "passed": true,
+      "details": {
+        "quality": "low",
+        "pixelRatio": 1,
+        "shadows": false,
+        "shadowMapSize": 0,
+        "effectLimit": 20,
+        "stars": false,
+        "antialias": true
+      }
+    },
+    {
+      "label": "High preset applies richer real renderer settings",
+      "passed": true,
+      "details": {
+        "quality": "high",
+        "pixelRatio": 1,
+        "shadows": true,
+        "shadowMapSize": 2048,
+        "effectLimit": 48,
+        "stars": true,
+        "antialias": true
+      }
+    },
+    {
+      "label": "Duplicate keyboard assignment rejected",
+      "passed": true
+    },
+    {
+      "label": "Keyboard attack binding changed through capture",
+      "passed": true
+    },
+    {
+      "label": "Settings survive browser reload",
+      "passed": true,
+      "details": {
+        "schemaVersion": 1,
+        "quality": "medium",
+        "sensitivity": 1.7,
+        "reducedMotion": "on",
+        "muted": true,
+        "volume": 0.4,
+        "bindings": {
+          "forward": "KeyW",
+          "backward": "KeyS",
+          "left": "KeyA",
+          "right": "KeyD",
+          "attack": "KeyZ",
+          "block": "KeyR",
+          "dodge": "ShiftLeft",
+          "skill1": "Digit1",
+          "skill2": "Digit2",
+          "skill3": "Digit3",
+          "skill4": "Digit4",
+          "swap": "KeyQ",
+          "lock": "Tab",
+          "pause": "Escape",
+          "interact": "KeyE",
+          "lookLeft": "KeyJ",
+          "lookRight": "KeyL",
+          "lookUp": "KeyI",
+          "lookDown": "KeyK"
+        }
+      }
+    },
+    {
+      "label": "Preferences do not alter champion history",
+      "passed": true
+    },
+    {
+      "label": "AudioContext unlocks after a native user gesture",
+      "passed": true,
+      "details": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 2,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 0,
+        "playedCues": 0,
+        "droppedCues": 0,
+        "ambienceNotes": 2,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      }
+    },
+    {
+      "label": "Settings from pause cannot advance the realm",
+      "passed": true
+    },
+    {
+      "label": "Settings returns to the paused realm",
+      "passed": true
+    },
+    {
+      "label": "Resume restores realm context and unpauses audio",
+      "passed": true,
+      "details": {
+        "state": "realm",
+        "menu": "realm",
+        "audio": {
+          "available": true,
+          "unlocked": true,
+          "contextState": "running",
+          "scene": "realm",
+          "muted": false,
+          "volume": 0.4,
+          "paused": false,
+          "hidden": false,
+          "disposed": false,
+          "activeVoices": 2,
+          "peakVoices": 3,
+          "maxVoices": 16,
+          "timerActive": true,
+          "processedEvents": 0,
+          "playedCues": 0,
+          "droppedCues": 0,
+          "ambienceNotes": 5,
+          "cursorTick": -1,
+          "retainedEventReferences": 0,
+          "throttleEntries": 0,
+          "lastError": null
+        }
+      }
+    },
+    {
+      "label": "Rebound attack key executes a real combat action",
+      "passed": true
+    },
+    {
+      "label": "Autonomous practice opponent ends a real encounter",
+      "passed": true,
+      "details": {
+        "seconds": 5.2,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 0,
+              "damageTaken": 138,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 1,
+              "abilities": {}
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 120,
+            "metrics": {
+              "damageDealt": 138,
+              "damageTaken": 0,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "haste": 1,
+                "rush": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Completed real combat produces a bounded replay",
+      "passed": true,
+      "details": {
+        "available": true,
+        "duration": 5.166666666666654,
+        "frameCount": 79,
+        "serializedBytes": 162194,
+        "position": 0,
+        "playing": false,
+        "speed": 1,
+        "recorder": {
+          "frameCount": 0,
+          "capacity": 676,
+          "sampleRate": 15,
+          "maxDuration": 45,
+          "duration": 0,
+          "startTime": null,
+          "endTime": null,
+          "acceptedSamples": 0,
+          "skippedSamples": 0,
+          "discardedFrames": 0,
+          "actorSnapshots": 0,
+          "projectileSnapshots": 0,
+          "effectSnapshots": 0,
+          "metadataVersions": 0,
+          "worldVersions": 0,
+          "truncatedActors": 0,
+          "truncatedProjectiles": 0,
+          "truncatedEffects": 0
+        },
+        "sampledTime": null
+      }
+    },
+    {
+      "label": "Replay pause holds its playhead",
+      "passed": true
+    },
+    {
+      "label": "Native timeline scrubs to the recorded end",
+      "passed": true
+    },
+    {
+      "label": "Half-speed replay and restart advance only presentation time",
+      "passed": true,
+      "details": {
+        "available": true,
+        "duration": 5.166666666666654,
+        "frameCount": 79,
+        "serializedBytes": 162194,
+        "position": 0.2,
+        "playing": true,
+        "speed": 0.5,
+        "recorder": {
+          "frameCount": 0,
+          "capacity": 676,
+          "sampleRate": 15,
+          "maxDuration": 45,
+          "duration": 0,
+          "startTime": null,
+          "endTime": null,
+          "acceptedSamples": 0,
+          "skippedSamples": 0,
+          "discardedFrames": 0,
+          "actorSnapshots": 0,
+          "projectileSnapshots": 0,
+          "effectSnapshots": 0,
+          "metadataVersions": 0,
+          "worldVersions": 0,
+          "truncatedActors": 0,
+          "truncatedProjectiles": 0,
+          "truncatedEffects": 0
+        },
+        "sampledTime": 0.2
+      }
+    },
+    {
+      "label": "Replay leaves authoritative encounter state byte-identical",
+      "passed": true
+    },
+    {
+      "label": "Replay leaves the archive byte-identical",
+      "passed": true
+    },
+    {
+      "label": "Escape returns to the actual encounter result",
+      "passed": true
+    },
+    {
+      "label": "Transition cycle 0 preserves the exact earned history",
+      "passed": true
+    },
+    {
+      "label": "Transition cycle 1 preserves the exact earned history",
+      "passed": true
+    },
+    {
+      "label": "Transition cycle 2 preserves the exact earned history",
+      "passed": true
+    },
+    {
+      "label": "Transition cycle 3 preserves the exact earned history",
+      "passed": true
+    },
+    {
+      "label": "Transition cycle 4 preserves the exact earned history",
+      "passed": true
+    },
+    {
+      "label": "Transition cycle 5 preserves the exact earned history",
+      "passed": true
+    },
+    {
+      "label": "Warmed Hall resources plateau across construction, exhibition, replay and quality transitions",
+      "passed": true,
+      "details": [
+        {
+          "label": "cycle-2",
+          "calls": 291,
+          "triangles": 43770,
+          "geometries": 96,
+          "textures": 7,
+          "programs": 16,
+          "graphics": {
+            "quality": "medium",
+            "pixelRatio": 1,
+            "shadows": true,
+            "shadowMapSize": 1024,
+            "effectLimit": 32,
+            "stars": true,
+            "antialias": true
+          },
+          "camera": {
+            "x": 10.48965646129703,
+            "y": 10.5,
+            "z": 20.468683787505608,
+            "targetX": 0,
+            "targetY": 2,
+            "targetZ": -4,
+            "obstructionLimited": false,
+            "mode": "title"
+          }
+        },
+        {
+          "label": "cycle-3",
+          "calls": 172,
+          "triangles": 50690,
+          "geometries": 96,
+          "textures": 7,
+          "programs": 16,
+          "graphics": {
+            "quality": "medium",
+            "pixelRatio": 1,
+            "shadows": true,
+            "shadowMapSize": 1024,
+            "effectLimit": 32,
+            "stars": true,
+            "antialias": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 3.8366008014617496,
+            "z": -1.5924071902297356,
+            "targetX": 0,
+            "targetY": 1.25,
+            "targetZ": -10,
+            "obstructionLimited": false,
+            "mode": "realm"
+          }
+        },
+        {
+          "label": "cycle-4",
+          "calls": 172,
+          "triangles": 50690,
+          "geometries": 96,
+          "textures": 7,
+          "programs": 16,
+          "graphics": {
+            "quality": "medium",
+            "pixelRatio": 1,
+            "shadows": true,
+            "shadowMapSize": 1024,
+            "effectLimit": 32,
+            "stars": true,
+            "antialias": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 3.8366008014617496,
+            "z": -1.5924071902297356,
+            "targetX": 0,
+            "targetY": 1.25,
+            "targetZ": -10,
+            "obstructionLimited": false,
+            "mode": "realm"
+          }
+        },
+        {
+          "label": "cycle-5",
+          "calls": 172,
+          "triangles": 50690,
+          "geometries": 96,
+          "textures": 7,
+          "programs": 16,
+          "graphics": {
+            "quality": "medium",
+            "pixelRatio": 1,
+            "shadows": true,
+            "shadowMapSize": 1024,
+            "effectLimit": 32,
+            "stars": true,
+            "antialias": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 3.8366008014617496,
+            "z": -1.5924071902297356,
+            "targetX": 0,
+            "targetY": 1.25,
+            "targetZ": -10,
+            "obstructionLimited": false,
+            "mode": "realm"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Procedural audio remains within its voice budget",
+      "passed": true,
+      "details": [
+        {
+          "available": true,
+          "unlocked": true,
+          "contextState": "running",
+          "scene": "menu",
+          "muted": false,
+          "volume": 0.4,
+          "paused": false,
+          "hidden": false,
+          "disposed": false,
+          "activeVoices": 1,
+          "peakVoices": 6,
+          "maxVoices": 16,
+          "timerActive": true,
+          "processedEvents": 18,
+          "playedCues": 18,
+          "droppedCues": 0,
+          "ambienceNotes": 110,
+          "cursorTick": -1,
+          "retainedEventReferences": 0,
+          "throttleEntries": 0,
+          "lastError": null
+        },
+        {
+          "available": true,
+          "unlocked": true,
+          "contextState": "running",
+          "scene": "realm",
+          "muted": false,
+          "volume": 0.4,
+          "paused": false,
+          "hidden": false,
+          "disposed": false,
+          "activeVoices": 2,
+          "peakVoices": 6,
+          "maxVoices": 16,
+          "timerActive": true,
+          "processedEvents": 18,
+          "playedCues": 18,
+          "droppedCues": 0,
+          "ambienceNotes": 123,
+          "cursorTick": -1,
+          "retainedEventReferences": 0,
+          "throttleEntries": 0,
+          "lastError": null
+        },
+        {
+          "available": true,
+          "unlocked": true,
+          "contextState": "running",
+          "scene": "realm",
+          "muted": false,
+          "volume": 0.4,
+          "paused": false,
+          "hidden": false,
+          "disposed": false,
+          "activeVoices": 2,
+          "peakVoices": 6,
+          "maxVoices": 16,
+          "timerActive": true,
+          "processedEvents": 18,
+          "playedCues": 18,
+          "droppedCues": 0,
+          "ambienceNotes": 133,
+          "cursorTick": -1,
+          "retainedEventReferences": 0,
+          "throttleEntries": 0,
+          "lastError": null
+        },
+        {
+          "available": true,
+          "unlocked": true,
+          "contextState": "running",
+          "scene": "realm",
+          "muted": false,
+          "volume": 0.4,
+          "paused": false,
+          "hidden": false,
+          "disposed": false,
+          "activeVoices": 2,
+          "peakVoices": 6,
+          "maxVoices": 16,
+          "timerActive": true,
+          "processedEvents": 18,
+          "playedCues": 18,
+          "droppedCues": 0,
+          "ambienceNotes": 145,
+          "cursorTick": -1,
+          "retainedEventReferences": 0,
+          "throttleEntries": 0,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "label": "Reduced-motion construction completes in three simulation seconds",
+      "passed": true
+    },
+    {
+      "label": "Mobile settings fit a 360-pixel viewport",
+      "passed": true,
+      "details": {
+        "body": 360,
+        "screen": 360,
+        "viewport": 360
+      }
+    },
+    {
+      "label": "Reset restores the keyboard defaults",
+      "passed": true
+    },
+    {
+      "label": "Repeated transitions and final reload preserve both earned champions",
+      "passed": true
+    },
+    {
+      "label": "Transient replay is not written into champion persistence",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No failed asset requests",
+      "passed": true,
+      "details": {
+        "requests": [],
+        "http": []
+      }
+    }
+  ],
+  "resources": [
+    {
+      "label": "cycle-0",
+      "renderer": {
+        "calls": 172,
+        "triangles": 50690,
+        "geometries": 96,
+        "textures": 7,
+        "programs": 16,
+        "graphics": {
+          "quality": "medium",
+          "pixelRatio": 1,
+          "shadows": true,
+          "shadowMapSize": 1024,
+          "effectLimit": 32,
+          "stars": true,
+          "antialias": true
+        },
+        "camera": {
+          "x": 0,
+          "y": 3.8366008014617496,
+          "z": -1.5924071902297356,
+          "targetX": 0,
+          "targetY": 1.25,
+          "targetZ": -10,
+          "obstructionLimited": false,
+          "mode": "realm"
+        }
+      },
+      "archive": {
+        "page": 0,
+        "pageCount": 1,
+        "total": 2,
+        "capacity": 12,
+        "visibleChampions": 2,
+        "visibleIds": [
+          "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+        ],
+        "batches": 27,
+        "labels": 2,
+        "labelTextures": 1,
+        "rebuilds": 1,
+        "constructionChampionId": null,
+        "constructionProgress": 0,
+        "demonstrationAbility": null
+      },
+      "audio": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 6,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 18,
+        "playedCues": 18,
+        "droppedCues": 0,
+        "ambienceNotes": 88,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      },
+      "performance": {
+        "frame": {
+          "samples": 208,
+          "medianMs": 266.59999999999684,
+          "p95Ms": 733.2999999999998
+        },
+        "renderCPU": {
+          "samples": 220,
+          "medianMs": 2,
+          "p95Ms": 8.5
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "label": "cycle-1",
+      "renderer": {
+        "calls": 172,
+        "triangles": 50690,
+        "geometries": 96,
+        "textures": 7,
+        "programs": 16,
+        "graphics": {
+          "quality": "medium",
+          "pixelRatio": 1,
+          "shadows": true,
+          "shadowMapSize": 1024,
+          "effectLimit": 32,
+          "stars": true,
+          "antialias": true
+        },
+        "camera": {
+          "x": 0,
+          "y": 3.8366008014617496,
+          "z": -1.5924071902297356,
+          "targetX": 0,
+          "targetY": 1.25,
+          "targetZ": -10,
+          "obstructionLimited": false,
+          "mode": "realm"
+        }
+      },
+      "archive": {
+        "page": 0,
+        "pageCount": 1,
+        "total": 2,
+        "capacity": 12,
+        "visibleChampions": 2,
+        "visibleIds": [
+          "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+        ],
+        "batches": 27,
+        "labels": 2,
+        "labelTextures": 1,
+        "rebuilds": 1,
+        "constructionChampionId": null,
+        "constructionProgress": 0,
+        "demonstrationAbility": null
+      },
+      "audio": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 6,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 18,
+        "playedCues": 18,
+        "droppedCues": 0,
+        "ambienceNotes": 98,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      },
+      "performance": {
+        "frame": {
+          "samples": 238,
+          "medianMs": 283.1999999999937,
+          "p95Ms": 716.5999999999997
+        },
+        "renderCPU": {
+          "samples": 250,
+          "medianMs": 2,
+          "p95Ms": 7.400000000372529
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "label": "cycle-2",
+      "renderer": {
+        "calls": 291,
+        "triangles": 43770,
+        "geometries": 96,
+        "textures": 7,
+        "programs": 16,
+        "graphics": {
+          "quality": "medium",
+          "pixelRatio": 1,
+          "shadows": true,
+          "shadowMapSize": 1024,
+          "effectLimit": 32,
+          "stars": true,
+          "antialias": true
+        },
+        "camera": {
+          "x": 10.48965646129703,
+          "y": 10.5,
+          "z": 20.468683787505608,
+          "targetX": 0,
+          "targetY": 2,
+          "targetZ": -4,
+          "obstructionLimited": false,
+          "mode": "title"
+        }
+      },
+      "archive": {
+        "page": 0,
+        "pageCount": 1,
+        "total": 2,
+        "capacity": 12,
+        "visibleChampions": 2,
+        "visibleIds": [
+          "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+        ],
+        "batches": 27,
+        "labels": 2,
+        "labelTextures": 1,
+        "rebuilds": 1,
+        "constructionChampionId": null,
+        "constructionProgress": 0,
+        "demonstrationAbility": null
+      },
+      "audio": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "menu",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 1,
+        "peakVoices": 6,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 18,
+        "playedCues": 18,
+        "droppedCues": 0,
+        "ambienceNotes": 110,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      },
+      "performance": {
+        "frame": {
+          "samples": 271,
+          "medianMs": 266.70000000000016,
+          "p95Ms": 683.3000000000027
+        },
+        "renderCPU": {
+          "samples": 283,
+          "medianMs": 1.900000000372529,
+          "p95Ms": 6.400000000372529
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "label": "cycle-3",
+      "renderer": {
+        "calls": 172,
+        "triangles": 50690,
+        "geometries": 96,
+        "textures": 7,
+        "programs": 16,
+        "graphics": {
+          "quality": "medium",
+          "pixelRatio": 1,
+          "shadows": true,
+          "shadowMapSize": 1024,
+          "effectLimit": 32,
+          "stars": true,
+          "antialias": true
+        },
+        "camera": {
+          "x": 0,
+          "y": 3.8366008014617496,
+          "z": -1.5924071902297356,
+          "targetX": 0,
+          "targetY": 1.25,
+          "targetZ": -10,
+          "obstructionLimited": false,
+          "mode": "realm"
+        }
+      },
+      "archive": {
+        "page": 0,
+        "pageCount": 1,
+        "total": 2,
+        "capacity": 12,
+        "visibleChampions": 2,
+        "visibleIds": [
+          "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+        ],
+        "batches": 27,
+        "labels": 2,
+        "labelTextures": 1,
+        "rebuilds": 1,
+        "constructionChampionId": null,
+        "constructionProgress": 0,
+        "demonstrationAbility": null
+      },
+      "audio": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 6,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 18,
+        "playedCues": 18,
+        "droppedCues": 0,
+        "ambienceNotes": 123,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      },
+      "performance": {
+        "frame": {
+          "samples": 300,
+          "medianMs": 283.1999999999937,
+          "p95Ms": 683.2999999999992
+        },
+        "renderCPU": {
+          "samples": 300,
+          "medianMs": 1.900000000372529,
+          "p95Ms": 4.199999999254942
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "label": "cycle-4",
+      "renderer": {
+        "calls": 172,
+        "triangles": 50690,
+        "geometries": 96,
+        "textures": 7,
+        "programs": 16,
+        "graphics": {
+          "quality": "medium",
+          "pixelRatio": 1,
+          "shadows": true,
+          "shadowMapSize": 1024,
+          "effectLimit": 32,
+          "stars": true,
+          "antialias": true
+        },
+        "camera": {
+          "x": 0,
+          "y": 3.8366008014617496,
+          "z": -1.5924071902297356,
+          "targetX": 0,
+          "targetY": 1.25,
+          "targetZ": -10,
+          "obstructionLimited": false,
+          "mode": "realm"
+        }
+      },
+      "archive": {
+        "page": 0,
+        "pageCount": 1,
+        "total": 2,
+        "capacity": 12,
+        "visibleChampions": 2,
+        "visibleIds": [
+          "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+        ],
+        "batches": 27,
+        "labels": 2,
+        "labelTextures": 1,
+        "rebuilds": 1,
+        "constructionChampionId": null,
+        "constructionProgress": 0,
+        "demonstrationAbility": null
+      },
+      "audio": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 6,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 18,
+        "playedCues": 18,
+        "droppedCues": 0,
+        "ambienceNotes": 133,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      },
+      "performance": {
+        "frame": {
+          "samples": 300,
+          "medianMs": 283.4000000000003,
+          "p95Ms": 683.2999999999992
+        },
+        "renderCPU": {
+          "samples": 300,
+          "medianMs": 1.900000000372529,
+          "p95Ms": 3.900000000372529
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    {
+      "label": "cycle-5",
+      "renderer": {
+        "calls": 172,
+        "triangles": 50690,
+        "geometries": 96,
+        "textures": 7,
+        "programs": 16,
+        "graphics": {
+          "quality": "medium",
+          "pixelRatio": 1,
+          "shadows": true,
+          "shadowMapSize": 1024,
+          "effectLimit": 32,
+          "stars": true,
+          "antialias": true
+        },
+        "camera": {
+          "x": 0,
+          "y": 3.8366008014617496,
+          "z": -1.5924071902297356,
+          "targetX": 0,
+          "targetY": 1.25,
+          "targetZ": -10,
+          "obstructionLimited": false,
+          "mode": "realm"
+        }
+      },
+      "archive": {
+        "page": 0,
+        "pageCount": 1,
+        "total": 2,
+        "capacity": 12,
+        "visibleChampions": 2,
+        "visibleIds": [
+          "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+        ],
+        "batches": 27,
+        "labels": 2,
+        "labelTextures": 1,
+        "rebuilds": 1,
+        "constructionChampionId": null,
+        "constructionProgress": 0,
+        "demonstrationAbility": null
+      },
+      "audio": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 6,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 18,
+        "playedCues": 18,
+        "droppedCues": 0,
+        "ambienceNotes": 145,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      },
+      "performance": {
+        "frame": {
+          "samples": 300,
+          "medianMs": 283.3000000000112,
+          "p95Ms": 616.6000000000054
+        },
+        "renderCPU": {
+          "samples": 300,
+          "medianMs": 1.8999999985098839,
+          "p95Ms": 3.400000000372529
+        },
+        "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    }
+  ],
+  "performance": [],
+  "screenshots": [
+    "test-results/phase6-settings.png",
+    "test-results/phase6-realm.png",
+    "test-results/phase6-replay.png",
+    "test-results/phase6-settings-mobile.png"
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "failedHTTP": [],
+  "passed": true,
+  "audioInitial": {
+    "available": true,
+    "unlocked": true,
+    "contextState": "running",
+    "scene": "realm",
+    "muted": false,
+    "volume": 0.4,
+    "paused": false,
+    "hidden": false,
+    "disposed": false,
+    "activeVoices": 2,
+    "peakVoices": 2,
+    "maxVoices": 16,
+    "timerActive": true,
+    "processedEvents": 0,
+    "playedCues": 0,
+    "droppedCues": 0,
+    "ambienceNotes": 2,
+    "cursorTick": -1,
+    "retainedEventReferences": 0,
+    "throttleEntries": 0,
+    "lastError": null
+  },
+  "finishedAt": "2026-12-10T04:49:27.640Z",
+  "wallSeconds": 170.025
+}

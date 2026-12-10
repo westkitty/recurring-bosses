@@ -15,5 +15,7 @@
 | Physical realm and Hall | Actual WASD/E navigation and fourteen-record twelve-plus-two gallery inspection; shared collision layout and bounded model batching |
 | Construction | Actual new campaign winner assembled from its committed build; both earlier champions recalled; Skip/reload preserve exact records |
 | Historical exhibitions | Actual defeat/restart/victory and repeated returns preserve the entire archive |
-| Replay/audio/full accessibility | Phase 6 pending |
+| Replay | Actual encounter capture, playback, pause, seek, speed and return; authoritative world/save unchanged; bounded 45-second recorder |
+| Audio and settings | Native running AudioContext, bounded voices, actual graphics presets, persistent rebindings/sensitivity/motion/mute;195 automated tests and48 scoped browser checks |
+| Long-session resource stability | Six transition cycles/170-second acceptance; warmed96 geometries / 7 textures / 16 programs; hardware FPS unverified |
 | Final integration/publication | Phase 7 pending |

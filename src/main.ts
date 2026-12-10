@@ -3,7 +3,10 @@ import { FixedClock } from './clock';
 import { ABILITIES, BASELINES, STYLES, WEAPONS, abilityById, freshBuild, weaponById } from './data';
 import { IDLE, aimAt, makeActor, makeWorld, stepWorld, summarizeCombat } from './combat';
 import { GameView } from './view';
-import { GameInput } from './input';
+import { GameInput, DEFAULT_BINDINGS } from './input';
+import { defaultPreferences, readPreferences, writePreferences, reduceMotion, keyLabel, type Preferences } from './preferences';
+import { ReplayRecorder, sampleReplay, type ReplayClip } from './replay';
+import { AudioEngine } from './audio';
 import { openArmory } from './armory';
 import { createCampaign, recordVictory, rewardOffers, takeReward, type Upgrade } from './campaign';
 import { openSaveStore, type SaveStore } from './save';
@@ -33,13 +36,21 @@ const hud = document.querySelector<HTMLElement>('#hud')!;
 const ui = (id: string) => document.getElementById(id)!;
 const escapeHTML = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 let build = freshBuild();
-let state: 'title' | 'realm' | 'construction' | 'combat' | 'pause' | 'result' | 'reward' | 'saving' = 'title';
+let state: 'title' | 'realm' | 'construction' | 'combat' | 'pause' | 'result' | 'reward' | 'saving' | 'replay' = 'title';
 let menu = 'home';
 let previewChampion: Champion | null = null;
 let selectedOpponent = 'edge';
 const opponent = () => BASELINES.find(b => b.id === selectedOpponent) || BASELINES[0];
 let world = makeWorld('practice', build, opponent().build, opponent().name);
-let quality: 'low' | 'medium' | 'high' = 'medium';
+let preferences = defaultPreferences();
+try { preferences = readPreferences(localStorage); } catch { /* Settings remain usable for this visit. */ }
+let quality: 'low' | 'medium' | 'high' = preferences.quality;
+const audio = new AudioEngine(), recorder = new ReplayRecorder();
+let lastReplay: ReplayClip | null = null, replayWorld: World | null = null, replayTime = 0, replayPlaying = false, replaySpeed = 1, replayBytes = 0;
+let replayReturn: (() => void) | null = null, settingsReturn: (() => void) | null = null, bindingCapture: string | null = null;
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => reduceMotion(preferences, systemMotion.matches);
+const key = (action: string) => keyLabel(preferences.bindings[action]);
 let lockOn = true, view: GameView, input: GameInput;
 let storage: SaveStore | null = null;
 let save: SaveData = { schemaVersion: 1, champions: [], activeCampaign: null, completedCampaignIds: [] };
@@ -56,6 +67,8 @@ let previous = performance.now() / 1000, elapsed = 0, lastHUD = 0, resultHandled
 let pending: Intent = { ...IDLE };
 let lastBattle: { campaignId: string | null; bout: number | null; opponentId: string; mode: World['mode']; summary: ReturnType<typeof summarizeCombat>; build: Build; enemyBuild: Build; events: World['events']; abilityEvents: World['events'] } | null = null;
 let toastTimer: ReturnType<typeof setTimeout>;
+const frameTimes: number[] = [], renderTimes: number[] = [];
+function timingStats(samples: number[]) { const ordered = [...samples].sort((a,b) => a-b); return { samples: ordered.length, medianMs: ordered[Math.floor(ordered.length / 2)] ?? 0, p95Ms: ordered[Math.floor(ordered.length * .95)] ?? 0 }; }
 
 function toast(text: string) {
   clearTimeout(toastTimer); ui('toast').textContent = text; ui('toast').classList.add('show');
@@ -63,8 +76,8 @@ function toast(text: string) {
 }
 function rememberRealm() { if (state === 'realm') realmPosition = { ...world.actors[0].pos }; }
 function clearPresentation() {
-  document.body.classList.remove('inspection-view', 'realm-view', 'construction-view');
-  screen.classList.remove('preview-screen', 'construction-screen'); ui('realm-hud').hidden = true;
+  document.body.classList.remove('inspection-view', 'realm-view', 'construction-view', 'replay-view');
+  screen.classList.remove('preview-screen', 'construction-screen', 'replay-screen'); ui('realm-hud').hidden = true;
 }
 function prepareMenu(name: string) {
   rememberRealm(); clearPresentation(); state = 'title'; menu = name;
@@ -76,7 +89,7 @@ function enterRealm(position?: V2) {
   realmOrigin = true; state = 'realm'; menu = 'realm'; campaign = null;
   hallPage = realmPage(save.champions, hallPage).page; view.setArchive(save.champions, hallPage);
   world = makeRealm(build, realmPosition); hud.hidden = true; screen.replaceChildren(); screen.hidden = true; ui('realm-hud').hidden = false;
-  document.body.classList.add('realm-view'); input.reset(); pending = { ...IDLE }; input.yaw = 0; input.pitch = .42;
+  document.body.classList.add('realm-view'); input.reset(); pending = { ...IDLE }; input.yaw = 0; input.pitch = .26;
   input.setTouchContext([], false); input.setEnabled(true); lockOn = false; clock.reset(); canvas.focus({ preventScroll: true }); updateRealmHUD();
 }
 function changeHallPage(delta: number) {
@@ -109,7 +122,7 @@ function updateRealmHUD() {
   (ui('hall-next') as HTMLButtonElement).disabled = gallery.page >= gallery.pageCount - 1;
   ui('hall-page-label').textContent = `GALLERY ${gallery.page + 1} / ${gallery.pageCount}`;
   ui('realm-guidance').textContent = nearby ? nearby.label : inHall ? (save.champions.length ? 'Approach a monument. Every preserved victory can fight again.' : 'The empty plinths await your first completed expedition.') : 'The Hall lies beyond the northern court. Armory east. Practice west.';
-  ui('realm-interact').hidden = !nearby; ui('realm-interact').textContent = nearby ? 'E · ' + nearby.label : '';
+  ui('realm-interact').hidden = !nearby; ui('realm-interact').textContent = nearby ? key('interact') + ' · ' + nearby.label : '';
   input.setTouchContext([], !!nearby);
 }
 function startExhibition(c: Champion) {
@@ -155,13 +168,14 @@ function title() {
     <div class="title-actions archive-actions"><button id="realm-hall" class="text-button">ENTER THE HALL</button><button id="lineage" class="text-button" ${!storage ? 'disabled' : ''}>LINEAGE RECORDS · ${save.champions.length}</button>${save.activeCampaign ? '<button id="abandon" class="text-button">ABANDON EXPEDITION</button>' : ''}</div>
     <p class="entry-note">Four encounters. Three choices. One future adversary.<br>Practice never changes the lineage. Expedition upgrades reset on a new run.</p></div>
     <div class="title-side"><span>VICTORY HAS CONSEQUENCES</span><i></i><p>Learning to survive<br>is only the beginning.</p></div>
-    <div class="title-bottom"><span>STINKY WEASEL PRODUCTIONS</span><button id="how" class="text-button">HOW TO FIGHT &nbsp; +</button><label>DETAIL <select id="quality" aria-label="Graphics quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></div>`;
+    <div class="title-bottom"><span>STINKY WEASEL PRODUCTIONS</span><button id="how" class="text-button">HOW TO FIGHT &nbsp; +</button><button id="settings" class="text-button">SETTINGS</button>${lastReplay ? '<button id="last-replay" class="text-button">LAST COMBAT REPLAY</button>' : ''}<label>DETAIL <select id="quality" aria-label="Graphics quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></div>`;
   ui('begin').onclick = startPractice; ui('expedition').onclick = () => void beginExpedition();
   ui('enter-realm').onclick = () => enterRealm(); ui('realm-hall').onclick = () => enterRealm({ x: 0, z: -10 });
   ui('how').onclick = showHelp; ui('armory').onclick = showArmory; ui('opponents').onclick = showOpponents; ui('lineage').onclick = showArchive;
   if (save.activeCampaign) ui('abandon').onclick = confirmAbandon;
   if (storageError) ui('retry-storage').onclick = () => void loadStorage();
-  const q = ui('quality') as HTMLSelectElement; q.value = quality; q.onchange = () => { quality = q.value as typeof quality; view.setQuality(quality); };
+  ui('settings').onclick = showSettings; if (lastReplay) ui('last-replay').onclick = () => showReplay(title);
+  const q = ui('quality') as HTMLSelectElement; q.value = quality; q.onchange = () => { preferences.quality = q.value as typeof quality; applyPreferences(true); };
 }
 function showArmory() {
   prepareMenu('armory'); const close = () => { returnToHub(); document.getElementById('armory')?.focus(); };
@@ -178,10 +192,14 @@ function showHelp() {
   prepareMenu('help');
   screen.innerHTML = `<div class="panel help"><p class="eyebrow">THE FIRST LESSON</p><h2>Read the opening.</h2><p>An opponent's gold sector is a committed attack. Step outside it, guard from the front, or evade through the strike. Attack while they recover.</p><dl class="controls"><dt>W A S D</dt><dd>Move relative to the camera</dd><dt>Space / left click</dt><dd>Attack with the equipped weapon</dd><dt>R / right click</dt><dd>Hold guard. Front attacks consume resolve.</dd><dt>Shift</dt><dd>Evade in your movement direction</dd><dt>1 · 2 · 3 · 4</dt><dd>Your equipped abilities</dd><dt>Q / Tab</dt><dd>Switch weapon / toggle target lock</dd><dt>Middle drag / J L I K</dt><dd>Orbit the camera</dd><dt>Escape</dt><dd>Pause</dd></dl><p>Touch controls appear on touch devices. Standard gamepads use left stick to move, right stick to look, RT to attack, LT to guard and A to evade.</p><p>Expeditions save between encounters. Reloading restarts an unfinished encounter. Claim one upgrade after each of the first three victories, and optionally acquire one offered item. The fourth victory preserves your final build as a champion.</p><button id="back" class="primary">RETURN <span>↗</span></button></div>`;
   ui('back').onclick = () => { title(); ui('how').focus(); }; ui('back').focus();
+  const helpKeys = [['forward','backward','left','right'],['attack'],['block'],['dodge'],['skill1','skill2','skill3','skill4'],['swap','lock'],['lookLeft','lookRight','lookUp','lookDown'],['pause']];
+  screen.querySelectorAll('dt').forEach((element, i) => { element.textContent = helpKeys[i].map(key).join(' / ') + (i === 1 ? ' / left click' : i === 2 ? ' / right click' : i === 6 ? ' / middle drag' : ''); });
+  ui('back').insertAdjacentHTML('beforebegin', `<p>In the realm, walk to the armory, practice court, expedition gate or a champion monument and press ${key('interact')}. Tab moves from the realm canvas into its navigation. Settings adjusts keys, camera sensitivity, graphics, audio and motion. Combat telegraphs also name the action and recovery window in text.</p>`);
 }
 function startCombat(next: World, opponentId: string) {
   rememberRealm(); clearPresentation(); menu = 'combat';
   world = next; combatOpponentId = opponentId; state = 'combat'; resultHandled = false;
+  recorder.reset(); recorder.capture(world);
   screen.replaceChildren(); screen.hidden = true; hud.hidden = false; input.reset(); pending = { ...IDLE }; input.setEnabled(true);
   canvas.focus({ preventScroll: true }); clock.reset(); lockOn = true; renderAbilities();
 }
@@ -327,22 +345,77 @@ function showChampionModel(c: Champion) {
 function downloadJSON(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+function applyPreferences(persist = false) {
+  if (quality !== preferences.quality) { quality = preferences.quality; view.setQuality(quality); }
+  input.sensitivity = preferences.sensitivity; input.bindings = { ...preferences.bindings }; input.reset();
+  audio.setPreferences(preferences); document.body.classList.toggle('reduced-motion', reduced());
+  const strip = document.querySelector<HTMLElement>('.control-strip');
+  if (strip) strip.textContent = `${['forward','left','backward','right'].map(key).join(' ')} · MOVE   ${key('attack')} / CLICK · ATTACK   ${key('block')} · GUARD   ${key('dodge')} · EVADE   ${key('lock')} · LOCK`;
+  document.querySelector<HTMLElement>('.weapon-status small')!.textContent = key('swap') + ' · SWITCH WEAPON';
+  document.querySelectorAll<HTMLElement>('.skill .key').forEach((element, i) => { element.textContent = key('skill' + (i + 1)); });
+  document.querySelector<HTMLElement>('.realm-prompt small')!.textContent = `${['forward','left','backward','right'].map(key).join(' ')} · WALK   MIDDLE DRAG / ${['lookLeft','lookRight','lookUp','lookDown'].map(key).join(' ')} · LOOK   ${key('interact')} · INTERACT`;
+  if (persist) { let saved = false; try { saved = writePreferences(localStorage, preferences); } catch { /* Session preferences still apply. */ }
+    const status = document.getElementById('settings-status'); if (status) status.textContent = saved ? 'Settings saved on this browser.' : 'Settings applied for this visit. Browser storage is unavailable.';
+  }
+}
+const actionNames: Record<string, string> = { forward:'Move forward', backward:'Move backward', left:'Move left', right:'Move right', attack:'Attack', block:'Guard', dodge:'Evade', skill1:'Ability 1', skill2:'Ability 2', skill3:'Ability 3', skill4:'Ability 4', swap:'Switch weapon', lock:'Target lock', pause:'Pause', interact:'Interact', lookLeft:'Look left', lookRight:'Look right', lookUp:'Look up', lookDown:'Look down' };
+function showSettings() {
+  const fromPause = state === 'pause';
+  settingsReturn = fromPause ? () => { state = pausedFrom; pause(); } : () => { title(); ui('settings').focus(); };
+  prepareMenu('settings'); bindingCapture = null;
+  screen.innerHTML = `<div class="panel settings-panel"><p class="eyebrow">MAKE THE REALM YOURS</p><h2>Settings</h2><div class="settings-grid"><label class="field-label">GRAPHICS<select id="settings-quality"><option value="low">Low · lighter shadows and effects</option><option value="medium">Medium · balanced detail</option><option value="high">High · richer shadows and effects</option></select></label><label class="field-label">CINEMATIC MOTION<select id="settings-motion"><option value="system">Follow device preference</option><option value="on">Reduced motion</option><option value="off">Full motion</option></select></label><label class="field-label">CAMERA SENSITIVITY <output id="sensitivity-value"></output><input id="settings-sensitivity" type="range" min="0.2" max="3" step="0.1"></label><label class="field-label">SOUND VOLUME <output id="volume-value"></output><input id="settings-volume" type="range" min="0" max="1" step="0.05"></label></div><label class="mute-label"><input id="settings-muted" type="checkbox"> Mute all sound</label><p>Reduced motion removes cinematic camera orbits and ambient movement, and shortens champion construction. Combat windups remain visible.</p><h3>Keyboard controls</h3><p>Choose an action, then press a key. Escape cancels capture. Each key has one action. Mouse, touch and standard gamepad controls remain available.</p><div class="bindings-grid">${Object.keys(DEFAULT_BINDINGS).map(action => `<button type="button" class="binding-button" data-binding="${action}"><span>${actionNames[action]}</span><kbd>${key(action)}</kbd></button>`).join('')}</div><p id="settings-status" role="status">Changes apply immediately and stay on this browser.</p><div class="settings-actions"><button id="reset-controls" class="secondary">RESET KEYBOARD</button><button id="settings-back" class="primary">RETURN</button></div></div>`;
+  const qualitySelect = ui('settings-quality') as HTMLSelectElement, motionSelect = ui('settings-motion') as HTMLSelectElement;
+  const sensitivity = ui('settings-sensitivity') as HTMLInputElement, volume = ui('settings-volume') as HTMLInputElement, mute = ui('settings-muted') as HTMLInputElement;
+  qualitySelect.value = preferences.quality; motionSelect.value = preferences.reducedMotion; sensitivity.value = String(preferences.sensitivity); volume.value = String(preferences.volume); mute.checked = preferences.muted;
+  const labels = () => { ui('sensitivity-value').textContent = preferences.sensitivity.toFixed(1) + '×'; ui('volume-value').textContent = Math.round(preferences.volume * 100) + '%'; }; labels();
+  qualitySelect.onchange = () => { preferences.quality = qualitySelect.value as Preferences['quality']; applyPreferences(true); };
+  motionSelect.onchange = () => { preferences.reducedMotion = motionSelect.value as Preferences['reducedMotion']; applyPreferences(true); };
+  sensitivity.oninput = () => { preferences.sensitivity = Number(sensitivity.value); applyPreferences(true); labels(); };
+  volume.oninput = () => { preferences.volume = Number(volume.value); applyPreferences(true); labels(); };
+  mute.onchange = () => { preferences.muted = mute.checked; applyPreferences(true); };
+  screen.querySelectorAll<HTMLButtonElement>('[data-binding]').forEach(button => button.onclick = () => { bindingCapture = button.dataset.binding!; ui('settings-status').textContent = `Press a key for ${actionNames[bindingCapture]}. Escape cancels.`; });
+  ui('reset-controls').onclick = () => { bindingCapture = null; preferences.bindings = { ...DEFAULT_BINDINGS }; applyPreferences(true); refreshBindingLabels(); };
+  ui('settings-back').onclick = closeSettings; ui('settings-back').focus();
+}
+function refreshBindingLabels() { screen.querySelectorAll<HTMLButtonElement>('[data-binding]').forEach(button => { button.querySelector('kbd')!.textContent = key(button.dataset.binding!); }); }
+function closeSettings() { bindingCapture = null; input.reset(); const back = settingsReturn; settingsReturn = null; back?.(); }
+function showReplay(back: () => void) {
+  if (!lastReplay) return;
+  clearPresentation(); replayReturn = back; replayTime = 0; replaySpeed = 1; replayPlaying = true;
+  replayWorld = sampleReplay(lastReplay, 0); state = 'replay'; menu = 'replay'; hud.hidden = true; input.reset(); input.setEnabled(false);
+  screen.hidden = false; screen.classList.add('replay-screen'); document.body.classList.add('replay-view');
+  screen.innerHTML = `<div class="replay-caption"><p class="eyebrow">COMBAT REPLAY · LAST ${lastReplay.duration.toFixed(1)} SECONDS</p><h2>${escapeHTML(lastBattle?.mode === 'exhibition' ? 'A history challenged.' : 'The moment, revisited.')}</h2><label class="replay-timeline">REPLAY POSITION <output id="replay-clock"></output><input id="replay-scrub" type="range" min="0" max="${lastReplay.duration}" step="0.01" value="0"></label><div class="replay-controls"><button id="replay-toggle" class="secondary">PAUSE</button><button id="replay-restart" class="secondary">RESTART</button><label>SPEED <select id="replay-speed" aria-label="Replay speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button id="replay-exit" class="secondary">RETURN</button></div><p class="entry-note">${key('pause')} to return · Replay leaves the encounter and archive unchanged.</p></div>`;
+  ui('replay-toggle').onclick = () => { replayPlaying = !replayPlaying; if (replayTime >= lastReplay!.duration) replayTime = 0; updateReplayUI(); };
+  ui('replay-restart').onclick = () => { replayTime = 0; replayPlaying = true; updateReplayUI(); };
+  (ui('replay-scrub') as HTMLInputElement).oninput = event => { replayTime = Number((event.target as HTMLInputElement).value); replayPlaying = false; updateReplayUI(); };
+  (ui('replay-speed') as HTMLSelectElement).onchange = event => { replaySpeed = Number((event.target as HTMLSelectElement).value); };
+  ui('replay-exit').onclick = exitReplay; updateReplayUI(); ui('replay-toggle').focus();
+}
+function updateReplayUI() {
+  if (state !== 'replay' || !lastReplay) return;
+  ui('replay-toggle').textContent = replayPlaying ? 'PAUSE' : 'PLAY';
+  (ui('replay-scrub') as HTMLInputElement).value = String(replayTime);
+  ui('replay-clock').textContent = replayTime.toFixed(1) + ' / ' + lastReplay.duration.toFixed(1) + ' s';
+}
+function exitReplay() { replayPlaying = false; replayWorld = null; clearPresentation(); input.reset(); const back = replayReturn; replayReturn = null; back?.(); }
 function renderAbilities() {
   input.setTouchContext(world.actors[0].build.abilities.map(id => abilityById(id).name), false);
-  ui('abilities').innerHTML = world.actors[0].build.abilities.map((id, i) => { const a = abilityById(id); return `<div class="skill" title="${a.description}"><span class="key">${i + 1}</span><span class="skill-icon">${a.icon}</span><strong>${a.name}</strong><span id="cd-${i}" class="cooldown"></span></div>`; }).join('');
+  ui('abilities').innerHTML = world.actors[0].build.abilities.map((id, i) => { const a = abilityById(id); return `<div class="skill" title="${a.description}"><span class="key">${key('skill' + (i + 1))}</span><span class="skill-icon">${a.icon}</span><strong>${a.name}</strong><span id="cd-${i}" class="cooldown"></span></div>`; }).join('');
 }
 function pause() {
   if (state === 'combat' || state === 'realm') {
     pausedFrom = state; rememberRealm();
     if (pausedFrom === 'realm') ui('realm-hud').hidden = true;
-    state = 'pause'; input.setEnabled(false); screen.hidden = false;
+    state = 'pause'; menu = 'pause'; input.setEnabled(false); screen.hidden = false;
     screen.innerHTML = `<div class="panel compact"><p class="eyebrow">TIME HELD STILL</p><h2>Take a breath.</h2><button id="resume" class="primary">RESUME <span>↗</span></button><button id="restart" class="secondary">RESTART CURRENT TRIAL</button><button id="leave" class="text-button">RETURN TO THE THRESHOLD</button>${world.mode === 'campaign' ? '<p class="entry-note">Your between-encounter checkpoint is already saved.</p>' : ''}</div>`;
+    ui('leave').insertAdjacentHTML('beforebegin', '<button id="pause-settings" class="secondary">SETTINGS</button>'); ui('pause-settings').onclick = showSettings;
     ui('resume').onclick = resume; ui('restart').onclick = restartCurrentTrial; ui('restart').hidden = pausedFrom === 'realm'; ui('leave').onclick = title; ui('resume').focus();
   } else if (state === 'pause') resume();
 }
-function resume() { state = pausedFrom; screen.hidden = true; if (state === 'realm') ui('realm-hud').hidden = false; input.reset(); pending = { ...IDLE }; input.setEnabled(true); canvas.focus({ preventScroll: true }); clock.reset(); }
+function resume() { clearPresentation(); state = pausedFrom; menu = state; screen.hidden = true; hud.hidden = state !== 'combat'; if (state === 'realm') { ui('realm-hud').hidden = false; document.body.classList.add('realm-view'); } input.reset(); pending = { ...IDLE }; input.setEnabled(true); canvas.focus({ preventScroll: true }); clock.reset(); }
 function result() {
   resultHandled = true; input.setEnabled(false); const won = world.result === 'victory';
+  recorder.capture(world); lastReplay = recorder.finish(); replayBytes = lastReplay ? new TextEncoder().encode(JSON.stringify(lastReplay)).byteLength : 0; recorder.reset();
   lastBattle = { campaignId: campaign?.id ?? null, bout: campaign?.bout ?? null, opponentId: combatOpponentId, mode: world.mode, summary: summarizeCombat(world), build: structuredClone(world.actors[0].build), enemyBuild: structuredClone(world.actors[1].build), events: world.events.slice(-240), abilityEvents: world.events.filter(e => e.type === 'ability-fired').slice(-64) };
   if (world.mode === 'campaign' && campaign) {
     if (won) { try { void persistAndAdvance(recordVictory(campaign, world, combatOpponentId)); } catch (error) { saveFailure(error, title); } }
@@ -355,6 +428,7 @@ function showBattleResult(won: boolean, expedition: boolean) {
   ui('again').onclick = expedition ? () => void beginExpedition() : restartCurrentTrial;
   ui('leave').onclick = world.mode === 'exhibition' ? () => enterRealm() : returnToHub;
   if (world.mode === 'exhibition') { screen.querySelector<HTMLElement>('.eyebrow')!.textContent = 'EXHIBITION · THE ARCHIVE IS UNCHANGED'; ui('leave').textContent = 'RETURN TO THE HALL'; }
+  if (lastReplay) { ui('leave').insertAdjacentHTML('beforebegin', '<button id="watch-replay" class="secondary">WATCH COMBAT REPLAY</button>'); ui('watch-replay').onclick = () => showReplay(() => showBattleResult(won, expedition)); }
   ui('again').focus();
 }
 function updateHUD() {
@@ -369,14 +443,20 @@ function updateHUD() {
 }
 try {
   view = new GameView(canvas); input = new GameInput(canvas); input.createTouchControls(document.body); ui('pause').onclick = pause;
+  view.setQuality(quality); applyPreferences();
   ui('realm-menu').onclick = title; ui('realm-records').onclick = showArchive; ui('realm-interact').onclick = interactRealm;
   ui('hall-prev').onclick = () => changeHallPage(-1); ui('hall-next').onclick = () => changeHallPage(1); title(); void loadStorage();
   const debug = Object.freeze({ snapshot: () => ({ state, menu, world: structuredClone(world), summary: summarizeCombat(world), build: structuredClone(build), campaign: structuredClone(campaign), save: structuredClone(save), lastBattle: structuredClone(lastBattle), storageReady: !!storage, saveBusy, lockOn,
     realm: { page: hallPage, nearby: state === 'realm' ? nearestRealmInteraction(world, save.champions, hallPage) : null, gallery: realmPage(save.champions, hallPage).placements.map(p => ({ slot: p.slot, position: p.position, id: p.champion.id, generation: p.champion.generation })) },
-    construction: { id: constructionChampion?.id ?? null, elapsed: constructionElapsed, recall: constructionRecall } }), stats: () => view.stats(), archiveStats: () => view.archiveStats() });
+    construction: { id: constructionChampion?.id ?? null, elapsed: constructionElapsed, recall: constructionRecall }, preferences: structuredClone(preferences),
+    replay: { available: !!lastReplay, duration: lastReplay?.duration ?? 0, frameCount: lastReplay?.frameCount ?? 0, serializedBytes: replayBytes, position: replayTime, playing: replayPlaying, speed: replaySpeed, recorder: recorder.diagnostics(), sampledTime: replayWorld?.time ?? null }, audio: audio.stats() }),
+    stats: () => view.stats(), archiveStats: () => view.archiveStats(), performance: () => ({ frame: timingStats(frameTimes), renderCPU: timingStats(renderTimes), environment: navigator.userAgent }) });
   Object.defineProperty(window, '__CHAMPION__', { value: debug, writable: false });
   view.renderer.setAnimationLoop(ms => {
-    const now = ms / 1000, dt = Math.min(.1, Math.max(0, now - previous)); previous = now; elapsed += dt; let alpha = 1;
+    const now = ms / 1000, rawDelta = Math.max(0, now - previous), dt = Math.min(.1, rawDelta); previous = now;
+    if (document.hidden) { audio.setPaused(true); return; }
+    elapsed += dt; let alpha = 1;
+    if (rawDelta > 0 && rawDelta < 1) { frameTimes.push(rawDelta * 1000); if (frameTimes.length > 300) frameTimes.shift(); }
     if (state === 'realm') {
       const peek = input.read();
       if (peek.pause) pause(); else if (peek.interact) interactRealm();
@@ -390,7 +470,7 @@ try {
       }
     } else if (state === 'construction') {
       const peek = input.read(); constructionElapsed += dt;
-      const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 3 : 12, progress = Math.min(1, constructionElapsed / duration);
+      const duration = reduced() ? 3 : 12, progress = Math.min(1, constructionElapsed / duration);
       ui('construction-progress').style.width = progress * 100 + '%';
       ui('construction-stage').textContent = progress < .2 ? 'The architecture answers.' : progress < .55 ? `${constructionChampion?.build.armor ?? ''} armor takes its place.` : progress < .75 ? 'The inherited weapons manifest.' : progress < .94 ? 'Your capabilities acquire a new owner.' : 'History has a new opponent.';
       if (peek.pause || progress >= 1) finishConstruction();
@@ -407,25 +487,49 @@ try {
           const intent: Intent = { ...sampled, moveX: sampled.moveX * cy + sampled.moveZ * sy, moveZ: -sampled.moveX * sy + sampled.moveZ * cy };
           const p = world.actors[0], e = world.actors[1]; if (lockOn) intent.aim = aimAt(p, e); else if (intent.attack || intent.skill !== null) intent.aim = input.yaw + Math.PI;
           stepWorld(world, intent, step);
+          recorder.capture(world);
         });
+        audio.update(world);
         if (world.result !== 'running' && !resultHandled) result();
       }
+    } else if (state === 'replay' && lastReplay) {
+      if (replayPlaying) { replayTime = Math.min(lastReplay.duration, replayTime + dt * replaySpeed); if (replayTime >= lastReplay.duration) replayPlaying = false; }
+      replayWorld = sampleReplay(lastReplay, replayTime); updateReplayUI();
     }
     if (menu === 'preview' && state === 'title') { const peek = input.read(); if (peek.pause && previewChampion) inspectChampion(previewChampion); }
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vs: ViewState = { mode: state === 'construction' ? 'construction' : state === 'realm' || (state === 'pause' && pausedFrom === 'realm') ? 'realm' : menu === 'preview' && state === 'title' ? 'inspect' : state === 'title' ? 'title' : 'combat', lockOn, reducedMotion, cameraYaw: input.yaw, cameraPitch: input.pitch,
+    const reducedMotion = reduced();
+    const vs: ViewState = { mode: state === 'replay' ? 'replay' : state === 'construction' ? 'construction' : state === 'realm' || (state === 'pause' && pausedFrom === 'realm') ? 'realm' : menu === 'preview' && state === 'title' ? 'inspect' : state === 'title' ? 'title' : 'combat', lockOn, reducedMotion, cameraYaw: state === 'replay' ? 0 : input.yaw, cameraPitch: input.pitch,
       constructionChampionId: state === 'construction' ? constructionChampion?.id : undefined, constructionProgress: state === 'construction' ? Math.min(1, constructionElapsed / (reducedMotion ? 3 : 12)) : undefined,
-      inspectionBottom: state === 'construction' ? (screen.querySelector<HTMLElement>('.construction-caption')?.offsetHeight ?? 260) + 35 : menu === 'preview' ? (screen.querySelector<HTMLElement>('.preview-caption')?.offsetHeight ?? 180) + 12 : 0 };
-    view.render(world, alpha, elapsed, vs, dt); if (now - lastHUD > .1) { lastHUD = now; if (state === 'realm') updateRealmHUD(); else updateHUD(); }
+      inspectionBottom: state === 'replay' ? (screen.querySelector<HTMLElement>('.replay-caption')?.offsetHeight ?? 190) + 12 : state === 'construction' ? (screen.querySelector<HTMLElement>('.construction-caption')?.offsetHeight ?? 260) + 35 : menu === 'preview' ? (screen.querySelector<HTMLElement>('.preview-caption')?.offsetHeight ?? 180) + 12 : 0 };
+    audio.setScene(state === 'combat' ? 'combat' : state === 'realm' ? 'realm' : state === 'construction' ? 'construction' : state === 'replay' ? 'replay' : 'menu');
+    audio.setPaused(state === 'pause' || menu === 'settings');
+    const renderStart = performance.now(); view.render(state === 'replay' && replayWorld ? replayWorld : world, alpha, state === 'replay' && replayWorld ? replayWorld.time : elapsed, vs, dt);
+    renderTimes.push(performance.now() - renderStart); if (renderTimes.length > 300) renderTimes.shift();
+    if (now - lastHUD > .1) { lastHUD = now; if (state === 'realm') updateRealmHUD(); else if (state !== 'replay') updateHUD(); }
   });
   window.addEventListener('keydown', event => {
+    if (state === 'title' && menu === 'settings') {
+      if (bindingCapture) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (event.code === 'Escape') { bindingCapture = null; ui('settings-status').textContent = 'Key capture cancelled.'; return; }
+        if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+        try { input.rebind(bindingCapture, event.code); preferences.bindings = { ...input.bindings }; bindingCapture = null; applyPreferences(true); refreshBindingLabels(); }
+        catch (error) { ui('settings-status').textContent = String(error); }
+        return;
+      }
+      if (event.code === preferences.bindings.pause || event.code === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); closeSettings(); return; }
+    }
+    if (state === 'replay' && (event.code === preferences.bindings.pause || event.code === 'Escape')) { event.preventDefault(); event.stopImmediatePropagation(); exitReplay(); return; }
     if (event.code !== 'Tab' || event.target !== canvas) return;
     if (menu === 'preview') { event.preventDefault(); event.stopImmediatePropagation(); ui(event.shiftKey ? 'preview-back' : 'preview-left').focus(); }
     else if (state === 'realm') { event.preventDefault(); event.stopImmediatePropagation(); ui(event.shiftKey ? 'realm-records' : 'realm-menu').focus(); }
   }, true);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && (state === 'combat' || state === 'realm')) pause(); clock.reset(); });
-  window.addEventListener('resize', () => view.resize()); window.addEventListener('blur', () => { if (state === 'combat' || state === 'realm') pause(); });
-  window.addEventListener('pagehide', event => { if (!event.persisted) { storage?.close(); view.renderer.setAnimationLoop(null); input.dispose(); view.dispose(); } });
+  const unlockAudio = () => { void audio.unlock(); };
+  document.addEventListener('pointerdown', unlockAudio, { passive: true }); document.addEventListener('keydown', unlockAudio, { passive: true });
+  systemMotion.addEventListener('change', () => applyPreferences());
+  document.addEventListener('visibilitychange', () => { if (document.hidden && (state === 'combat' || state === 'realm')) pause(); if (document.hidden && state === 'replay') replayPlaying = false; audio.setPaused(document.hidden || state === 'pause' || menu === 'settings'); clock.reset(); previous = performance.now() / 1000; });
+  window.addEventListener('resize', () => view.resize()); window.addEventListener('blur', () => { if (state === 'combat' || state === 'realm') pause(); if (state === 'replay') replayPlaying = false; });
+  window.addEventListener('pagehide', event => { if (!event.persisted) { storage?.close(); view.renderer.setAnimationLoop(null); input.dispose(); audio.dispose(); view.dispose(); document.removeEventListener('pointerdown', unlockAudio); document.removeEventListener('keydown', unlockAudio); } });
 } catch (error) {
   console.error(error); screen.innerHTML = '<div class="panel"><h2>The realm could not open.</h2><p>WebGL2 and hardware acceleration are required. Reload in a current browser with graphics acceleration enabled.</p><button onclick="location.reload()" class="primary">RETRY</button></div>';
 }

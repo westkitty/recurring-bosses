@@ -5,13 +5,41 @@ import { STYLES, abilityById, buildStyle, weaponById } from './data';
 import { angleDelta, dist, lineOfSight, makeActor } from './combat';
 import { HALL_PAGE_SIZE, REALM_LAYOUT, realmPage } from './realm';
 
-const GOLD = 0xd8b875;
+const GOLD = 0xc39b60;
+const DARK_STONE = 0x15232f;
 const PALE = 0xb9d6df;
 const CYAN = 0x6ce4f0;
 const TAU = Math.PI * 2;
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = THREE.MathUtils.clamp;
 const ENEMY_TINTS = { edge: 0xd7a17e, bulwark: 0xb69e86, distance: 0x9cc2b9, conduit: 0xa9a2d8 };
+const QUALITY_PROFILES = {
+  low: { pixelRatio: 1, shadowMapSize: 0, effectLimit: 20, stars: false },
+  medium: { pixelRatio: 1.5, shadowMapSize: 1024, effectLimit: 32, stars: true },
+  high: { pixelRatio: 2, shadowMapSize: 2048, effectLimit: 48, stars: true }
+} as const;
+
+type CameraPoint = Readonly<{ x: number; y: number; z: number }>;
+
+/** Fraction of a camera segment before the first tall Hall column; low podiums are intentionally absent. */
+export function hallCameraFraction(from: CameraPoint, to: CameraPoint): number {
+  const vx = to.x - from.x, vy = to.y - from.y, vz = to.z - from.z, horizontal = vx * vx + vz * vz;
+  if (horizontal < 1e-10) return 1;
+  const length = Math.hypot(vx, vy, vz); let fraction = 1;
+  for (const column of REALM_LAYOUT.columns) {
+    const dx = from.x - column.position.x, dz = from.z - column.position.z, radius = column.radius + .28;
+    const b = 2 * (dx * vx + dz * vz), c = dx * dx + dz * dz - radius * radius;
+    const discriminant = b * b - 4 * horizontal * c;
+    if (discriminant < 0) continue;
+    const root = Math.sqrt(discriminant);
+    let enter = Math.max(0, (-b - root) / (2 * horizontal)), leave = Math.min(1, (-b + root) / (2 * horizontal));
+    if (Math.abs(vy) < 1e-10) { if (from.y < 0 || from.y > 18.35) continue; }
+    else { const floor = -from.y / vy, roof = (18.35 - from.y) / vy; enter = Math.max(enter, Math.min(floor, roof)); leave = Math.min(leave, Math.max(floor, roof)); }
+    if (enter > leave || leave < 0 || enter > fraction) continue;
+    fraction = Math.max(0, enter - .08 / Math.max(.001, length));
+  }
+  return fraction;
+}
 
 type ArchiveBatch = { mesh: THREE.InstancedMesh; matrices: THREE.Matrix4[]; ids: string[] };
 type ArchiveStats = { page: number; pageCount: number; total: number; capacity: number; visibleChampions: number; visibleIds: string[]; batches: number; labels: number; labelTextures: number; rebuilds: number; constructionChampionId: string | null; constructionProgress: number; demonstrationAbility: string | null };
@@ -81,6 +109,7 @@ export class GameView {
   private quality: Quality = 'medium';
   private obstacleKey = '';
   private lastMode = '';
+  private cameraObstructed = false;
   private disposed = false;
   private readonly onResize = () => this.resize();
 
@@ -89,7 +118,7 @@ export class GameView {
     this.renderer.setClearColor(0x071019);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.3;
+    this.renderer.toneMappingExposure = 1.15;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene.fog = new THREE.FogExp2(0x0d1b28, .0095);
@@ -98,10 +127,10 @@ export class GameView {
     this.environment = pmrem.fromScene(room, .04);
     room.dispose(); pmrem.dispose();
     this.scene.environment = this.environment.texture;
-    this.scene.environmentIntensity = .6;
+    this.scene.environmentIntensity = .5;
 
-    this.scene.add(new THREE.HemisphereLight(0xb3d4e6, 0x101622, 2.35));
-    this.keyLight = new THREE.DirectionalLight(0xffe2b3, 3.4);
+    this.scene.add(new THREE.HemisphereLight(0xa6c7df, 0x09121e, 1.65));
+    this.keyLight = new THREE.DirectionalLight(0xffdfb0, 3.6);
     this.keyLight.position.set(-12, 28, 8);
     this.keyLight.castShadow = true;
     this.keyLight.shadow.mapSize.set(2048, 2048);
@@ -114,7 +143,7 @@ export class GameView {
     this.keyLight.shadow.normalBias = .035;
     this.keyLight.shadow.bias = -.00015;
     this.scene.add(this.keyLight);
-    const rim = new THREE.DirectionalLight(0x6dbace, 2.4);
+    const rim = new THREE.DirectionalLight(0x67b6d3, 2.7);
     rim.position.set(8, 16, -22); this.scene.add(rim);
     const floorLight = new THREE.PointLight(0x70cfeb, 20, 32, 2);
     floorLight.position.set(0, 5, -9); this.scene.add(floorLight);
@@ -186,9 +215,9 @@ export class GameView {
   }
 
   private buildArena(): void {
-    const basalt = this.metal('basalt', 0x1e2a34, .6, .28);
+    const basalt = this.metal('basalt', DARK_STONE, .48, .44);
     const trim = this.metal('gold', GOLD, .85, .26);
-    const paleStone = this.metal('pale-stone', 0x596675, .38, .52);
+    const paleStone = this.metal('pale-stone', 0x465a6a, .38, .52);
     this.cylinder(this.arena, basalt, 0, -.42, 0, 14, .8);
     this.cylinder(this.arena, paleStone, 0, -.95, 0, 14.65, .3);
     this.cylinder(this.arena, basalt, 0, -1.35, 0, 15.1, .5, .99);
@@ -246,7 +275,7 @@ export class GameView {
   }
 
   private buildArchitecture(): void {
-    const stone = this.metal('architecture', 0x293847, .32, .57);
+    const stone = this.metal('architecture', 0x1e2e3d, .32, .57);
     const dark = this.metal('architecture-dark', 0x17232d, .55, .38);
     const gold = this.metal('gold', GOLD, .85, .26);
     const luminous = this.basic('architecture-light', 0x7bd4df);
@@ -330,8 +359,8 @@ export class GameView {
   }
 
   private buildRealm(): void {
-    const stone = this.metal('hall-stone', 0x172630, .4, .48), slab = this.metal('hall-slab', 0x24353d, .28, .62);
-    const pale = this.metal('hall-capital', 0x596976, .35, .45), gold = this.metal('gold', GOLD, .85, .26);
+    const stone = this.metal('hall-stone', 0x101d27, .4, .48), slab = this.metal('hall-slab', 0x192a34, .28, .62);
+    const pale = this.metal('hall-capital', 0x4c606f, .35, .45), gold = this.metal('gold', GOLD, .85, .26);
     const cyan = this.basic('hall-cyan', 0x73cbd6, .72), dim = this.basic('hall-dim', 0x6c8993, .42);
     this.cylinder(this.realm, stone, 0, -.73, 0, REALM_LAYOUT.radius, 1.4, 1, 96);
     this.ring(this.realm, REALM_LAYOUT.radius - .2, .075, gold, -.005);
@@ -974,7 +1003,7 @@ export class GameView {
     this.obstacleKey = key; this.obstacleGroup.clear();
     for (const o of world.obstacles) {
       const p = new THREE.Group(); p.position.set(o.x, 0, o.z);
-      this.cylinder(p, this.metal('basalt', 0x1e2a34, .6, .28), 0, .7, 0, o.r, 1.4, .82, 8);
+      this.cylinder(p, this.metal('basalt', DARK_STONE, .48, .44), 0, .7, 0, o.r, 1.4, .82, 8);
       this.cylinder(p, this.metal('gold', GOLD, .85, .26), 0, 1.38, 0, o.r * .87, .07, 1, 8);
       this.obstacleGroup.add(p);
     }
@@ -982,11 +1011,12 @@ export class GameView {
 
   render(world: World, alpha: number, time: number, view: ViewState, dt: number): void {
     if (this.disposed) return;
-    const inspecting = view.mode === 'inspect', constructing = view.mode === 'construction';
+    if (view.mode === 'replay') time = world.time;
+    const inspecting = view.mode === 'inspect', constructing = view.mode === 'construction', replaying = view.mode === 'replay';
     const hall = !inspecting && (world.mode === 'realm' || view.mode === 'realm' || constructing);
     const inspectionIndex = inspecting || constructing ? world.actors.findIndex(actor => actor.side === 'enemy' && (!constructing || !view.constructionChampionId || actor.id === view.constructionChampionId)) : -1;
     this.renderer.getSize(this.viewportSize);
-    const bottom = inspecting || constructing ? clamp(Math.ceil(view.inspectionBottom ?? 0), 0, Math.max(0, this.viewportSize.y - 1)) : 0;
+    const bottom = inspecting || constructing || replaying ? clamp(Math.ceil(view.inspectionBottom ?? 0), 0, Math.max(0, this.viewportSize.y - 1)) : 0;
     const viewportHeight = Math.max(1, this.viewportSize.y - bottom);
     this.renderer.setViewport(0, bottom, this.viewportSize.x, viewportHeight);
     const aspect = this.viewportSize.x / viewportHeight;
@@ -1009,6 +1039,7 @@ export class GameView {
       rig.root.visible = (!inspecting && !constructing) || i === inspectionIndex;
       if (!rig.root.visible) { rig.telegraph.visible = rig.telegraphPath.visible = rig.warning.visible = false; continue; }
       this.animateRig(rig, actor, inspecting || constructing ? 1 : alpha, inspecting || constructing ? 0 : time, dt, view.reducedMotion || inspecting, world);
+      if (view.mode === 'replay') rig.root.rotation.y = actor.facing;
       if (rig.secondary) rig.secondary.visible = constructing;
       if (inspecting) {
         rig.root.rotation.y = actor.facing;
@@ -1031,7 +1062,7 @@ export class GameView {
     this.projectiles.instanceMatrix.needsUpdate = this.trails.instanceMatrix.needsUpdate = true;
     if (this.projectiles.instanceColor) this.projectiles.instanceColor.needsUpdate = true;
     if (this.trails.instanceColor) this.trails.instanceColor.needsUpdate = true;
-    const effectLimit = this.quality === 'low' ? 20 : 48;
+    const effectLimit = QUALITY_PROFILES[this.quality].effectLimit;
     for (let i = 0; i < this.effectPool.length; i++) {
       const mesh = this.effectPool[i], e = world.effects[i]; mesh.visible = !inspecting && !constructing && !!e && i < effectLimit;
       if (!mesh.visible) continue;
@@ -1066,7 +1097,19 @@ export class GameView {
     const player = world.actors[0];
     const inspectionIndex = view.mode === 'inspect' ? world.actors.findIndex(actor => actor.side === 'enemy') : -1;
     const constructionIndex = view.mode === 'construction' ? world.actors.findIndex(actor => actor.side === 'enemy' && (!view.constructionChampionId || actor.id === view.constructionChampionId)) : -1;
-    if (constructionIndex >= 0) {
+    if (view.mode === 'replay' && player) {
+      const opponent = world.actors.find(actor => actor.side !== player.side) ?? player;
+      this.target.set((player.pos.x + opponent.pos.x) / 2, 1.1, (player.pos.z + opponent.pos.z) / 2);
+      const yaw = view.cameraYaw + (this.camera.aspect < .8 ? .35 : .9) + (view.reducedMotion ? 0 : Math.sin(world.time * .12) * .24);
+      const pitch = clamp(view.cameraPitch, .18, .75), sinYaw = Math.sin(yaw), cosYaw = Math.cos(yaw), sinPitch = Math.sin(pitch), cosPitch = Math.cos(pitch);
+      const sx = Math.abs(player.pos.x - opponent.pos.x) / 2 + 2.1, sy = 1.5, sz = Math.abs(player.pos.z - opponent.pos.z) / 2 + 2.1;
+      const horizontal = sx * Math.abs(cosYaw) + sz * Math.abs(sinYaw);
+      const vertical = sx * Math.abs(sinYaw * sinPitch) + sy * cosPitch + sz * Math.abs(cosYaw * sinPitch);
+      const depth = sx * Math.abs(sinYaw * cosPitch) + sy * sinPitch + sz * Math.abs(cosYaw * cosPitch);
+      const halfFov = THREE.MathUtils.degToRad(this.camera.fov / 2);
+      const distance = Math.max(7, depth + Math.max(horizontal / (Math.tan(halfFov) * this.camera.aspect), vertical / Math.tan(halfFov)) * 1.12);
+      this.desired.set(this.target.x + sinYaw * cosPitch * distance, this.target.y + sinPitch * distance, this.target.z + cosYaw * cosPitch * distance);
+    } else if (constructionIndex >= 0) {
       const actor = world.actors[constructionIndex], bounds = this.archiveModelBounds.get(actor.id);
       if (bounds) { bounds.getCenter(this.target); bounds.getSize(this.inspectionSize); }
       else { this.target.set(actor.pos.x, 1.65, actor.pos.z); this.inspectionSize.set(2.4, 2.4, 2.4); }
@@ -1122,26 +1165,47 @@ export class GameView {
         this.target.z += (enemy.pos.z - player.pos.z) * .2;
       }
       this.desired.set(player.pos.x + Math.sin(yaw) * reach, 1.6 + distance * Math.sin(pitch), player.pos.z + Math.cos(yaw) * reach);
-      // Collision pillars are also camera obstructions. Raise/shorten the view before crossing them.
-      for (const o of world.obstacles) {
+      // Short combat obstacles can be viewed from above. Tall Hall columns use segment clipping below.
+      if (world.mode !== 'realm') for (const o of world.obstacles) {
         const vx = this.desired.x - this.target.x, vz = this.desired.z - this.target.z;
         const projection = clamp(((o.x - this.target.x) * vx + (o.z - this.target.z) * vz) / Math.max(.01, vx * vx + vz * vz), 0, 1);
         if (projection > .1 && Math.hypot(this.target.x + vx * projection - o.x, this.target.z + vz * projection - o.z) < o.r + .5) this.desired.y = Math.max(this.desired.y, 5);
       }
     }
-    const blend = view.mode === 'inspect' || view.mode === 'construction' || view.reducedMotion || this.lastMode !== view.mode ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 8);
-    this.camera.position.lerp(this.desired, blend);
-    this.cameraTarget.lerp(this.target, blend);
+    const blend = view.mode === 'inspect' || view.mode === 'construction' || view.mode === 'replay' || view.reducedMotion || this.lastMode !== view.mode ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 8);
+    if (blend === 1) this.camera.position.copy(this.desired); else this.camera.position.lerp(this.desired, blend);
+    if (world.mode === 'realm' || blend === 1) this.cameraTarget.copy(this.target); else this.cameraTarget.lerp(this.target, blend);
+    this.cameraObstructed = false;
+    if (world.mode === 'realm' && view.mode !== 'inspect') {
+      // Clip the final smoothed camera as well, so damping cannot carry it through a column.
+      const fraction = hallCameraFraction(this.cameraTarget, this.camera.position);
+      if (fraction < 1) { this.camera.position.lerpVectors(this.cameraTarget, this.camera.position, fraction); this.cameraObstructed = true; }
+    }
     this.camera.lookAt(this.cameraTarget); this.lastMode = view.mode;
   }
 
   setQuality(quality: Quality): void {
+    if (!Object.hasOwn(QUALITY_PROFILES, quality)) throw new Error('Unknown graphics quality: ' + quality);
     this.quality = quality;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'low' ? 1 : quality === 'medium' ? 1.5 : 2));
-    this.renderer.shadowMap.enabled = quality !== 'low';
-    this.keyLight.castShadow = quality !== 'low';
-    this.stars.visible = quality !== 'low';
+    const profile = QUALITY_PROFILES[quality], shadows = profile.shadowMapSize > 0;
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, profile.pixelRatio));
+    if (!shadows || this.keyLight.shadow.mapSize.x !== profile.shadowMapSize) {
+      this.keyLight.shadow.map?.dispose(); this.keyLight.shadow.map = null;
+      this.keyLight.shadow.mapPass?.dispose(); this.keyLight.shadow.mapPass = null;
+      if (shadows) this.keyLight.shadow.mapSize.set(profile.shadowMapSize, profile.shadowMapSize);
+      this.keyLight.shadow.needsUpdate = true; this.renderer.shadowMap.needsUpdate = true;
+    }
+    this.renderer.shadowMap.enabled = shadows; this.keyLight.castShadow = shadows;
+    this.stars.visible = profile.stars;
     this.resize();
+  }
+
+  getQuality(): Quality { return this.quality; }
+
+  graphicsSettings(): { quality: Quality; pixelRatio: number; shadows: boolean; shadowMapSize: number; effectLimit: number; stars: boolean; antialias: boolean } {
+    return { quality: this.quality, pixelRatio: this.renderer.getPixelRatio(), shadows: this.renderer.shadowMap.enabled,
+      shadowMapSize: this.renderer.shadowMap.enabled ? this.keyLight.shadow.mapSize.x : 0, effectLimit: QUALITY_PROFILES[this.quality].effectLimit,
+      stars: this.stars.visible, antialias: this.renderer.getContext().getContextAttributes()?.antialias ?? false };
   }
 
   resize(): void {
@@ -1149,9 +1213,11 @@ export class GameView {
     this.renderer.setSize(width, height, false); this.camera.aspect = width / height; this.camera.updateProjectionMatrix();
   }
 
-  stats(): { calls: number; triangles: number; geometries: number; textures: number; programs: number } {
+  stats(): { calls: number; triangles: number; geometries: number; textures: number; programs: number; graphics: ReturnType<GameView['graphicsSettings']>; camera: { x: number; y: number; z: number; targetX: number; targetY: number; targetZ: number; obstructionLimited: boolean; mode: string } } {
     const i = this.renderer.info;
-    return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? 0 };
+    return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? 0,
+      graphics: this.graphicsSettings(), camera: { x: this.camera.position.x, y: this.camera.position.y, z: this.camera.position.z,
+        targetX: this.cameraTarget.x, targetY: this.cameraTarget.y, targetZ: this.cameraTarget.z, obstructionLimited: this.cameraObstructed, mode: this.lastMode } };
   }
 
   dispose(): void {

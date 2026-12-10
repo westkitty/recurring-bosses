@@ -1,0 +1,378 @@
+{
+  "phase": 6,
+  "startedAt": "2026-12-10T04:47:39.040Z",
+  "passed": true,
+  "evidenceLevel": "Synthetic CPU geometry checks against actual exported view code; no browser, player-input, or performance claim.",
+  "method": "Vite SSR loads GameView and the shared layout. The pure column helper is tested directly. A prototype-only GameView supplies a real Three.js perspective camera and vector fields to exercise the camera calculation without constructing a WebGL renderer.",
+  "checks": [
+    {
+      "label": "Central aisle camera segment is clear",
+      "passed": true
+    },
+    {
+      "label": "column-0: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-0: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-1: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-1: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-2: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-2: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-3: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-3: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-4: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-4: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-5: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-5: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-6: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-6: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-7: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-7: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-8: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-8: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-9: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-9: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-10: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-10: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "column-11: crossing segment stops before the clearance cylinder",
+      "passed": true
+    },
+    {
+      "label": "column-11: segment above the column remains clear",
+      "passed": true
+    },
+    {
+      "label": "Podium 0 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 1 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 2 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 3 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 4 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 5 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 6 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 7 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 8 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 9 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 10 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Podium 11 does not shorten the camera",
+      "passed": true
+    },
+    {
+      "label": "Final smoothed Hall camera ray is clear and the supplied world is unchanged",
+      "passed": true
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 1.7777777777777777,
+        "positions": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            -5
+          ]
+        ],
+        "reducedMotion": false
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 1.7777777777777777,
+        "positions": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            -5
+          ]
+        ],
+        "reducedMotion": true
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 1.7777777777777777,
+        "positions": [
+          [
+            -10,
+            -8
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "reducedMotion": false
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 1.7777777777777777,
+        "positions": [
+          [
+            -10,
+            -8
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "reducedMotion": true
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 1.7777777777777777,
+        "positions": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "reducedMotion": false
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 1.7777777777777777,
+        "positions": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "reducedMotion": true
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 0.46153846153846156,
+        "positions": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            -5
+          ]
+        ],
+        "reducedMotion": false
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 0.46153846153846156,
+        "positions": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            -5
+          ]
+        ],
+        "reducedMotion": true
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 0.46153846153846156,
+        "positions": [
+          [
+            -10,
+            -8
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "reducedMotion": false
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 0.46153846153846156,
+        "positions": [
+          [
+            -10,
+            -8
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "reducedMotion": true
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 0.46153846153846156,
+        "positions": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "reducedMotion": false
+      }
+    },
+    {
+      "label": "Replay fits both actors, freezes with its clock, and preserves the source world",
+      "passed": true,
+      "details": {
+        "aspect": 0.46153846153846156,
+        "positions": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "reducedMotion": true
+      }
+    }
+  ],
+  "finishedAt": "2026-12-10T04:47:39.618Z"
+}

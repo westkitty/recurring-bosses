@@ -14,7 +14,9 @@ The project bundles pinned Three.js with TypeScript and Vite. GitHub Pages asset
 
 ## Current state
 
-Playable expeditions with twelve weapons, sixteen abilities, four baseline opponents, equipment acquisition, three-point build development, immutable champion snapshots and transactional local saves. Saved champions fight independently in subsequent campaigns. The physical realm, paged Hall, actual-build construction and historical exhibitions are implemented and browser-tested. Replay, audio, full control settings and final release remain later gates. See [project state](PROJECT_STATE.md), [architecture](docs/ARCHITECTURE.md), [project bible](THE_CHAMPION_YOU_HAVE_TO_DEFEAT_BIBLE.md), and [evidence](EVIDENCE.md).
+Playable expeditions with twelve weapons, sixteen abilities, four baseline opponents, equipment acquisition, three-point build development, immutable champion snapshots and transactional local saves. Saved champions fight independently in subsequent campaigns. The physical realm, paged Hall, actual-build construction and historical exhibitions are implemented and browser-tested. Cinematic replay, original procedural audio, persistent configurable controls/graphics/motion, and bounded resource lifecycles are implemented and browser-tested. Final release and Pages verification remain Phase 7. See [project state](PROJECT_STATE.md), [architecture](docs/ARCHITECTURE.md), [project bible](THE_CHAMPION_YOU_HAVE_TO_DEFEAT_BIBLE.md), and [evidence](EVIDENCE.md).
+
+Settings is available at the threshold and in the pause menu. The latest completed encounter can be replayed without changing its result or champion history. See [presentation, controls and audio](docs/PRESENTATION.md).
 
 The original Project-Template MIT license is preserved. Original procedural game assets are created in this repository.
 

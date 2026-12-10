@@ -1,0 +1,332 @@
+{
+  "phase": 6,
+  "startedAt": "2026-12-10T04:46:52.829Z",
+  "passed": true,
+  "evidenceLevel": "Actual rendered Chromium; visible UI, ordinary WASD and J/L keys, read-only snapshots and camera diagnostics.",
+  "noStateInjection": true,
+  "physicalHardwareClaim": false,
+  "performanceClaim": false,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "checks": [
+    {
+      "label": "Visible Hall button enters the physical Hall",
+      "passed": true
+    },
+    {
+      "label": "Initial camera line is clear beside the tall column",
+      "passed": true,
+      "details": {
+        "x": 12.506033589970457,
+        "y": 3.8366008014617496,
+        "z": -4.945588981953118,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": false,
+        "mode": "realm"
+      }
+    },
+    {
+      "label": "Ordinary J orbit activates the tall-column camera correction",
+      "passed": true,
+      "details": {
+        "x": 14.664302293355373,
+        "y": 1.919008790698312,
+        "z": -13.578114552238082,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": true,
+        "mode": "realm"
+      }
+    },
+    {
+      "label": "Correction remains active while the orbit key is released",
+      "passed": true,
+      "details": {
+        "x": 14.664302293355373,
+        "y": 1.919008790698312,
+        "z": -13.578114552238082,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": true,
+        "mode": "realm"
+      }
+    },
+    {
+      "label": "Actual target-to-camera segment clears every tall column with positive margin",
+      "passed": true,
+      "details": [
+        {
+          "id": "column-1",
+          "radius": 1.05,
+          "distance": 1.4007411233232892,
+          "clearance": 0.3507411233232891,
+          "y": 1.919008790698312,
+          "withinHeight": true
+        },
+        {
+          "id": "column-3",
+          "radius": 1.05,
+          "distance": 5.583988733171671,
+          "clearance": 4.533988733171671,
+          "y": 1.919008790698312,
+          "withinHeight": true
+        },
+        {
+          "id": "column-5",
+          "radius": 1.05,
+          "distance": 10.507130181443806,
+          "clearance": 9.457130181443805,
+          "y": 1.919008790698312,
+          "withinHeight": true
+        }
+      ]
+    },
+    {
+      "label": "The same viewing direction extended to follow distance would cross a physical column",
+      "passed": true,
+      "details": [
+        {
+          "id": "column-1",
+          "radius": 1.05,
+          "distance": 0.5166394491565061,
+          "clearance": -0.533360550843494,
+          "y": 2.3216684222384165,
+          "withinHeight": true
+        },
+        {
+          "id": "column-3",
+          "radius": 1.05,
+          "distance": 5.503751297686922,
+          "clearance": 4.453751297686922,
+          "y": 2.2107131108433538,
+          "withinHeight": true
+        },
+        {
+          "id": "column-5",
+          "radius": 1.05,
+          "distance": 10.490863146217338,
+          "clearance": 9.440863146217337,
+          "y": 2.0997577994482914,
+          "withinHeight": true
+        }
+      ]
+    },
+    {
+      "label": "Camera visibly shortens before the obstruction",
+      "passed": true,
+      "details": {
+        "clearDistance": 9.160510623984004,
+        "limitedDistance": 2.264300582871574
+      }
+    },
+    {
+      "label": "Camera orbit does not move the player",
+      "passed": true
+    },
+    {
+      "label": "Ordinary L orbit clears the column and allows the camera to extend",
+      "passed": true,
+      "details": {
+        "x": 17.956571445678925,
+        "y": 3.0662215591201925,
+        "z": -11.486132590204889,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": false,
+        "mode": "realm"
+      }
+    },
+    {
+      "label": "Released camera still has a clear target-to-camera segment",
+      "passed": true
+    },
+    {
+      "label": "Walking and camera orbit preserve the exact saved profile",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No failed asset requests",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "navigation": [
+    {
+      "label": "move along the open southern cross aisle",
+      "target": {
+        "x": 12.5,
+        "z": -10
+      },
+      "actual": {
+        "x": 12.506666666666698,
+        "z": -10
+      },
+      "worldTime": 2.2333333333333303
+    },
+    {
+      "label": "approach the first eastern tall column from inside the Hall",
+      "target": {
+        "x": 12.5,
+        "z": -14
+      },
+      "actual": {
+        "x": 12.506666666666698,
+        "z": -13.733333333333348
+      },
+      "worldTime": 2.8999999999999946
+    }
+  ],
+  "cameraSamples": [
+    {
+      "label": "before orbit",
+      "state": "realm",
+      "worldMode": "realm",
+      "worldTime": 2.8999999999999946,
+      "position": {
+        "x": 12.506666666666698,
+        "z": -13.733333333333348
+      },
+      "camera": {
+        "x": 12.506033589970457,
+        "y": 3.8366008014617496,
+        "z": -4.945588981953118,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": false,
+        "mode": "realm"
+      },
+      "length": 9.160510623984004
+    },
+    {
+      "label": "column-limited view",
+      "state": "realm",
+      "worldMode": "realm",
+      "worldTime": 4.166666666666657,
+      "position": {
+        "x": 12.506666666666698,
+        "z": -13.733333333333348
+      },
+      "camera": {
+        "x": 14.664302293355373,
+        "y": 1.919008790698312,
+        "z": -13.578114552238082,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": true,
+        "mode": "realm"
+      },
+      "length": 2.264300582871574,
+      "actualClearances": [
+        {
+          "id": "column-1",
+          "radius": 1.05,
+          "distance": 1.4007411233232892,
+          "clearance": 0.3507411233232891,
+          "y": 1.919008790698312,
+          "withinHeight": true
+        },
+        {
+          "id": "column-3",
+          "radius": 1.05,
+          "distance": 5.583988733171671,
+          "clearance": 4.533988733171671,
+          "y": 1.919008790698312,
+          "withinHeight": true
+        },
+        {
+          "id": "column-5",
+          "radius": 1.05,
+          "distance": 10.507130181443806,
+          "clearance": 9.457130181443805,
+          "y": 1.919008790698312,
+          "withinHeight": true
+        }
+      ],
+      "extendedClearances": [
+        {
+          "id": "column-1",
+          "radius": 1.05,
+          "distance": 0.5166394491565061,
+          "clearance": -0.533360550843494,
+          "y": 2.3216684222384165,
+          "withinHeight": true
+        },
+        {
+          "id": "column-3",
+          "radius": 1.05,
+          "distance": 5.503751297686922,
+          "clearance": 4.453751297686922,
+          "y": 2.2107131108433538,
+          "withinHeight": true
+        },
+        {
+          "id": "column-5",
+          "radius": 1.05,
+          "distance": 10.490863146217338,
+          "clearance": 9.440863146217337,
+          "y": 2.0997577994482914,
+          "withinHeight": true
+        }
+      ]
+    },
+    {
+      "label": "released view",
+      "state": "realm",
+      "worldMode": "realm",
+      "worldTime": 5.983333333333317,
+      "position": {
+        "x": 12.506666666666698,
+        "z": -13.733333333333348
+      },
+      "camera": {
+        "x": 17.956571445678925,
+        "y": 3.0662215591201925,
+        "z": -11.486132590204889,
+        "targetX": 12.506666666666698,
+        "targetY": 1.25,
+        "targetZ": -13.733333333333348,
+        "obstructionLimited": false,
+        "mode": "realm"
+      },
+      "length": 6.168470963863768
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "test-results/phase6-camera-column.png",
+      "sha256": "ff216d3d35975a2bf5ce8054fcb3e98196f473c16e00f83586012509972d06db",
+      "bytes": 310215,
+      "capture": "Actual canvas and visible interface; no CSS hiding or image modification."
+    },
+    {
+      "path": "test-results/phase6-camera-released.png",
+      "sha256": "fd8cc6d6a5f2d5a60224819fadb3634b53e5da2881e138206e85bac08803b301",
+      "bytes": 351513,
+      "capture": "Actual canvas and visible interface; no CSS hiding or image modification."
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "importedProfile": {
+    "source": "docs/evidence/phase4-actual-save.json",
+    "bytesSha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766"
+  },
+  "savedRecords": 2,
+  "browserVersion": "158.0.8127.0",
+  "browserAndServerClosed": true,
+  "finishedAt": "2026-12-10T04:47:55.322Z"
+}

@@ -1,4 +1,4 @@
-# Realm and archive presentation — Phase 5
+# Realm and archive presentation — Phases 5–6
 
 ## Scene and physical layout
 
@@ -103,6 +103,30 @@ With reduced motion enabled, the complete figure is presented without flying ass
 
 The existing `stats()` continues to report renderer calls, triangles, geometries, textures, and program count. These observations allow page-cycle and cleanup checks. They do not establish a physical-device frame-rate claim.
 
+## Camera, replay, and graphics controls — Phase 6
+
+The Hall camera now shortens its final smoothed line of sight before a tall column. The intersection uses only `REALM_LAYOUT.columns`, with the column radius plus 0.28 units of camera clearance and a small gap before the intersection. It tests the column's vertical extent as well as its circular footprint. Low podiums do not trigger this camera correction. The pure `hallCameraFraction` helper returns the unobstructed fraction of the requested camera segment; it does not change movement, collision, or world state. `stats().camera` exposes the actual camera position, look target, view mode, and `obstructionLimited` flag for read-only acceptance checks.
+
+Replay is a presentation of the recorded world supplied by the controller. Its camera centers between the two combatants and fits their separation plus weapon clearance to the available viewport. The recorded world clock drives a gentle viewing orbit and cosmetic animation; pausing that clock also freezes those visuals. Reduced motion removes the orbit. The existing `cameraYaw` input supplies an optional viewing offset. The camera reserves the controller's measured `inspectionBottom` caption clearance and computes its fit using the remaining viewport's aspect ratio. Replay rendering never changes the recorded world or starts a second simulation or render loop.
+
+The stone and lighting palette is now darker blue-black, with bronze edges, warm directional highlights, and cool rim light. Combat style colors and telegraph colors retain their existing meanings.
+
+Graphics settings change actual rendering work:
+
+| Preset | Pixel-ratio cap | Shadow map | Visible effect cap | Stars |
+| --- | --- | --- | --- | --- |
+| Low | 1 | Disabled | 20 | Hidden |
+| Medium | 1.5 | 1024 × 1024 | 32 | Visible |
+| High | 2 | 2048 × 2048 | 48 | Visible |
+
+The actual pixel ratio is also limited by the device's pixel ratio. Switching shadow quality disposes the previous shadow target before allocating another. `getQuality()` returns the current preset; `graphicsSettings()` and `stats().graphics` expose the active pixel ratio, shadow enablement and size, effect cap, star visibility, and actual context antialiasing. The context's antialiasing choice remains fixed for its lifetime.
+
 ## Evidence limits
 
 The implementation shares layout coordinates with physical walking, uses real saved builds, bounds archive display, and restores cached poses by construction. Visual composition, walking/interaction reachability, paging, construction recall/skip behavior, and stable warmed resource counts require separate actual-browser checks. Synthetic archives used to test history scale must be labeled as fixtures; displaying their models does not establish that those campaigns were won through ordinary input.
+
+Phase 6 camera acceptance is recorded in [`evidence/phase6-camera-browser.json`](evidence/phase6-camera-browser.json). Thirteen checks passed in rendered Chromium using visible file import, Hall navigation, WASD walking, and J/L orbit controls. The test observed a shortened camera ray with 0.351 units of clearance from the nearest physical column, while extending the same direction would intersect that column. Orbiting back released the correction. The two-record profile remained byte-for-byte equal, with no console errors or failed requests. This establishes the tested emulated browser behavior; it is not a hardware performance measurement.
+
+The initial browser stopping-condition failure is preserved in [`evidence/phase6-camera-initial.json`](evidence/phase6-camera-initial.json): the camera correctly reacted at its expanded safety boundary before the test direction crossed the physical column. Only the harness's ordinary-key stopping condition changed before the passing rerun.
+
+[`scripts/camera-math-check.mjs`](../scripts/camera-math-check.mjs) separately exercises the actual camera calculation on the CPU. Its fifty synthetic checks cover all twelve columns, clear paths above their tops, exclusion of low podiums, clearance after camera damping, portrait/landscape replay bounds, paused-clock stability, and unchanged source worlds. Results are in [`evidence/phase6-camera-geometry.json`](evidence/phase6-camera-geometry.json). These checks construct camera fixtures without a WebGL renderer and remain separate from browser evidence.

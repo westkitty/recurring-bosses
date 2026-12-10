@@ -1,0 +1,157 @@
+{
+  "phase": 6,
+  "startedAt": "2026-12-10T04:45:29.883Z",
+  "protocol": "Native UI and keyboard interaction. Reuse exact two previously earned champions through visible import. Real practice fight creates replay. No state injection. Software-rendered Chromium; no hardware FPS or speaker-listening certification.",
+  "checks": [
+    {
+      "label": "Two actual earned records imported",
+      "passed": true
+    },
+    {
+      "label": "Low preset disables shadow rendering",
+      "passed": true,
+      "details": {
+        "quality": "low",
+        "pixelRatio": 1,
+        "shadows": false,
+        "shadowMapSize": 0,
+        "effectLimit": 20,
+        "stars": false,
+        "antialias": true
+      }
+    },
+    {
+      "label": "High preset applies richer real renderer settings",
+      "passed": true,
+      "details": {
+        "quality": "high",
+        "pixelRatio": 1,
+        "shadows": true,
+        "shadowMapSize": 2048,
+        "effectLimit": 48,
+        "stars": true,
+        "antialias": true
+      }
+    },
+    {
+      "label": "Duplicate keyboard assignment rejected",
+      "passed": true
+    },
+    {
+      "label": "Keyboard attack binding changed through capture",
+      "passed": true
+    },
+    {
+      "label": "Settings survive browser reload",
+      "passed": true,
+      "details": {
+        "schemaVersion": 1,
+        "quality": "medium",
+        "sensitivity": 1.7,
+        "reducedMotion": "on",
+        "muted": true,
+        "volume": 0.4,
+        "bindings": {
+          "forward": "KeyW",
+          "backward": "KeyS",
+          "left": "KeyA",
+          "right": "KeyD",
+          "attack": "KeyZ",
+          "block": "KeyR",
+          "dodge": "ShiftLeft",
+          "skill1": "Digit1",
+          "skill2": "Digit2",
+          "skill3": "Digit3",
+          "skill4": "Digit4",
+          "swap": "KeyQ",
+          "lock": "Tab",
+          "pause": "Escape",
+          "interact": "KeyE",
+          "lookLeft": "KeyJ",
+          "lookRight": "KeyL",
+          "lookUp": "KeyI",
+          "lookDown": "KeyK"
+        }
+      }
+    },
+    {
+      "label": "Preferences do not alter champion history",
+      "passed": true
+    },
+    {
+      "label": "AudioContext unlocks after a native user gesture",
+      "passed": true,
+      "details": {
+        "available": true,
+        "unlocked": true,
+        "contextState": "running",
+        "scene": "realm",
+        "muted": false,
+        "volume": 0.4,
+        "paused": false,
+        "hidden": false,
+        "disposed": false,
+        "activeVoices": 2,
+        "peakVoices": 2,
+        "maxVoices": 16,
+        "timerActive": true,
+        "processedEvents": 0,
+        "playedCues": 0,
+        "droppedCues": 0,
+        "ambienceNotes": 3,
+        "cursorTick": -1,
+        "retainedEventReferences": 0,
+        "throttleEntries": 0,
+        "lastError": null
+      }
+    },
+    {
+      "label": "Settings from pause cannot advance the realm",
+      "passed": true
+    },
+    {
+      "label": "Settings returns to the paused realm",
+      "passed": true
+    },
+    {
+      "label": "Resume restores realm context and unpauses audio",
+      "passed": false
+    }
+  ],
+  "resources": [],
+  "performance": [],
+  "screenshots": [
+    "test-results/phase6-settings.png",
+    "test-results/phase6-failure.png"
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "failedHTTP": [],
+  "passed": false,
+  "audioInitial": {
+    "available": true,
+    "unlocked": true,
+    "contextState": "running",
+    "scene": "realm",
+    "muted": false,
+    "volume": 0.4,
+    "paused": false,
+    "hidden": false,
+    "disposed": false,
+    "activeVoices": 2,
+    "peakVoices": 2,
+    "maxVoices": 16,
+    "timerActive": true,
+    "processedEvents": 0,
+    "playedCues": 0,
+    "droppedCues": 0,
+    "ambienceNotes": 3,
+    "cursorTick": -1,
+    "retainedEventReferences": 0,
+    "throttleEntries": 0,
+    "lastError": null
+  },
+  "error": "Error: Resume restores realm context and unpauses audio: undefined",
+  "finishedAt": "2026-12-10T04:46:09.647Z",
+  "wallSeconds": 39.764
+}

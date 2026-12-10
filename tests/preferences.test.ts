@@ -1,0 +1,11 @@
+import { describe, it, expect } from 'vitest';
+import { defaultPreferences, validatePreferences, readPreferences, writePreferences, reduceMotion } from '../src/preferences';
+describe('validated device preferences', () => {
+  it('keeps valid swapped keys without sequential rebinding conflicts', () => { const p=defaultPreferences(); [p.bindings.forward,p.bindings.left]=[p.bindings.left,p.bindings.forward]; expect(validatePreferences(p)).toEqual(p); });
+  it.each([null, {}, {schemaVersion:2}, '<bad>'])('rejects unknown schemas without changing defaults', value => expect(validatePreferences(value)).toEqual(defaultPreferences()));
+  it('rejects incomplete and duplicate-equivalent binding maps', () => { const p=defaultPreferences(); p.bindings.attack='ShiftRight'; expect(validatePreferences(p).bindings).toEqual(defaultPreferences().bindings); delete p.bindings.forward; expect(validatePreferences(p).bindings).toEqual(defaultPreferences().bindings); });
+  it('rejects unsupported keys and ignores extra properties', () => { const p=defaultPreferences(); p.bindings.attack='MetaLeft'; expect(validatePreferences({...p,secret:'ignored'})).toEqual(defaultPreferences()); });
+  it('rejects nonfinite and out-of-range values independently', () => { const p=validatePreferences({...defaultPreferences(), sensitivity:NaN,volume:2,quality:'ultra',reducedMotion:'maybe',muted:true}); expect(p.sensitivity).toBe(1);expect(p.volume).toBe(.35);expect(p.quality).toBe('medium');expect(p.muted).toBe(true); });
+  it('isolates invalid JSON and unavailable storage', () => { expect(readPreferences({getItem:()=>'{'})).toEqual(defaultPreferences()); expect(readPreferences({getItem:()=>{throw Error('blocked')}})).toEqual(defaultPreferences()); expect(writePreferences({setItem:()=>{throw Error('quota')}},defaultPreferences())).toBe(false); });
+  it('returns fresh copies and respects explicit motion overrides', () => { const p=defaultPreferences(); p.bindings.attack='KeyZ'; expect(defaultPreferences().bindings.attack).toBe('Space'); expect(reduceMotion(p,true)).toBe(true);p.reducedMotion='off';expect(reduceMotion(p,true)).toBe(false);p.reducedMotion='on';expect(reduceMotion(p,false)).toBe(true); });
+});

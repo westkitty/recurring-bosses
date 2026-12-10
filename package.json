@@ -14,7 +14,9 @@
     "test:historical": "node scripts/historical-check.mjs",
     "test:realm": "node scripts/realm-check.mjs",
     "test:construction": "node scripts/construction-campaign-check.mjs",
-    "test:lineage-ui": "node scripts/lineage-ui-check.mjs"
+    "test:lineage-ui": "node scripts/lineage-ui-check.mjs",
+    "test:polish": "node scripts/polish-check.mjs",
+    "test:camera": "node scripts/camera-check.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
