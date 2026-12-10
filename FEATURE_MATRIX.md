@@ -9,7 +9,7 @@
 | Keyboard and mouse | Browser exercised |
 | Touch/gamepad adapters | Source + isolated adapter tests; hardware unverified |
 | Four baseline opponents | Twelve simulation seconds each in real Chromium; distinct ranges and action sets |
-| Campaign/inheritance/persistence | Phase 3 pending |
+| Campaign/inheritance/persistence | Actual four-bout browser completion; exact final build; saved champion restored; valid/corrupt import and practice isolation verified |
 | Historical champion AI | Phase 4 pending |
 | Hall and construction | Phase 5 pending |
 | Replay/audio/full accessibility | Phase 6 pending |

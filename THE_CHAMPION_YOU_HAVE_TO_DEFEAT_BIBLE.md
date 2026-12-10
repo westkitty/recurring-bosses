@@ -33,3 +33,17 @@ Mechanical corrections include time-separated interruptible repeater rounds, fin
 Keyboard focus returns after armory/opponent menu changes; touch controls expose only equipped, named abilities and valid interactions. Phase-specific evidence and remote checkpoint are recorded at gate completion.
 
 Phase 2 acceptance passed: 60 fixtures, production build, all 28 catalogue items through browser UI, four distinct opponents, focused melee-approach regression, responsive layout/touch controls, current-opponent victory/defeat/pause/restart. Browser evidence remains distinct from CPU fixtures. The pike required normal spacing, not a weapon buff; the defender required a real approach-threshold correction.
+
+## Phase 2 remote gate verified
+
+Checkpoint `3fdf4f495822c577485705a7ea784fcb04cbfa2b` matches local and remote tree `e65fc46e4756cc8343ea738927154a85a59a198d`. Validate game run 48466442804 succeeded; Pages run 48466442846 correctly skipped the development branch.
+
+## Phase 3 — expedition and immutable inheritance
+
+Added four-encounter campaigns, deterministic reward offers, optional acquired equipment, and one upgrade after each of the first three victories. New campaigns reset upgrades; the final budget is at most three shared-rule points. A completed world must be a genuine campaign victory before progression accepts it.
+
+Champion snapshots preserve the actual final build, style influences, supported strengths/openings/combinations, four ordered battle records, generation, deterministic seed, parent identities and a versioned fingerprint. Nested data is frozen and independent of mutable actors. Every one of sixteen abilities retains its execution ID and explicit policy.
+
+IndexedDB transactions serialize fresh reads and writes, resolve only on complete, and preserve old data on abort. Completion is unique by campaign ID. Exports/imports validate and merge history; conflicting records or active progress are rejected. Invalid existing data is reported, never silently reset. Persistence tests include quota/abort failure, concurrent completion, duplicate retries, invalid imports, and ten history records. Actual browser campaign verification is recorded separately.
+
+Phase 3 actual-gameplay gate passed: one four-encounter campaign created generation 1 from its actual acquired chain-lash build, then restored it byte-for-byte after reload. Practice did not create another record. Save import, conflict/corruption handling and abandonment/restart paths are verified separately. The current build passes 131 automated tests plus 23 campaign and 36 save-flow browser checks. Historical-champion encounters remain Phase 4 work.

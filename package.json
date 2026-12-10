@@ -9,13 +9,15 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
-    "test:browser": "node scripts/browser-check.mjs"
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:campaign": "node scripts/campaign-check.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
     "@types/three": "0.187.0",
+    "fake-indexeddb": "6.2.9",
     "playwright": "1.62.1",
     "typescript": "7.0.2",
     "vite": "8.4.2",

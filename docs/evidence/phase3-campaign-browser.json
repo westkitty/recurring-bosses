@@ -1,0 +1,1169 @@
+{
+  "phase": 3,
+  "startedAt": "2026-12-10T03:50:02.044Z",
+  "evidenceLevel": "actual Chromium gameplay via DOM clicks and ordinary keyboard inputs; read-only snapshots",
+  "checks": [
+    {
+      "label": "Clean browser begins without fabricated champions",
+      "passed": true
+    },
+    {
+      "label": "Actual expedition encounter won: 1",
+      "passed": true,
+      "details": {
+        "seconds": 15.4,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 53.8,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 84.18653568,
+              "blocks": 5,
+              "dodges": 6,
+              "attacks": 3,
+              "abilities": {
+                "ward": 2,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 84.18653568,
+              "damageTaken": 120,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 13,
+              "abilities": {
+                "haste": 2,
+                "rush": 2,
+                "riposte": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Between-encounter checkpoint saved: 1",
+      "passed": true
+    },
+    {
+      "label": "Offered weapon acquired into the actual campaign build",
+      "passed": true
+    },
+    {
+      "label": "Actual expedition encounter won: 2",
+      "passed": true,
+      "details": {
+        "seconds": 21.3,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 110.4,
+            "metrics": {
+              "damageDealt": 185,
+              "damageTaken": 27.6,
+              "blocks": 0,
+              "dodges": 7,
+              "attacks": 4,
+              "abilities": {
+                "ward": 2,
+                "rush": 4,
+                "nova": 3
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 27.6,
+              "damageTaken": 185,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 9,
+              "abilities": {
+                "riposte": 3,
+                "rupture": 2,
+                "ward": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Between-encounter checkpoint saved: 2",
+      "passed": true
+    },
+    {
+      "label": "Actual expedition encounter won: 3",
+      "passed": true,
+      "details": {
+        "seconds": 26.3,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 124.8,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 25.196,
+              "blocks": 3,
+              "dodges": 12,
+              "attacks": 2,
+              "abilities": {
+                "ward": 3,
+                "rush": 3,
+                "nova": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 25.196,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 2,
+              "attacks": 23,
+              "abilities": {
+                "volley": 1,
+                "blink": 3,
+                "tether": 1,
+                "haste": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Between-encounter checkpoint saved: 3",
+      "passed": true
+    },
+    {
+      "label": "Actual expedition encounter won: 4",
+      "passed": true,
+      "details": {
+        "seconds": 19.1,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 124.2,
+            "metrics": {
+              "damageDealt": 120.00000000000001,
+              "damageTaken": 25.76,
+              "blocks": 0,
+              "dodges": 9,
+              "attacks": 0,
+              "abilities": {
+                "ward": 2,
+                "rush": 3,
+                "nova": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 25.76,
+              "damageTaken": 120.00000000000001,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 10,
+              "abilities": {
+                "bolt": 3,
+                "ember": 1,
+                "nova": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "One champion and no active campaign after committed completion",
+      "passed": true
+    },
+    {
+      "label": "Champion inherits the exact final gameplay build",
+      "passed": true,
+      "details": {
+        "winningBuild": {
+          "weapons": [
+            "longsword",
+            "chain-lash"
+          ],
+          "activeWeapon": 0,
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ],
+          "armor": "balanced",
+          "charm": "vigor",
+          "upgrades": {
+            "power": 1,
+            "vitality": 1,
+            "haste": 1
+          }
+        },
+        "fingerprint": "champion-v1-cb8dbd3cf6bd2aad"
+      }
+    },
+    {
+      "label": "All four genuine encounter records preserved",
+      "passed": true
+    },
+    {
+      "label": "Saved champion can be inspected",
+      "passed": true
+    },
+    {
+      "label": "Archive exported through the interface",
+      "passed": true
+    },
+    {
+      "label": "Champion survives browser reload byte-for-byte",
+      "passed": true
+    },
+    {
+      "label": "Restored champion remains available through the interface",
+      "passed": true
+    },
+    {
+      "label": "Repeated valid import does not duplicate champion",
+      "passed": true
+    },
+    {
+      "label": "Invalid import rejected without changing existing history",
+      "passed": true
+    },
+    {
+      "label": "Practice can still be won after restoring history",
+      "passed": true,
+      "details": {
+        "seconds": 8.2,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 93.4,
+            "metrics": {
+              "damageDealt": 152,
+              "damageTaken": 44.59276800000001,
+              "blocks": 1,
+              "dodges": 2,
+              "attacks": 4,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 44.59276800000001,
+              "damageTaken": 152,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "mend": 1,
+                "riposte": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Practice victory creates no champion or campaign",
+      "passed": true
+    },
+    {
+      "label": "Second reload preserves exactly one champion",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No failed asset requests",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "battles": [
+    {
+      "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "bout": 0,
+      "opponentId": "edge",
+      "mode": "campaign",
+      "summary": {
+        "seconds": 15.4,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 53.8,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 84.18653568,
+              "blocks": 5,
+              "dodges": 6,
+              "attacks": 3,
+              "abilities": {
+                "ward": 2,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 84.18653568,
+              "damageTaken": 120,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 13,
+              "abilities": {
+                "haste": 2,
+                "rush": 2,
+                "riposte": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "abilityEvents": [
+        {
+          "tick": 19,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 0,
+          "z": 5.458666666666673
+        },
+        {
+          "tick": 35,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "haste",
+          "x": 0.08880953683904952,
+          "z": -4.596320287095232
+        },
+        {
+          "tick": 71,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "rush",
+          "x": 0.27141603100699374,
+          "z": 1.4563567250021514
+        },
+        {
+          "tick": 102,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "riposte",
+          "x": -0.2825115203113534,
+          "z": 2.622388866111197
+        },
+        {
+          "tick": 105,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": 0.06290964830387091,
+          "z": 2.1365286937508747
+        },
+        {
+          "tick": 195,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": 3.266350661963872,
+          "z": 2.1477795210917345
+        },
+        {
+          "tick": 568,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": 2.746086071328269,
+          "z": 6.043722781402438
+        },
+        {
+          "tick": 742,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 2.290121389157191,
+          "z": 3.7744647003028464
+        },
+        {
+          "tick": 825,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "haste",
+          "x": 4.9111733862822815,
+          "z": 3.485616209791573
+        },
+        {
+          "tick": 895,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "rush",
+          "x": 1.5428727540548701,
+          "z": -0.24545154855547685
+        }
+      ]
+    },
+    {
+      "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "bout": 1,
+      "opponentId": "bulwark",
+      "mode": "campaign",
+      "summary": {
+        "seconds": 21.3,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 110.4,
+            "metrics": {
+              "damageDealt": 185,
+              "damageTaken": 27.6,
+              "blocks": 0,
+              "dodges": 7,
+              "attacks": 4,
+              "abilities": {
+                "ward": 2,
+                "rush": 4,
+                "nova": 3
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 27.6,
+              "damageTaken": 185,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 9,
+              "abilities": {
+                "riposte": 3,
+                "rupture": 2,
+                "ward": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "abilityEvents": [
+        {
+          "tick": 22,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 0,
+          "z": 5.458666666666673
+        },
+        {
+          "tick": 78,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": 0.33632616479861455,
+          "z": -1.8350604113349136
+        },
+        {
+          "tick": 83,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "riposte",
+          "x": 1.1480197308533222,
+          "z": -1.1165994315184589
+        },
+        {
+          "tick": 134,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": 0.5087904478998477,
+          "z": -2.1784998436014087
+        },
+        {
+          "tick": 211,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "rupture",
+          "x": 2.569980972983297,
+          "z": 1.1177608301461608
+        },
+        {
+          "tick": 296,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "ward",
+          "x": 2.066218799249505,
+          "z": 0.6913855173887327
+        },
+        {
+          "tick": 476,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": 3.041275867863705,
+          "z": 1.4178915221081443
+        },
+        {
+          "tick": 576,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "riposte",
+          "x": 3.6312946919028044,
+          "z": 2.741599197218565
+        },
+        {
+          "tick": 631,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "mend",
+          "x": 3.189069765257991,
+          "z": 2.5188920712492537
+        },
+        {
+          "tick": 675,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": 4.901103125211337,
+          "z": 3.009271695110521
+        },
+        {
+          "tick": 845,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -1.1324714944597802,
+          "z": -2.0707260614982865
+        },
+        {
+          "tick": 1151,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "rupture",
+          "x": -4.157484948568301,
+          "z": -0.170277155654074
+        },
+        {
+          "tick": 1221,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -3.1617115133009035,
+          "z": -1.0667049327393716
+        },
+        {
+          "tick": 1222,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "riposte",
+          "x": -4.132327215193527,
+          "z": 0.35678439613667184
+        },
+        {
+          "tick": 1277,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": -2.8892749240187134,
+          "z": -0.2948760597015354
+        }
+      ]
+    },
+    {
+      "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "bout": 2,
+      "opponentId": "distance",
+      "mode": "campaign",
+      "summary": {
+        "seconds": 26.3,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 124.8,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 25.196,
+              "blocks": 3,
+              "dodges": 12,
+              "attacks": 2,
+              "abilities": {
+                "ward": 3,
+                "rush": 3,
+                "nova": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 25.196,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 2,
+              "attacks": 23,
+              "abilities": {
+                "volley": 1,
+                "blink": 3,
+                "tether": 1,
+                "haste": 2
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 0
+        }
+      },
+      "abilityEvents": [
+        {
+          "tick": 22,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 0,
+          "z": 5.458666666666673
+        },
+        {
+          "tick": 49,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "volley",
+          "x": 0.39479041842127666,
+          "z": -4.252101418061581
+        },
+        {
+          "tick": 85,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "blink",
+          "x": -1.2812249795047086,
+          "z": 1.3668837797397644
+        },
+        {
+          "tick": 116,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -1.3043559544783778,
+          "z": 1.5714920669836228
+        },
+        {
+          "tick": 126,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "tether",
+          "x": 0.39071248136878733,
+          "z": 0.6705394144210597
+        },
+        {
+          "tick": 172,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": -0.9915391986147383,
+          "z": 1.275870560645533
+        },
+        {
+          "tick": 178,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "haste",
+          "x": 5.278261988914405,
+          "z": 3.29988754274499
+        },
+        {
+          "tick": 509,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "blink",
+          "x": -1.6716684862371394,
+          "z": 7.2960907273908004
+        },
+        {
+          "tick": 766,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 4.781958046495256,
+          "z": 3.768256164263407
+        },
+        {
+          "tick": 1147,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -9.049485727713124,
+          "z": -9.882651874062777
+        },
+        {
+          "tick": 1203,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": -8.17405673401021,
+          "z": -9.72321937903466
+        },
+        {
+          "tick": 1252,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "haste",
+          "x": -2.558547964637471,
+          "z": -8.09641139903111
+        },
+        {
+          "tick": 1299,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "blink",
+          "x": -3.366989201356497,
+          "z": -6.550215012114823
+        },
+        {
+          "tick": 1542,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": -7.091699347393652,
+          "z": -3.8555271130479807
+        },
+        {
+          "tick": 1578,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -12.373486978427623,
+          "z": -3.695424538973467
+        }
+      ]
+    },
+    {
+      "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "bout": 3,
+      "opponentId": "conduit",
+      "mode": "campaign",
+      "summary": {
+        "seconds": 19.1,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 124.2,
+            "metrics": {
+              "damageDealt": 120.00000000000001,
+              "damageTaken": 25.76,
+              "blocks": 0,
+              "dodges": 9,
+              "attacks": 0,
+              "abilities": {
+                "ward": 2,
+                "rush": 3,
+                "nova": 2
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 25.76,
+              "damageTaken": 120.00000000000001,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 10,
+              "abilities": {
+                "bolt": 3,
+                "ember": 1,
+                "nova": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      },
+      "abilityEvents": [
+        {
+          "tick": 22,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 0,
+          "z": 5.458666666666673
+        },
+        {
+          "tick": 42,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "bolt",
+          "x": 0.18058746575802775,
+          "z": -4.4602054362360635
+        },
+        {
+          "tick": 130,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": 0.22498643808769192,
+          "z": -0.3359806584257294
+        },
+        {
+          "tick": 153,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "ember",
+          "x": 2.057640464497539,
+          "z": -2.1238137488144404
+        },
+        {
+          "tick": 210,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "nova",
+          "x": 2.968502364539511,
+          "z": -1.7971529247536724
+        },
+        {
+          "tick": 271,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": 1.4481986439253511,
+          "z": -1.6666455290426312
+        },
+        {
+          "tick": 327,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "bolt",
+          "x": 7.167293616025995,
+          "z": 0.6462118334357442
+        },
+        {
+          "tick": 723,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "ward",
+          "x": 4.847298687147072,
+          "z": 8.61267035359175
+        },
+        {
+          "tick": 791,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -3.358892622702382,
+          "z": 10.427010514574423
+        },
+        {
+          "tick": 847,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "nova",
+          "x": -4.630467544017627,
+          "z": 9.992804640631254
+        },
+        {
+          "tick": 903,
+          "type": "ability-fired",
+          "actor": "opponent",
+          "action": "bolt",
+          "x": -9.774822646709614,
+          "z": 6.809281844830684
+        },
+        {
+          "tick": 1146,
+          "type": "ability-fired",
+          "actor": "player",
+          "action": "rush",
+          "x": -12.766631267612562,
+          "z": -1.3805622387822314
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "startingBuild": {
+    "weapons": [
+      "longsword",
+      "recurve"
+    ],
+    "activeWeapon": 0,
+    "abilities": [
+      "rush",
+      "mend",
+      "nova",
+      "ward"
+    ],
+    "armor": "balanced",
+    "charm": "vigor",
+    "upgrades": {
+      "power": 0,
+      "vitality": 0,
+      "haste": 0
+    }
+  },
+  "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+  "acquiredItem": "Chain lash",
+  "champion": {
+    "schemaVersion": 1,
+    "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+    "campaignId": "b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+    "generation": 1,
+    "seed": 789186850,
+    "createdAt": "2026-12-10T03:50:05.606Z",
+    "build": {
+      "weapons": [
+        "longsword",
+        "chain-lash"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 1,
+        "vitality": 1,
+        "haste": 1
+      }
+    },
+    "style": "edge",
+    "styleInfluences": {
+      "edge": 3,
+      "bulwark": 2,
+      "distance": 0,
+      "conduit": 3
+    },
+    "strengths": [
+      "Balanced armor: 5.6 movement speed, 60 poise. Reduces incoming damage by 8%.",
+      "Maximum vitality: 150; maximum resolve remains 100.",
+      "Vigor charm: +18 maximum vitality.",
+      "Longsword: the third chained cut deals 25% more damage and reaches 0.35 units farther.",
+      "Chain lash: 4.8 units of base reach and a pull of up to 0.8 units, stopped by collision and minimum separation.",
+      "Driving rush: Commit to a short forward charge and strike. The charge respects collision.",
+      "Second breath: Recover up to 32 vitality. Can be interrupted during the windup.",
+      "Ring of force: A close radial strike that interrupts and pushes enemies away.",
+      "Iron ward: Reduce incoming damage by 38% for six seconds. Defense still costs resolve.",
+      "Power upgrades multiply outgoing damage by 1.06 before charm and timed focus modifiers.",
+      "Haste upgrades multiply ability cooldowns by 0.96 before the Focus charm modifier."
+    ],
+    "weaknesses": [
+      "Balanced armor has 60 poise and 8% damage reduction; it cannot absorb attacks without limit.",
+      "Neither equipped weapon fires projectiles; the longest base melee reach is 4.8 units.",
+      "Second breath can be interrupted during its 0.7-second windup.",
+      "All attacks and casts pay resolve and retain their windup, recovery and cooldown; generation grants no immunity or stat bonus."
+    ],
+    "synergies": [
+      "Driving rush moves up to 3.84 units before its close strike, helping the equipped melee weapon enter reach while respecting collision.",
+      "Chain lash can pull a target toward the equipped close-area abilities; their own distance, line-of-sight and evasion checks still apply.",
+      "Balanced armor and Iron ward multiply incoming damage by 0.92 × 0.62, before guard, counter and the minimum-hit floor."
+    ],
+    "parentIds": [],
+    "victories": 4,
+    "sourceVictories": [
+      {
+        "index": 0,
+        "opponentId": "edge",
+        "duration": 15.416666666667012,
+        "damageDealt": 120,
+        "damageTaken": 84.18653568,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 1,
+        "opponentId": "bulwark",
+        "duration": 21.283333333333406,
+        "damageDealt": 185,
+        "damageTaken": 27.6,
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 2,
+        "opponentId": "distance",
+        "duration": 26.299999999999788,
+        "damageDealt": 120,
+        "damageTaken": 25.196,
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 3,
+        "opponentId": "conduit",
+        "duration": 19.100000000000197,
+        "damageDealt": 120.00000000000001,
+        "damageTaken": 25.76,
+        "weapons": [
+          "longsword",
+          "chain-lash"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      }
+    ],
+    "fingerprint": "champion-v1-cb8dbd3cf6bd2aad"
+  },
+  "browser": "158.0.8127.0",
+  "stats": {
+    "calls": 290,
+    "triangles": 43758,
+    "geometries": 49,
+    "textures": 5,
+    "programs": 10
+  },
+  "passed": true,
+  "finishedAt": "2026-12-10T03:53:59.853Z"
+}

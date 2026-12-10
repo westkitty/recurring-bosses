@@ -1,0 +1,308 @@
+{
+  "phase": 3,
+  "scenario": "Import an actual earned champion, restore an active expedition, abandon twice, and preserve history across reload.",
+  "evidenceLevel": "Actual rendered Chromium UI; file input, normal clicks, reloads, and read-only __CHAMPION__.snapshot().",
+  "startedAt": "2026-12-10T03:54:56.572Z",
+  "inputSource": {
+    "path": "docs/evidence/phase3-actual-save.json",
+    "sha256": "b34d0732f343969b0e63ccf8e1e4240676fed5663a3b4dd6a6252a0ae721e2bd",
+    "provenance": "Export from the separate genuine four-victory campaign browser run; no synthetic completion data."
+  },
+  "championComparison": "Exact JSON.stringify(champions) bytes compared with the imported source at every checkpoint.",
+  "earnedVictoriesInThisRun": 0,
+  "performanceClaim": false,
+  "checks": [
+    {
+      "name": "Source contains exactly one earned champion and no active campaign",
+      "passed": true
+    },
+    {
+      "name": "Fresh browser profile starts empty",
+      "passed": true
+    },
+    {
+      "name": "after UI import: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "after UI import: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "First new expedition has a new ID",
+      "passed": true
+    },
+    {
+      "name": "First expedition is paused at an uncompleted first encounter",
+      "passed": true
+    },
+    {
+      "name": "first expedition paused: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "first expedition paused: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "first expedition retained at home: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "first expedition retained at home: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "active expedition restored after reload: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "active expedition restored after reload: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "Reload restores the exact active checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Reload offers Continue Expedition",
+      "passed": true
+    },
+    {
+      "name": "Continue resumes the original campaign ID",
+      "passed": true
+    },
+    {
+      "name": "first abandon: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "first abandon: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "first abandon: active campaign cleared",
+      "passed": true
+    },
+    {
+      "name": "first abandon: Begin Expedition enabled",
+      "passed": true
+    },
+    {
+      "name": "first abandon: Begin Expedition label restored",
+      "passed": true
+    },
+    {
+      "name": "Enabled button creates another distinct campaign",
+      "passed": true
+    },
+    {
+      "name": "Second expedition begins at encounter one",
+      "passed": true
+    },
+    {
+      "name": "second expedition paused: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "second expedition paused: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "second abandon: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "second abandon: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "second abandon: active campaign cleared",
+      "passed": true
+    },
+    {
+      "name": "second abandon: Begin Expedition enabled",
+      "passed": true
+    },
+    {
+      "name": "second abandon: Begin Expedition label restored",
+      "passed": true
+    },
+    {
+      "name": "final reload: original champion bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "final reload: original completion markers unchanged",
+      "passed": true
+    },
+    {
+      "name": "Abandoned campaign stays cleared after reload",
+      "passed": true
+    },
+    {
+      "name": "Final Begin Expedition remains enabled",
+      "passed": true
+    },
+    {
+      "name": "No extra champion was created",
+      "passed": true
+    },
+    {
+      "name": "No console errors",
+      "passed": true
+    },
+    {
+      "name": "No failed requests",
+      "passed": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "after UI import",
+      "state": "title",
+      "menu": "archive",
+      "saveBusy": false,
+      "activeCampaign": null,
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ]
+    },
+    {
+      "label": "first expedition paused",
+      "state": "pause",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": {
+        "id": "012c039e-73f9-409b-a3d9-e6de69c30fd8",
+        "status": "ready",
+        "bout": 0,
+        "victories": 0
+      },
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ]
+    },
+    {
+      "label": "first expedition retained at home",
+      "state": "title",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": {
+        "id": "012c039e-73f9-409b-a3d9-e6de69c30fd8",
+        "status": "ready",
+        "bout": 0,
+        "victories": 0
+      },
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ],
+      "expeditionButton": {
+        "text": "CONTINUE EXPEDITION\n↗",
+        "enabled": true
+      }
+    },
+    {
+      "label": "active expedition restored after reload",
+      "state": "title",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": {
+        "id": "012c039e-73f9-409b-a3d9-e6de69c30fd8",
+        "status": "ready",
+        "bout": 0,
+        "victories": 0
+      },
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ],
+      "expeditionButton": {
+        "text": "CONTINUE EXPEDITION\n↗",
+        "enabled": true
+      }
+    },
+    {
+      "label": "first abandon",
+      "state": "title",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": null,
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ],
+      "expeditionButton": {
+        "text": "BEGIN EXPEDITION\n↗",
+        "enabled": true
+      }
+    },
+    {
+      "label": "second expedition paused",
+      "state": "pause",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": {
+        "id": "4641cac1-483e-428d-9e19-0dfa28d98044",
+        "status": "ready",
+        "bout": 0,
+        "victories": 0
+      },
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ]
+    },
+    {
+      "label": "second abandon",
+      "state": "title",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": null,
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ],
+      "expeditionButton": {
+        "text": "BEGIN EXPEDITION\n↗",
+        "enabled": true
+      }
+    },
+    {
+      "label": "final reload",
+      "state": "title",
+      "menu": "home",
+      "saveBusy": false,
+      "activeCampaign": null,
+      "championCount": 1,
+      "championBytesSha256": "efa04ac991f1a9961d20fdbbef1fc3d5271330e46991f11babae1f802cfa7361",
+      "completedCampaignIds": [
+        "b11db68f-82f4-4b1a-85ec-cf67bd32e56e"
+      ],
+      "expeditionButton": {
+        "text": "BEGIN EXPEDITION\n↗",
+        "enabled": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": true,
+  "newCampaignIds": [
+    "012c039e-73f9-409b-a3d9-e6de69c30fd8",
+    "4641cac1-483e-428d-9e19-0dfa28d98044"
+  ],
+  "browserVersion": "158.0.8127.0",
+  "browserAndServerClosed": true,
+  "finishedAt": "2026-12-10T03:55:31.948Z"
+}

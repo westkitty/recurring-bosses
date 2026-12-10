@@ -61,3 +61,17 @@ Final build/typecheck and **60 automated tests passed**. After the spacing repai
 The current complete opponent was defeated using ordinary keyboard input with recurve, ward, rush and nova: seven simulation seconds, 120 damage dealt and 86 vitality remaining. An idle fresh player then lost at 5.2 seconds; pause/resume and restart passed. Zero console errors. See `phase2-smoke-browser.json`. An earlier aggressively played melee attempt lost legitimately and remains recorded separately; no runtime difficulty reduction was made to manufacture a test win.
 
 Final Phase 2 production bundle: 668.37 kB JavaScript / 175.58 kB gzip; CSS 13.16 kB / 3.91 kB gzip. These are file sizes, not device-performance measurements.
+
+## Phase 3 — actual campaign and persistent inheritance
+
+TypeScript, production build and **131 tests in six files passed**. This includes 46 inheritance tests, 19 IndexedDB tests and six progression-transition tests in addition to combat regressions. Test records are explicitly synthetic.
+
+The actual input-driven Chromium expedition won all four encounters (15.4167, 21.2833, 26.3000 and 19.1000 simulation seconds). The player acquired chain lash into the second weapon slot after the first win, then earned one power, one vitality and one haste upgrade. The final longsword/chain-lash, balanced/Vigor, rush/mend/nova/ward configuration was copied exactly into generation 1. Its four source battle records and campaign identity match observed gameplay.
+
+Champion: `champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e`; fingerprint `champion-v1-cb8dbd3cf6bd2aad`. Browser proof: `docs/evidence/phase3-campaign-browser.json`; exact exported profile: `docs/evidence/phase3-actual-save.json`. These records originated in actual browser fights and are not preloaded into the game.
+
+The campaign browser passed 23 checks: genuine four-win completion, real equipment acquisition, exact inheritance, inspection/export, byte-identical restoration, idempotent duplicate import, corrupt-import rejection, a subsequent practice victory with no new champion, two reloads, no console errors and no failed assets.
+
+Integration review found and corrected two boundary defects: Abandon rendered the next-run button before clearing its busy state; final completion first went through a setter that rejected an already-completed ID. The completed path now directly invokes the store's idempotent atomic completion API. A targeted actual browser test passed another 36 checks: active checkpoint restore/Continue, two complete abandon/start cycles, different new campaign IDs, immediately enabled start button, eight byte-identical historical preservation readbacks, final reload, no errors/assets missing. See `phase3-save-flow-browser.json`.
+
+The direct completion API is separately tested under simultaneous connections and a repeated completion while a newer campaign is active. Request-success followed by transaction abort and quota-failure rollback both preserve prior data.
