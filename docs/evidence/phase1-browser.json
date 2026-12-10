@@ -1,0 +1,98 @@
+{
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 800,
+    "height": 500
+  },
+  "input": "Actual Playwright keyboard and DOM clicks; read-only observation; no state mutation/time acceleration",
+  "snapshots": [
+    {
+      "kind": "first-result",
+      "summary": {
+        "seconds": 6.6,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 18.3,
+            "metrics": {
+              "damageDealt": 140.0608,
+              "damageTaken": 119.7288,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 7,
+              "abilities": {
+                "nova": 1,
+                "rush": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 119.7288,
+              "damageTaken": 140.0608,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "rush": 1,
+                "nova": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "idle-defeat",
+      "summary": {
+        "seconds": 7,
+        "result": "defeat",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 0,
+              "damageTaken": 142.08480000000003,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 0,
+              "abilities": {}
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 120,
+            "metrics": {
+              "damageDealt": 142.08480000000003,
+              "damageTaken": 0,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 4,
+              "abilities": {
+                "rush": 1,
+                "nova": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "calls": 110,
+    "triangles": 17404,
+    "geometries": 53,
+    "textures": 5,
+    "programs": 18
+  },
+  "restart": {
+    "state": "combat",
+    "hp": 138
+  },
+  "time": "2026-12-10T03:25:01.813Z"
+}

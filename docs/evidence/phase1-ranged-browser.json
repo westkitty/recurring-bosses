@@ -1,0 +1,59 @@
+{
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 800,
+    "height": 500
+  },
+  "input": "Actual Playwright keyboard and DOM clicks; read-only observation; no state mutation/time acceleration",
+  "snapshots": [
+    {
+      "kind": "first-result",
+      "summary": {
+        "seconds": 11.5,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 111.2,
+            "metrics": {
+              "damageDealt": 122.36000000000001,
+              "damageTaken": 26.827200000000005,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 14,
+              "abilities": {}
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 26.827200000000005,
+              "damageTaken": 122.36000000000001,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 1,
+              "abilities": {
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "calls": 119,
+    "triangles": 19324,
+    "geometries": 55,
+    "textures": 5,
+    "programs": 20
+  },
+  "restart": {
+    "state": "not rerun",
+    "hp": null
+  },
+  "time": "2026-12-10T03:25:42.055Z"
+}

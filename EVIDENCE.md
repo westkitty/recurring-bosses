@@ -29,3 +29,9 @@ A repository created from this template starts with its own unverified configura
 ## 2026-12-09 — Phase 0
 
 Original repository 23 files, each Git blob SHA verified; original signed commit reconstructed as `857788e2bce43b73095d6633a6e20af1f9d31935`. New isolated checkout has no unrelated modifications. Installed exact dependencies from npm. `npm run build` passed (foundation JS 531.58 kB / 131.68 kB gzip); fixed-clock test and legacy repository checks executed. Phase 0 is only a technical foundation, not a gameplay claim. Pages workflow now builds Vite output and retains the original default-branch deployment gate.
+
+## Phase 1 browser evidence
+
+See `docs/evidence/phase1-browser.json`: Chromium 158.0.8127.0, 800x500, low quality, actual DOM and keyboard input with read-only observation. Victory, idle defeat, pause/escape and restart passed without state mutation or time acceleration. Zero console errors. GPU stats are a software-rendered cloud sample; no physical-device claims. The aiming lab reports are CPU fixtures only.
+
+Focused ranged readback: `docs/evidence/phase1-ranged-browser.json` records an actual keyboard-driven bow victory in 11.5 simulation seconds, player vitality111.2, 14attacks, 7 damaging arrows, no console errors. Tactical movement and committed projectiles were preserved.

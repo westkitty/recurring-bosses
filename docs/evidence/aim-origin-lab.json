@@ -1,0 +1,89 @@
+{
+  "evidenceLevel": "isolated CPU fixture; not browser gameplay",
+  "results": [
+    {
+      "variant": "combat",
+      "route": "retreat",
+      "seconds": 7.32,
+      "result": "victory",
+      "hpPlayer": 111.17,
+      "hpEnemy": 0,
+      "distance": 5.45,
+      "attacks": 9,
+      "shots": 9,
+      "hitShots": 7,
+      "meanStartAimError": 0,
+      "maxStartAimError": 0
+    },
+    {
+      "variant": "combat",
+      "route": "strafe-retreat",
+      "seconds": 10.27,
+      "result": "victory",
+      "hpPlayer": 56.52,
+      "hpEnemy": 0,
+      "distance": 3.12,
+      "attacks": 12,
+      "shots": 12,
+      "hitShots": 7,
+      "meanStartAimError": 0.0248,
+      "maxStartAimError": 0.2971
+    },
+    {
+      "variant": "combat",
+      "route": "strafe",
+      "seconds": 6.87,
+      "result": "defeat",
+      "hpPlayer": 0,
+      "hpEnemy": 102.52,
+      "distance": 3.26,
+      "attacks": 9,
+      "shots": 6,
+      "hitShots": 1,
+      "meanStartAimError": 0.1031,
+      "maxStartAimError": 0.8046
+    },
+    {
+      "variant": "origin-predict",
+      "route": "retreat",
+      "seconds": 7.32,
+      "result": "victory",
+      "hpPlayer": 111.17,
+      "hpEnemy": 0,
+      "distance": 5.74,
+      "attacks": 9,
+      "shots": 9,
+      "hitShots": 7,
+      "meanStartAimError": 0,
+      "maxStartAimError": 0
+    },
+    {
+      "variant": "origin-predict",
+      "route": "strafe-retreat",
+      "seconds": 6.95,
+      "result": "victory",
+      "hpPlayer": 83.35,
+      "hpEnemy": 0,
+      "distance": 5.19,
+      "attacks": 8,
+      "shots": 8,
+      "hitShots": 7,
+      "meanStartAimError": 0.0557,
+      "maxStartAimError": 0.4455
+    },
+    {
+      "variant": "origin-predict",
+      "route": "strafe",
+      "seconds": 5.85,
+      "result": "defeat",
+      "hpPlayer": 0,
+      "hpEnemy": 50.08,
+      "distance": 3.11,
+      "attacks": 7,
+      "shots": 5,
+      "hitShots": 3,
+      "meanStartAimError": 0.0819,
+      "maxStartAimError": 0.5732
+    }
+  ]
+}

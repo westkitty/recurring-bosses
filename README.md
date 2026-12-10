@@ -13,6 +13,6 @@ The project bundles pinned Three.js with TypeScript and Vite. GitHub Pages asset
 
 ## Current state
 
-Phase 0 technical foundation. Gameplay is under implementation; completion is recorded only after phase-specific evidence. See [project state](PROJECT_STATE.md), [architecture](docs/ARCHITECTURE.md), [project bible](THE_CHAMPION_YOU_HAVE_TO_DEFEAT_BIBLE.md), and [evidence](EVIDENCE.md).
+Playable combat slice: movement, guard, dodge, longsword, recurve bow, four abilities and autonomous opponent. Campaign and historical champions are the next phases; full game completion is not claimed. See [project state](PROJECT_STATE.md), [architecture](docs/ARCHITECTURE.md), [project bible](THE_CHAMPION_YOU_HAVE_TO_DEFEAT_BIBLE.md), and [evidence](EVIDENCE.md).
 
 The original Project-Template MIT license is preserved. Original procedural game assets are created in this repository.
