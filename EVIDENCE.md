@@ -25,3 +25,7 @@ Add a record when you verify a change. Capture the exact commit and target envir
 | Known limitations | This local record covers a Chrome run with emulated viewport sizes. Capture hosted and project-board verification for each repository separately. |
 
 A repository created from this template starts with its own unverified configuration. Record the first validation run, browser preview, and any live deployment for that repository using the fields above.
+
+## 2026-12-09 — Phase 0
+
+Original repository 23 files, each Git blob SHA verified; original signed commit reconstructed as `857788e2bce43b73095d6633a6e20af1f9d31935`. New isolated checkout has no unrelated modifications. Installed exact dependencies from npm. `npm run build` passed (foundation JS 531.58 kB / 131.68 kB gzip); fixed-clock test and legacy repository checks executed. Phase 0 is only a technical foundation, not a gameplay claim. Pages workflow now builds Vite output and retains the original default-branch deployment gate.

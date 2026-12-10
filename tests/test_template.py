@@ -69,7 +69,7 @@ class TemplateTests(unittest.TestCase):
         }
         scripts = {tag.get("src") for tag in page.tags.get("script", [])}
         self.assertTrue(styles & {"styles.css", "./styles.css"})
-        self.assertTrue(scripts & {"app.js", "./app.js"})
+        self.assertTrue(scripts & {"./src/main.ts"})
 
     def test_project_placeholders_are_marked_as_examples(self):
         page = self.parse_page()

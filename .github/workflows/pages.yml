@@ -23,16 +23,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - name: Validate repository
         run: python3 -m unittest discover -s tests -v
       - name: Stage public files
         run: |
-          mkdir -p dist-pages
-          install -m 0644 index.html styles.css app.js .nojekyll dist-pages/
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-pages
+          path: dist
 
   deploy:
     needs: build
