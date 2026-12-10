@@ -4,7 +4,7 @@
 
 Read-only integration review of the attached **The Champion You Have to Defeat** contract, the remotely verified Phase 6 baseline `0cb96a2b56d445a49aac60aff381c21d0328d1f6`, the Phase 7 corrections, and the recorded acceptance evidence. This review covered imported data reaching the interface, campaign consistency, configurable/default controls, touch entry, replay presentation, resource ownership, required content counts, and the Pages release path.
 
-**No unresolved release-critical source defect was identified after the corrections below.** This is a scoped audit. Production-browser acceptance and standalone validation have their own recorded evidence; the release commit and public deployment still require remote readback. Those outcomes belong in [EVIDENCE.md](../EVIDENCE.md) and [PROJECT_STATE.md](../PROJECT_STATE.md).
+**No unresolved release-critical source defect was identified after the corrections below.** This is a scoped audit. Production-browser acceptance and standalone validation have their own recorded evidence. The source release is remotely verified on main; Pages publication is explicitly blocked by missing repository site configuration. Those outcomes are recorded in [EVIDENCE.md](../EVIDENCE.md) and [PROJECT_STATE.md](../PROJECT_STATE.md).
 
 ## Findings corrected before release
 
@@ -30,6 +30,6 @@ Independent targeted verification during this audit: **44 campaign/save/preferen
 
 ## Release boundary
 
-The final production build, fresh-browser journey and standalone export have current evidence in the main ledger. The public Pages outcome requires its own remote verification. A local build or retained Actions artifact is not publication. If Pages remains unavailable, report the exact infrastructure/permission failure and preserve the deployable checkpoint. Physical touch/gamepad hardware, speaker listening and hardware frame-rate claims remain outside the recorded emulated-browser evidence.
+The final production build, fresh-browser journey and standalone export have current evidence in the main ledger. The Pages workflow outcome is verified: artifact upload passed, site configuration returned Not Found, and deployment was skipped. A local build or retained Actions artifact is not publication. The deployable source checkpoint is preserved on main. Physical touch/gamepad hardware, speaker listening and hardware frame-rate claims remain outside the recorded emulated-browser evidence.
 
 Final packaging also removes the obsolete Phase 0 HTML fallback. The repaired production JavaScript/CSS passed the 49-check fresh campaign and 39-check offline run; subsequent shell/dependency packaging changes retain those exact bundle hashes and passed a separate 25-check bounded smoke. Publication is recorded in the main evidence ledger after GitHub readback.

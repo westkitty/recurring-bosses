@@ -1,5 +1,11 @@
 # Deploy with GitHub Pages
 
+## Observed release status
+
+Source release `df31e6f25b90285be5c1a156e5414dab7370c316` is verified on `main`. [Main validation](https://github.com/westkitty/recurring-bosses/actions/runs/48476876371) succeeded. [Pages run 48476876276](https://github.com/westkitty/recurring-bosses/actions/runs/48476876276) passed tests/build and uploaded [artifact 16369111249](https://github.com/westkitty/recurring-bosses/actions/runs/48476876276/artifacts/16369111249), then failed at `actions/configure-pages@v5`: the Pages site was **Not Found**. Deploy was skipped. The conventional URL is not a verified live release.
+
+The available connection can publish Git content but has no supported Pages-site configuration mutation; the browser settings session was unauthenticated. The remaining repository action is to enable the publishing source below and rerun deployment. No new application build work is required to resolve this setting. After successful deployment, verify actual hosted gameplay and persistence. See [structured release evidence](evidence/phase7-publication.json).
+
 ## Enable the workflow source
 
 1. Open **Settings → Pages** for the repository. Under **Build and deployment → Source**, select **GitHub Actions**. The repository must be eligible for Pages and have Actions enabled.

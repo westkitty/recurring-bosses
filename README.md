@@ -18,6 +18,8 @@ Playable expeditions with twelve weapons, sixteen abilities, four baseline oppon
 
 Settings is available at the threshold and in the pause menu. The latest completed encounter can be replayed without changing its result or champion history. See [presentation, controls and audio](docs/PRESENTATION.md).
 
+**Release status:** source `df31e6f25b90285be5c1a156e5414dab7370c316` is verified on `main` and passes GitHub CI. Pages publication is blocked because the repository's Pages site cannot be found by `configure-pages`; the build artifact is retained. No live URL is verified. See [deployment instructions and observed outcome](docs/DEPLOYMENT.md).
+
 The original Project-Template MIT license is preserved. Original procedural game assets are created in this repository.
 
 ## Expedition and saves

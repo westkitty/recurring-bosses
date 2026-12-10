@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "phase": 7,
+  "recordedAt": "2026-12-10 05:06:45 UTC",
+  "status": "SOURCE_RELEASE_VERIFIED_PAGES_BLOCKED",
+  "repository": "https://github.com/westkitty/recurring-bosses",
+  "candidateSHA": "df31e6f25b90285be5c1a156e5414dab7370c316",
+  "candidateTreeSHA": "be70a90173bbcf56cf6b69f5c9dcceb43ae4b94d",
+  "originalMainSHA": "857788e2bce43b73095d6633a6e20af1f9d31935",
+  "remoteReadbacks": {
+    "developmentBranch": "df31e6f25b90285be5c1a156e5414dab7370c316",
+    "main": "df31e6f25b90285be5c1a156e5414dab7370c316",
+    "fastForward": true,
+    "force": false
+  },
+  "phaseCheckpoints": [
+    {
+      "phase": 0,
+      "sha": "f799ec1facb3eaab357c21f9c5636eaa6ef0f33f"
+    },
+    {
+      "phase": 1,
+      "sha": "17d59277c7a20eecbeeeb2439271fe75e8f2e4ed"
+    },
+    {
+      "phase": 2,
+      "sha": "3fdf4f495822c577485705a7ea784fcb04cbfa2b"
+    },
+    {
+      "phase": 3,
+      "sha": "542fa1dbfcd83b16283222658d80db917b5d27a2"
+    },
+    {
+      "phase": 4,
+      "sha": "cae49cf6be4df7980b9d78f0589ad30aba7e76e4"
+    },
+    {
+      "phase": 5,
+      "sha": "f897d4754e1698b7b6e930ccfcf852f50d48a8f0"
+    },
+    {
+      "phase": 6,
+      "sha": "0cb96a2b56d445a49aac60aff381c21d0328d1f6"
+    },
+    {
+      "phase": 7,
+      "sha": "df31e6f25b90285be5c1a156e5414dab7370c316"
+    }
+  ],
+  "acceptance": {
+    "automatedTests": 204,
+    "testFiles": 12,
+    "productionBrowser": {
+      "checks": 49,
+      "passed": true,
+      "evidence": "phase7-production-browser.json"
+    },
+    "standaloneFull": {
+      "checks": 39,
+      "passed": true,
+      "evidence": "phase7-standalone-browser.json"
+    },
+    "standaloneFinalPackaging": {
+      "checks": 25,
+      "passed": true,
+      "evidence": "phase7-standalone-final-smoke.json"
+    },
+    "standaloneFile": {
+      "name": "THE_CHAMPION_YOU_HAVE_TO_DEFEAT.html",
+      "bytes": 804960,
+      "sha256": "8b86ed41066f5e49a4f06c327f7eda4c947f693876baea0247441026b1393e2d"
+    }
+  },
+  "githubActions": {
+    "developmentValidation": {
+      "runID": 48476796520,
+      "jobID": 148914236474,
+      "conclusion": "success"
+    },
+    "mainValidation": {
+      "runID": 48476876371,
+      "jobID": 148914498800,
+      "conclusion": "success",
+      "repositoryPythonTests": 8,
+      "repositoryPythonSkipped": 0
+    },
+    "mainPages": {
+      "runID": 48476876276,
+      "buildJobID": 148914498541,
+      "buildConclusion": "failure",
+      "failedStep": "actions/configure-pages@v5",
+      "precedingTestsBuildAndArtifactUpload": "success",
+      "deploymentConclusion": "skipped",
+      "errors": [
+        "Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions, or consider exploring the `enablement` parameter for this action. Error: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site",
+        "HttpError: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site"
+      ],
+      "artifacts": [
+        {
+          "id": 16369111249,
+          "name": "github-pages",
+          "bytes": 958300,
+          "digest": "sha256:6a2e34060de6b35beed6d59ab09ee594d3715dee35956c6f51660eb5529d4093",
+          "expired": false,
+          "createdAt": "2026-12-10T05:05:56Z",
+          "url": "https://github.com/westkitty/recurring-bosses/actions/runs/48476876276/artifacts/16369111249"
+        }
+      ]
+    }
+  },
+  "publicURL": {
+    "expected": "https://westkitty.github.io/recurring-bosses/",
+    "configuredURL": null,
+    "verifiedLive": false,
+    "retrievalResult": "URL was not accessible through the public page retrieval tool. No HTTP status is inferred from that tool failure. The Actions configuration error independently establishes that this workflow did not deploy the game.",
+    "liveGameplayVerified": false,
+    "livePersistenceVerified": false
+  },
+  "blocker": {
+    "category": "repository Pages configuration unavailable",
+    "detail": "configure-pages cannot retrieve a Pages site: Not Found. The connected GitHub tools can write repository content and refs but expose no supported Pages-site configuration mutation. The available browser session did not provide authenticated repository settings. No site configuration, visibility, permissions or secrets were fabricated or changed.",
+    "requiredAction": "An authenticated repository administrator must enable the Pages site with GitHub Actions as its source, then rerun Deploy GitHub Pages on main.",
+    "settingsURL": "https://github.com/westkitty/recurring-bosses/settings/pages",
+    "followup": "Read the configured/deployed URL, then verify hosted gameplay and persistence."
+  },
+  "limitations": [
+    "Chromium/SwiftShader software renderer; physical GPU frame rate not certified.",
+    "Physical touch/gamepad hardware and speaker listening not tested.",
+    "Standalone file-origin storage verified only in the tested Chromium context.",
+    "Fourteen-record Hall scalability test includes twelve explicitly labeled synthetic records and two earned records."
+  ],
+  "note": "A subsequent documentation-only commit may record this observed release outcome. Runtime source, dependencies, build settings and workflows must remain identical to this candidate."
+}

@@ -19,5 +19,5 @@
 | Audio and settings | Native running AudioContext, bounded voices, actual graphics presets, persistent rebindings/sensitivity/motion/mute;195 automated tests and48 scoped browser checks |
 | Long-session resource stability | Six transition cycles/170-second acceptance; warmed96 geometries / 7 textures / 16 programs; hardware FPS unverified |
 | Production release | Fresh four-bout campaign against built repository-subpath assets: 49 checks passed, exact successor/construction/replay/export/reload |
-| Standalone file |39 offline file-origin checks, including combat/historical exhibition and save restoration; no network dependencies |
-| Public Pages deployment | Pending final main push/workflow evaluation; missing repository Pages configuration previously blocked deployment |
+| Standalone file | 39 full offline file-origin checks plus 25 final packaging checks; combat/historical exhibition and save restoration; no network dependencies |
+| Public Pages deployment | Source release verified on main; CI and artifact upload pass. Pages configuration fails with site Not Found in run 48476876276; deployment skipped, no live URL verified |
