@@ -18,6 +18,16 @@ Development branch: `implementation/champion-20261209`. Each phase requires a ve
 - Versioned immutable champion snapshots reference only validated content IDs. Campaign completion and champion creation share one IndexedDB transaction, keyed by campaign identity. Invalid imports are rejected before any write.
 - Replays contain bounded transforms/events and drive presentation only. Never feed recordings into champion intelligence.
 
+## Realm and archive presentation
+
+`realm.ts` owns the shared floor, pedestal, column and interaction coordinates. It creates one walking player and uses the same physical collision law as combat. Realm inputs exclude attacks and casts, and an empty enemy list cannot complete an encounter. Rendering consumes this layout rather than maintaining a separate collision map.
+
+`main.ts` owns transitions between the threshold, physical realm, menus, combat, construction and inspection. Exhibition worlds explicitly use the non-progressing `exhibition` mode. Restart preserves that mode and the selected historical identity. The saved active expedition remains independent of practice and exhibitions.
+
+The view displays at most twelve archived champions at once; pages cover the entire immutable history. `setArchive` updates only when the visible record fingerprints or page change. The controller never deletes old records to page the Hall. All generations remain inspectable and eligible for exhibitions and historical scheduling.
+
+Completion commits the champion before the construction presentation starts. The ceremony reads the exact committed build; a recall uses the same presentation path. Neither skip nor recall calls the save completion API. The construction world is isolated presentation state, and cosmetic assembly never mutates saved champion data. Early skip must restore cached rig attachment transforms before later inspection or combat.
+
 ## Recon decisions
 
 Adapt the goal-selection/execution seam demonstrated by [Yuka Think](https://mugen87.github.io/yuka/docs/Think.html), without taking a dependency. Score at bounded intervals, avoid highest-score switching each frame, and route every action through combat legality.

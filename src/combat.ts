@@ -258,6 +258,7 @@ function updateProjectiles(w:World,dt:number):void {
 }
 export function stepWorld(w:World,playerIntent:Intent,dt=1/60):void {
   if(w.result!=='running')return;w.time+=dt;w.tick++;
+  if(w.mode==='realm')playerIntent={...IDLE,moveX:playerIntent.moveX,moveZ:playerIntent.moveZ,aim:playerIntent.aim};
   for(const e of w.effects)e.ttl-=dt;w.effects=w.effects.filter(e=>e.ttl>0);
   const player=w.actors[0];
   for(const a of w.actors){let intent=a.side==='player'?playerIntent:IDLE;
@@ -267,6 +268,6 @@ export function stepWorld(w:World,playerIntent:Intent,dt=1/60):void {
   }
   for(let i=0;i<w.actors.length;i++)for(let j=i+1;j<w.actors.length;j++){const a=w.actors[i],b=w.actors[j];if(a.hp<=0||b.hp<=0)continue;const d=dist(a.pos,b.pos);if(d<1.1){const n=norm(a.pos.x-b.pos.x||.01,a.pos.z-b.pos.z);move(w,a,n.x*(1.1-d)/2,n.z*(1.1-d)/2);move(w,b,-n.x*(1.1-d)/2,-n.z*(1.1-d)/2);}}
   updateProjectiles(w,dt);
-  if(player.hp<=0)w.result='defeat';else if(w.actors.filter(a=>a.side==='enemy').every(a=>a.hp<=0))w.result='victory';
+  if(w.mode!=='realm'){if(player.hp<=0)w.result='defeat';else if(w.actors.filter(a=>a.side==='enemy').every(a=>a.hp<=0))w.result='victory';}
 }
 export function summarizeCombat(w:World):{seconds:number;result:string;actors:Array<{id:string;hp:number;metrics:Actor['metrics']}>} {return{seconds:Math.round(w.time*10)/10,result:w.result,actors:w.actors.map(a=>({id:a.id,hp:Math.round(a.hp*10)/10,metrics:structuredClone(a.metrics)}))};}

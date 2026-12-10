@@ -1,0 +1,163 @@
+{
+  "phase": 5,
+  "evidenceLevel": "Synthetic archive presentation fixture. Only the two retained source records were earned in actual browser campaigns. Additional records do not demonstrate wins or campaign progression.",
+  "validation": [
+    "validateCampaign",
+    "validateBuild",
+    "createChampion",
+    "validateChampion",
+    "validateSave"
+  ],
+  "source": {
+    "path": "docs/evidence/phase4-actual-save.json",
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+    "retainedActualChampionIds": [
+      "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+    ],
+    "originalRecordsByteIdentical": true
+  },
+  "fixture": {
+    "path": "test-results/phase5-realm-fixture.json",
+    "sha256": "74b60dce76f950848b76e8bcbaa049038f83ebe6d37146ee599f97d91031670f",
+    "bytes": 60867,
+    "totalRecords": 14,
+    "actualRecords": 2,
+    "syntheticRecords": 12,
+    "activeCampaign": null
+  },
+  "syntheticRecords": [
+    {
+      "id": "champion-fixture-realm-03",
+      "campaignId": "fixture-realm-03",
+      "generation": 3,
+      "style": "bulwark",
+      "fingerprint": "champion-v1-38d2df22539b98db",
+      "parentIds": [
+        "champion-ebbe6898-81e6-4b7c-bd02-b73009975585"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-04",
+      "campaignId": "fixture-realm-04",
+      "generation": 4,
+      "style": "bulwark",
+      "fingerprint": "champion-v1-54115fadc3f0247a",
+      "parentIds": [
+        "champion-fixture-realm-03"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-05",
+      "campaignId": "fixture-realm-05",
+      "generation": 5,
+      "style": "distance",
+      "fingerprint": "champion-v1-50bbda2e25f63ee3",
+      "parentIds": [
+        "champion-fixture-realm-04"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-06",
+      "campaignId": "fixture-realm-06",
+      "generation": 6,
+      "style": "conduit",
+      "fingerprint": "champion-v1-35693a8b40680a68",
+      "parentIds": [
+        "champion-fixture-realm-05"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-07",
+      "campaignId": "fixture-realm-07",
+      "generation": 7,
+      "style": "bulwark",
+      "fingerprint": "champion-v1-ccb7b5fb2dcba544",
+      "parentIds": [
+        "champion-fixture-realm-06"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-08",
+      "campaignId": "fixture-realm-08",
+      "generation": 8,
+      "style": "bulwark",
+      "fingerprint": "champion-v1-2dc2b3be6a66c4b9",
+      "parentIds": [
+        "champion-fixture-realm-07"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-09",
+      "campaignId": "fixture-realm-09",
+      "generation": 9,
+      "style": "distance",
+      "fingerprint": "champion-v1-872fdbf8e3e3a999",
+      "parentIds": [
+        "champion-fixture-realm-08"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-10",
+      "campaignId": "fixture-realm-10",
+      "generation": 10,
+      "style": "distance",
+      "fingerprint": "champion-v1-3b8b84ebeb5e571e",
+      "parentIds": [
+        "champion-fixture-realm-09"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-11",
+      "campaignId": "fixture-realm-11",
+      "generation": 11,
+      "style": "edge",
+      "fingerprint": "champion-v1-41f0e379caf92242",
+      "parentIds": [
+        "champion-fixture-realm-10"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-12",
+      "campaignId": "fixture-realm-12",
+      "generation": 12,
+      "style": "bulwark",
+      "fingerprint": "champion-v1-e7cc90b98a040ce6",
+      "parentIds": [
+        "champion-fixture-realm-11"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-13",
+      "campaignId": "fixture-realm-13",
+      "generation": 13,
+      "style": "distance",
+      "fingerprint": "champion-v1-3ff7bd812db6fb84",
+      "parentIds": [
+        "champion-fixture-realm-12"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    },
+    {
+      "id": "champion-fixture-realm-14",
+      "campaignId": "fixture-realm-14",
+      "generation": 14,
+      "style": "conduit",
+      "fingerprint": "champion-v1-d509e12cc931b465",
+      "parentIds": [
+        "champion-fixture-realm-13"
+      ],
+      "provenance": "Synthetic presentation fixture; no actual wins."
+    }
+  ]
+}

@@ -11,7 +11,10 @@
     "test": "vitest run",
     "test:browser": "node scripts/browser-check.mjs",
     "test:campaign": "node scripts/campaign-check.mjs",
-    "test:historical": "node scripts/historical-check.mjs"
+    "test:historical": "node scripts/historical-check.mjs",
+    "test:realm": "node scripts/realm-check.mjs",
+    "test:construction": "node scripts/construction-campaign-check.mjs",
+    "test:lineage-ui": "node scripts/lineage-ui-check.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

@@ -59,3 +59,19 @@ Historical selection resolves exact validated builds and feeds them to the ordin
 A second actual browser expedition used scepter/chain lash, heavy armor, Vigor, and bolt/nova/ember/mend. All four encounters were won: 16.5, 19.7, 16.9 and 13.8 simulation seconds. The fourth opponent was the actual first champion, which attacked, fired its inherited abilities, dealt damage, and reached zero vitality. Completion created generation two, `champion-ebbe6898-81e6-4b7c-bd02-b73009975585`, fingerprint `champion-v1-778d0e21ff49c142`, with generation one as its historical parent.
 
 Fifty-seven actual browser checks passed, including exact final-build inheritance, byte-identical old-record preservation, two usable full-model previews, export, reload, zero console errors and zero failed assets. Both actual snapshots are retained in `docs/evidence/phase4-actual-save.json`; no example champions are preloaded into the product. Inspection confirms distinct balanced Edge and heavy Conduit silhouettes, weapons and emitters. The initial controller defeat is retained separately and was corrected without changing game difficulty.
+
+## Phase 4 remote gate verified
+
+Checkpoint `cae49cf6be4df7980b9d78f0589ad30aba7e76e4` matches the exact staged/remote tree `c09af45fd0a6e3f5e3a4e044420f446ea6d2f7d4`; the branch readback and local reconstructed commit agree. Matched AI fixtures using both real records passed 29 assertions and showed different spacing, weapon switching, projectile use and combat results with shared-rule stats. The working tree was clean before Phase 5 began.
+
+GitHub Validate game [48470445089](https://github.com/westkitty/recurring-bosses/actions/runs/48470445089) succeeded. Pages run 48470444939 correctly skipped the development branch.
+
+## Phase 5 — a place for the consequences
+
+The realm now has a continuous circular floor, walkable court, armory/practice/expedition stations, twelve physical Hall plinths, side colonnades, suspended machinery and a northern monument. A single shared layout governs visuals, collisions and proximity interactions. Archived models are made from the actual modular builds, including secondary weapons, and batched with their original colors. One label atlas serves a gallery; additional galleries preserve access to all older records.
+
+Completion saves first, then stages the exact champion's assembly at its assigned plinth. Armor sections, inherited weapons, emitters and equipped-ability demonstrations appear in sequence. Recall and Skip are presentation-only; cached poses restore before reuse. Exhibitions use the exact archived adversary under an explicitly non-progressing world mode, including both restart routes.
+
+The actual Hall suite passed 111 checks, including physical interaction, distinct construction recalls, exhibition defeat/restart/victory and unchanged history. A separate fresh four-win campaign passed 37 checks through new construction, Skip, the real new monument and reload. Fourteen-record rendering/paging uses an explicitly labeled fixture context. Warm repeated gallery/exhibition transitions held 86 geometries / 7 textures / 23 programs; the twelve-model Hall used 137 calls and 68,187 triangles in software Chromium. Menu boundary repairs and readable lineage navigation receive their own focused final check.
+
+Final focused UI acceptance passed 44 checks: actual source-bout history, readable parent navigation, physical parent monument, narrow layout, exact unclaimed-reward return position and explicit unavailable-storage controls. The two menu defects are repaired. Final production build/typecheck and all 164 automated fixtures pass; Phase 5 is ready for its remote checkpoint.

@@ -8,10 +8,11 @@ Verified Phase 0: f799ec1facb3eaab357c21f9c5636eaa6ef0f33f
 Verified Phase 1: 17d59277c7a20eecbeeeb2439271fe75e8f2e4ed
 Verified Phase 2: 3fdf4f495822c577485705a7ea784fcb04cbfa2b
 Verified Phase 3: 542fa1dbfcd83b16283222658d80db917b5d27a2
+Verified Phase 4: cae49cf6be4df7980b9d78f0589ad30aba7e76e4
 Updated: 2026-12-09 (America/New_York)
 
 ## Current phase
-Phase 4 implemented and actual browser acceptance passed: four new victories with a heavy Conduit build, including the exact generation-one champion. Generation two preserves its actual final build and historical parent. Both records survive export/reload unchanged; 57 browser checks passed with no errors. All 154 automated tests and the production build passed. Preparing the Phase 4 remote checkpoint; Phase 5 has not begun.
+Phase 5 implemented and validated: 164 automated tests, production build, 111 realm/exhibition/gallery checks, 37 fresh-campaign construction checks, and 44 focused lineage/menu checks pass. Fourteen records remain physically accessible across galleries. Warm repeated transitions hold GPU resource counts constant. Preparing the Phase 5 remote checkpoint; no Phase 6 implementation has begun.
 
 ## Commands
 `npm ci`; `npm run typecheck`; `npm test`; `npm run build`; `python3 -m unittest discover -s tests -v`.
@@ -22,4 +23,4 @@ Preview: `npm run dev` (127.0.0.1:4173).
 Existing Actions Pages site configuration could not be found in original main run 48461075239. Repository is private, authenticated settings UI unavailable. Default branch and visibility preserved. Final workflow deployment must be evaluated.
 
 ## Next gate
-Matched generated-AI comparison passed 29 assertions across two seeds with both actual records unchanged. Publish/read back Phase 4, then begin the physical realm, Hall, data-derived construction and archived exhibition encounters.
+Publish/read back Phase 5, then implement replay, original audio, control settings, reduced-motion controls and measured long-session behavior. Presentation follow-ups: darker stone/clearer architectural framing, camera obstruction at tall realm columns, centered interaction prompt and disabled-import styling.

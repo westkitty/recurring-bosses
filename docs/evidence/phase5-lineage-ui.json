@@ -1,0 +1,790 @@
+{
+  "phase": 5,
+  "startedAt": "2026-12-10T04:35:51.928Z",
+  "evidenceLevel": "Actual rendered Chromium inspection UI using the two previously earned Phase 4 records, imported through the visible archive control. This run makes no new gameplay or campaign-completion claim.",
+  "protocol": "Import the exact earned profile; inspect generation 2; expand source history; compare four rows to the saved victories; follow the readable generation 1 parent link; enter its physical Hall podium and inspect with E; repeat inspection at 360 by 780; verify profile immutability. Separately test an explicitly synthetic unclaimed-reward checkpoint and an isolated IndexedDB-open failure fixture.",
+  "stateInjection": false,
+  "importedProfile": "docs/evidence/phase4-actual-save.json",
+  "checks": [
+    {
+      "label": "The source contains the two actual earned generations and their existing parent relationship",
+      "passed": true
+    },
+    {
+      "label": "Isolated browser context starts without inherited progress",
+      "passed": true
+    },
+    {
+      "label": "Visible archive import preserves the exact earned profile",
+      "passed": true,
+      "details": {
+        "championCount": 2,
+        "activeCampaign": null,
+        "sha256": "147656be7d08afa0e4d82234e81344f0a640510e354df5e6e4363adab1c956bf"
+      }
+    },
+    {
+      "label": "Generation 2 inspection: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Generation 2 inspection: generation and style identify the selected record",
+      "passed": true,
+      "details": "GENERATION 02 · CONDUIT"
+    },
+    {
+      "label": "Historical opposition has one readable Generation 01 · Edge parent button",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: native source-history details expands through its summary",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: source history contains all four actual victories",
+      "passed": true,
+      "details": {
+        "headers": [
+          "opponent",
+          "duration",
+          "damage dealt",
+          "damage taken"
+        ],
+        "rows": [
+          [
+            "The First Measure",
+            "16.5 s",
+            "120.0",
+            "135.1"
+          ],
+          [
+            "The Guarded Measure",
+            "19.7 s",
+            "185.0",
+            "24.6"
+          ],
+          [
+            "The Distant Measure",
+            "16.9 s",
+            "120.0",
+            "49.4"
+          ],
+          [
+            "Generation 01 · Edge",
+            "13.8 s",
+            "182.0",
+            "56.5"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Desktop generation 2: table exposes opponent, duration, damage dealt and damage taken headings",
+      "passed": true,
+      "details": {
+        "headers": [
+          "opponent",
+          "duration",
+          "damage dealt",
+          "damage taken"
+        ],
+        "columns": {
+          "opponent": 0,
+          "duration": 1,
+          "dealt": 2,
+          "taken": 3
+        }
+      }
+    },
+    {
+      "label": "Desktop generation 2: row 1 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "The First Measure",
+          "16.5 s",
+          "120.0",
+          "135.1"
+        ],
+        "expectedLabel": "The First Measure",
+        "expected": {
+          "duration": 16.533333333333676,
+          "dealt": 119.99999999999989,
+          "taken": 135.13370400000002
+        }
+      }
+    },
+    {
+      "label": "Desktop generation 2: row 2 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "The Guarded Measure",
+          "19.7 s",
+          "185.0",
+          "24.6"
+        ],
+        "expectedLabel": "The Guarded Measure",
+        "expected": {
+          "duration": 19.700000000000163,
+          "dealt": 185.0000000000016,
+          "taken": 24.6
+        }
+      }
+    },
+    {
+      "label": "Desktop generation 2: row 3 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "The Distant Measure",
+          "16.9 s",
+          "120.0",
+          "49.4"
+        ],
+        "expectedLabel": "The Distant Measure",
+        "expected": {
+          "duration": 16.850000000000325,
+          "dealt": 120,
+          "taken": 49.38860000000001
+        }
+      }
+    },
+    {
+      "label": "Desktop generation 2: row 4 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "Generation 01 · Edge",
+          "13.8 s",
+          "182.0",
+          "56.5"
+        ],
+        "expectedLabel": "Generation 01 · Edge",
+        "expected": {
+          "duration": 13.816666666666933,
+          "dealt": 181.9999999999971,
+          "taken": 56.498000000000005
+        }
+      }
+    },
+    {
+      "label": "Parent-link navigation: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Parent-link navigation: generation and style identify the selected record",
+      "passed": true,
+      "details": "GENERATION 01 · EDGE"
+    },
+    {
+      "label": "Parent navigation leaves both champion records and all source history unchanged",
+      "passed": true,
+      "details": {
+        "championCount": 2,
+        "activeCampaign": null,
+        "sha256": "147656be7d08afa0e4d82234e81344f0a640510e354df5e6e4363adab1c956bf"
+      }
+    },
+    {
+      "label": "Parent inspection returns to the correct physical generation 1 monument",
+      "passed": true,
+      "details": {
+        "player": {
+          "x": -6.3,
+          "z": -13
+        },
+        "nearby": {
+          "kind": "champion",
+          "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+          "label": "Generation 01 · Edge",
+          "position": {
+            "x": -9,
+            "z": -14
+          }
+        },
+        "gallery": [
+          {
+            "slot": 0,
+            "position": {
+              "x": -9,
+              "z": -14
+            },
+            "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+            "generation": 1
+          },
+          {
+            "slot": 1,
+            "position": {
+              "x": 9,
+              "z": -14
+            },
+            "id": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+            "generation": 2
+          }
+        ]
+      }
+    },
+    {
+      "label": "Physical E inspection: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Physical E inspection: generation and style identify the selected record",
+      "passed": true,
+      "details": "GENERATION 01 · EDGE"
+    },
+    {
+      "label": "Narrow generation 2 inspection: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2 inspection: generation and style identify the selected record",
+      "passed": true,
+      "details": "GENERATION 02 · CONDUIT"
+    },
+    {
+      "label": "Narrow generation 2: native source-history details expands through its summary",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: source history contains all four actual victories",
+      "passed": true,
+      "details": {
+        "headers": [
+          "opponent",
+          "duration",
+          "damage dealt",
+          "damage taken"
+        ],
+        "rows": [
+          [
+            "The First Measure",
+            "16.5 s",
+            "120.0",
+            "135.1"
+          ],
+          [
+            "The Guarded Measure",
+            "19.7 s",
+            "185.0",
+            "24.6"
+          ],
+          [
+            "The Distant Measure",
+            "16.9 s",
+            "120.0",
+            "49.4"
+          ],
+          [
+            "Generation 01 · Edge",
+            "13.8 s",
+            "182.0",
+            "56.5"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Narrow generation 2: table exposes opponent, duration, damage dealt and damage taken headings",
+      "passed": true,
+      "details": {
+        "headers": [
+          "opponent",
+          "duration",
+          "damage dealt",
+          "damage taken"
+        ],
+        "columns": {
+          "opponent": 0,
+          "duration": 1,
+          "dealt": 2,
+          "taken": 3
+        }
+      }
+    },
+    {
+      "label": "Narrow generation 2: row 1 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "The First Measure",
+          "16.5 s",
+          "120.0",
+          "135.1"
+        ],
+        "expectedLabel": "The First Measure",
+        "expected": {
+          "duration": 16.533333333333676,
+          "dealt": 119.99999999999989,
+          "taken": 135.13370400000002
+        }
+      }
+    },
+    {
+      "label": "Narrow generation 2: row 2 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "The Guarded Measure",
+          "19.7 s",
+          "185.0",
+          "24.6"
+        ],
+        "expectedLabel": "The Guarded Measure",
+        "expected": {
+          "duration": 19.700000000000163,
+          "dealt": 185.0000000000016,
+          "taken": 24.6
+        }
+      }
+    },
+    {
+      "label": "Narrow generation 2: row 3 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "The Distant Measure",
+          "16.9 s",
+          "120.0",
+          "49.4"
+        ],
+        "expectedLabel": "The Distant Measure",
+        "expected": {
+          "duration": 16.850000000000325,
+          "dealt": 120,
+          "taken": 49.38860000000001
+        }
+      }
+    },
+    {
+      "label": "Narrow generation 2: row 4 displays its actual opponent and recorded combat totals",
+      "passed": true,
+      "details": {
+        "row": [
+          "Generation 01 · Edge",
+          "13.8 s",
+          "182.0",
+          "56.5"
+        ],
+        "expectedLabel": "Generation 01 · Edge",
+        "expected": {
+          "duration": 13.816666666666933,
+          "dealt": 181.9999999999971,
+          "taken": 56.498000000000005
+        }
+      }
+    },
+    {
+      "label": "360 by 780 expanded history: no horizontal body overflow",
+      "passed": true,
+      "details": {
+        "viewportWidth": 360,
+        "bodyWidth": 360,
+        "documentWidth": 360,
+        "screenWidth": 360,
+        "panelWidth": 316.8125
+      }
+    },
+    {
+      "label": "Narrow parent-link navigation: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Narrow parent-link navigation: generation and style identify the selected record",
+      "passed": true,
+      "details": "GENERATION 01 · EDGE"
+    },
+    {
+      "label": "360 by 780 parent inspection: no horizontal body overflow",
+      "passed": true,
+      "details": {
+        "viewportWidth": 360,
+        "bodyWidth": 360,
+        "documentWidth": 360,
+        "screenWidth": 360,
+        "panelWidth": 316.8125
+      }
+    },
+    {
+      "label": "Desktop and narrow inspection preserve the exact complete source profile",
+      "passed": true,
+      "details": {
+        "championCount": 2,
+        "activeCampaign": null,
+        "sha256": "147656be7d08afa0e4d82234e81344f0a640510e354df5e6e4363adab1c956bf"
+      }
+    },
+    {
+      "label": "Original earned source file remains byte-for-byte unchanged",
+      "passed": true
+    },
+    {
+      "label": "Synthetic reward fixture enters only through validated visible archive import",
+      "passed": true,
+      "details": {
+        "championCount": 0,
+        "activeCampaign": {
+          "schemaVersion": 1,
+          "id": "phase5-unclaimed-reward-fixture",
+          "seed": 505,
+          "startedAt": "2026-12-09T00:00:00.000Z",
+          "build": {
+            "weapons": [
+              "longsword",
+              "recurve"
+            ],
+            "activeWeapon": 0,
+            "abilities": [
+              "rush",
+              "mend",
+              "nova",
+              "ward"
+            ],
+            "armor": "balanced",
+            "charm": "vigor",
+            "upgrades": {
+              "power": 0,
+              "vitality": 0,
+              "haste": 0
+            }
+          },
+          "bout": 1,
+          "status": "reward",
+          "encounters": [
+            {
+              "kind": "baseline",
+              "id": "edge"
+            },
+            {
+              "kind": "baseline",
+              "id": "bulwark"
+            },
+            {
+              "kind": "baseline",
+              "id": "distance"
+            },
+            {
+              "kind": "baseline",
+              "id": "conduit"
+            }
+          ],
+          "victories": [
+            {
+              "index": 0,
+              "opponentId": "edge",
+              "duration": 12,
+              "damageDealt": 120,
+              "damageTaken": 20,
+              "weapons": [
+                "longsword",
+                "recurve"
+              ],
+              "abilities": [
+                "rush",
+                "mend",
+                "nova",
+                "ward"
+              ]
+            }
+          ]
+        },
+        "sha256": "e1f2ea18e2cb74e27fbe82bb808f0e88c7c800a4bfe0b07c7e921c45d1946821"
+      }
+    },
+    {
+      "label": "Synthetic reward context walks normally from spawn into the expedition interaction zone",
+      "passed": true,
+      "details": {
+        "start": {
+          "x": 0,
+          "z": 24
+        },
+        "arrival": {
+          "x": 0,
+          "z": 21.75999999999999
+        },
+        "nearby": {
+          "kind": "expedition",
+          "id": "expedition",
+          "label": "Begin expedition",
+          "position": {
+            "x": 0,
+            "z": 20
+          }
+        }
+      }
+    },
+    {
+      "label": "Resuming an unclaimed reward clears realm HUD and presentation class",
+      "passed": true,
+      "details": {
+        "state": "reward",
+        "realmHudHidden": true,
+        "realmBodyClass": false
+      }
+    },
+    {
+      "label": "Leaving the unclaimed reward returns to the exact remembered realm position",
+      "passed": true,
+      "details": {
+        "originalPosition": {
+          "x": 0,
+          "z": 21.75999999999999
+        },
+        "returnedPosition": {
+          "x": 0,
+          "z": 21.75999999999999
+        }
+      }
+    },
+    {
+      "label": "The synthetic unclaimed reward remains unclaimed and creates no champion",
+      "passed": true,
+      "details": {
+        "championCount": 0,
+        "activeCampaign": {
+          "schemaVersion": 1,
+          "id": "phase5-unclaimed-reward-fixture",
+          "seed": 505,
+          "startedAt": "2026-12-09T00:00:00.000Z",
+          "build": {
+            "weapons": [
+              "longsword",
+              "recurve"
+            ],
+            "activeWeapon": 0,
+            "abilities": [
+              "rush",
+              "mend",
+              "nova",
+              "ward"
+            ],
+            "armor": "balanced",
+            "charm": "vigor",
+            "upgrades": {
+              "power": 0,
+              "vitality": 0,
+              "haste": 0
+            }
+          },
+          "bout": 1,
+          "status": "reward",
+          "encounters": [
+            {
+              "kind": "baseline",
+              "id": "edge"
+            },
+            {
+              "kind": "baseline",
+              "id": "bulwark"
+            },
+            {
+              "kind": "baseline",
+              "id": "distance"
+            },
+            {
+              "kind": "baseline",
+              "id": "conduit"
+            }
+          ],
+          "victories": [
+            {
+              "index": 0,
+              "opponentId": "edge",
+              "duration": 12,
+              "damageDealt": 120,
+              "damageTaken": 20,
+              "weapons": [
+                "longsword",
+                "recurve"
+              ],
+              "abilities": [
+                "rush",
+                "mend",
+                "nova",
+                "ward"
+              ]
+            }
+          ]
+        },
+        "sha256": "e1f2ea18e2cb74e27fbe82bb808f0e88c7c800a4bfe0b07c7e921c45d1946821"
+      }
+    },
+    {
+      "label": "Archive import and export are visibly disabled when storage cannot open",
+      "passed": true
+    },
+    {
+      "label": "Archive preserves the concrete storage error and offers visible retry",
+      "passed": true,
+      "details": {
+        "alert": "The archive could not be opened: Error: Save storage is unavailable: Phase 5 explicit storage failure fixture",
+        "retry": "RETRY STORAGE"
+      }
+    },
+    {
+      "label": "Explicit storage failure creates no campaign or champion",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No failed requests or missing assets",
+      "passed": true,
+      "details": {
+        "requests": [],
+        "http": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "context": "actual-earned-lineage",
+      "path": "test-results/phase5-lineage-history-desktop-2026-12-10T04-35-51-928Z.png",
+      "sha256": "d3df2d7f18d402b316d988db63358ebeb903aa958d7b88025e2c3eb36718ed1c",
+      "bytes": 356099,
+      "capture": "Unmodified visible browser viewport; no hidden UI, CSS injection or rendered-image modification."
+    },
+    {
+      "context": "actual-earned-lineage",
+      "path": "test-results/phase5-lineage-parent-monument-2026-12-10T04-35-51-928Z.png",
+      "sha256": "48b724c501b6dcf3bdf9f578a4585d231c595cf7dc40b87ab2fea0a982911b56",
+      "bytes": 403697,
+      "capture": "Unmodified visible browser viewport; no hidden UI, CSS injection or rendered-image modification."
+    },
+    {
+      "context": "actual-earned-lineage",
+      "path": "test-results/phase5-lineage-history-narrow-2026-12-10T04-35-51-928Z.png",
+      "sha256": "8759462590faac11626a6ab7e73b593c8dafe822c8c6164bdb9bbb8f1051ec89",
+      "bytes": 129179,
+      "capture": "Unmodified visible browser viewport; no hidden UI, CSS injection or rendered-image modification."
+    },
+    {
+      "context": "synthetic-unclaimed-reward",
+      "path": "test-results/phase5-unclaimed-reward-presentation-2026-12-10T04-35-51-928Z.png",
+      "sha256": "90e8a3edfbe1a9f54a78c94830e411f54c50deb03309d9e0f1e2cd4850ec5c8c",
+      "bytes": 297723,
+      "capture": "Unmodified visible browser viewport; no hidden UI, CSS injection or rendered-image modification."
+    },
+    {
+      "context": "explicit-storage-failure",
+      "path": "test-results/phase5-archive-storage-failure-2026-12-10T04-35-51-928Z.png",
+      "sha256": "960d7e9b0e20d2542c4fd3e077d95b5b19cc4784b8ef205adc8e8caec04f4426",
+      "bytes": 389351,
+      "capture": "Unmodified visible browser viewport; no hidden UI, CSS injection or rendered-image modification."
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "failedHTTP": [],
+  "passed": true,
+  "source": {
+    "sha256": "e4592da40c2b2a6d6ce5f5790a441d647a888119bc0759ec5e3bc756cfaf3766",
+    "parent": {
+      "id": "champion-b11db68f-82f4-4b1a-85ec-cf67bd32e56e",
+      "fingerprint": "champion-v1-cb8dbd3cf6bd2aad"
+    },
+    "child": {
+      "id": "champion-ebbe6898-81e6-4b7c-bd02-b73009975585",
+      "fingerprint": "champion-v1-778d0e21ff49c142"
+    }
+  },
+  "desktopHistory": {
+    "headers": [
+      "opponent",
+      "duration",
+      "damage dealt",
+      "damage taken"
+    ],
+    "rows": [
+      [
+        "The First Measure",
+        "16.5 s",
+        "120.0",
+        "135.1"
+      ],
+      [
+        "The Guarded Measure",
+        "19.7 s",
+        "185.0",
+        "24.6"
+      ],
+      [
+        "The Distant Measure",
+        "16.9 s",
+        "120.0",
+        "49.4"
+      ],
+      [
+        "Generation 01 · Edge",
+        "13.8 s",
+        "182.0",
+        "56.5"
+      ]
+    ]
+  },
+  "narrowHistory": {
+    "headers": [
+      "opponent",
+      "duration",
+      "damage dealt",
+      "damage taken"
+    ],
+    "rows": [
+      [
+        "The First Measure",
+        "16.5 s",
+        "120.0",
+        "135.1"
+      ],
+      [
+        "The Guarded Measure",
+        "19.7 s",
+        "185.0",
+        "24.6"
+      ],
+      [
+        "The Distant Measure",
+        "16.9 s",
+        "120.0",
+        "49.4"
+      ],
+      [
+        "Generation 01 · Edge",
+        "13.8 s",
+        "182.0",
+        "56.5"
+      ]
+    ]
+  },
+  "narrowGeometry": {
+    "viewportWidth": 360,
+    "bodyWidth": 360,
+    "documentWidth": 360,
+    "screenWidth": 360,
+    "panelWidth": 316.8125
+  },
+  "rewardFixture": {
+    "evidenceLevel": "Synthetic checkpoint fixture for menu-state regression only. It proves no campaign win or champion creation.",
+    "validation": [
+      "production validateCampaign",
+      "production validateSave"
+    ],
+    "path": "test-results/phase5-synthetic-unclaimed-reward-2026-12-10T04-35-51-928Z.json",
+    "sha256": "e1f2ea18e2cb74e27fbe82bb808f0e88c7c800a4bfe0b07c7e921c45d1946821"
+  },
+  "storageFaultFixture": {
+    "evidenceLevel": "Explicit isolated platform-failure injection for archive UI only; no gameplay claim.",
+    "injection": "indexedDB.open throws SecurityError before application initialization"
+  },
+  "browserVersion": "158.0.8127.0",
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "finishedAt": "2026-12-10T04:36:47.708Z"
+}

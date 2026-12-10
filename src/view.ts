@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import type { Actor, Quality, ViewState, World } from './types';
-import { abilityById, buildStyle, weaponById } from './data';
-import { angleDelta, dist, lineOfSight } from './combat';
+import type { Actor, Champion, Quality, ViewState, World } from './types';
+import { STYLES, abilityById, buildStyle, weaponById } from './data';
+import { angleDelta, dist, lineOfSight, makeActor } from './combat';
+import { HALL_PAGE_SIZE, REALM_LAYOUT, realmPage } from './realm';
 
 const GOLD = 0xd8b875;
 const PALE = 0xb9d6df;
@@ -10,6 +11,10 @@ const CYAN = 0x6ce4f0;
 const TAU = Math.PI * 2;
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = THREE.MathUtils.clamp;
+const ENEMY_TINTS = { edge: 0xd7a17e, bulwark: 0xb69e86, distance: 0x9cc2b9, conduit: 0xa9a2d8 };
+
+type ArchiveBatch = { mesh: THREE.InstancedMesh; matrices: THREE.Matrix4[]; ids: string[] };
+type ArchiveStats = { page: number; pageCount: number; total: number; capacity: number; visibleChampions: number; visibleIds: string[]; batches: number; labels: number; labelTextures: number; rebuilds: number; constructionChampionId: string | null; constructionProgress: number; demonstrationAbility: string | null };
 
 type Rig = {
   root: THREE.Group; torso: THREE.Group; head: THREE.Group;
@@ -17,6 +22,8 @@ type Rig = {
   cloak: THREE.Mesh; weapon: THREE.Group; offhand: THREE.Group | null; shield: THREE.Group; glow: THREE.Mesh;
   telegraph: THREE.Mesh; telegraphPath: THREE.Mesh; warning: THREE.Mesh; ring: THREE.Mesh;
   statuses: Record<string, THREE.Mesh | THREE.InstancedMesh>;
+  emitters: THREE.Mesh[]; secondary?: THREE.Group;
+  basePose: Array<{ object: THREE.Object3D; position: THREE.Vector3; rotation: THREE.Euler; scale: THREE.Vector3; visible: boolean }>;
   key: string; phase: number;
 };
 
@@ -31,6 +38,29 @@ export class GameView {
   private readonly arena = new THREE.Group();
   private readonly architecture = new THREE.Group();
   private readonly obstacleGroup = new THREE.Group();
+  private readonly realm = new THREE.Group();
+  private readonly archive = new THREE.Group();
+  private readonly arenaBeacons: THREE.Object3D[] = [];
+  private readonly hallMachines: THREE.Object3D[] = [];
+  private readonly forge = new THREE.Group();
+  private readonly forgeRings: THREE.Mesh[] = [];
+  private forgeScan!: THREE.Mesh;
+  private forgeShards!: THREE.InstancedMesh;
+  private demonstrationRing!: THREE.Mesh;
+  private demonstrationBeam!: THREE.Mesh;
+  private demonstrationParticles!: THREE.InstancedMesh;
+  private demonstrationAbility: string | null = null;
+  private readonly archiveBatches: ArchiveBatch[] = [];
+  private readonly archiveModelBounds = new Map<string, THREE.Box3>();
+  private readonly archiveLabelGeometry: THREE.BufferGeometry[] = [];
+  private archiveLabelMaterial: THREE.Material | null = null;
+  private archiveLabelTexture: THREE.Texture | null = null;
+  private archivePage = realmPage([], 0);
+  private archiveSignature = '';
+  private archiveRebuilds = 0;
+  private archiveHiddenId: string | null = null;
+  private constructionProgress = 0;
+  private readonly hiddenInstance = new THREE.Matrix4().makeScale(0, 0, 0);
   private readonly ornaments: THREE.Object3D[] = [];
   private readonly rigs: Rig[] = [];
   private readonly effectPool: THREE.Mesh[] = [];
@@ -89,8 +119,9 @@ export class GameView {
     const floorLight = new THREE.PointLight(0x70cfeb, 20, 32, 2);
     floorLight.position.set(0, 5, -9); this.scene.add(floorLight);
 
-    this.scene.add(this.arena, this.architecture, this.obstacleGroup);
-    this.buildArena(); this.buildArchitecture();
+    this.scene.add(this.arena, this.architecture, this.obstacleGroup, this.realm, this.archive, this.forge);
+    this.realm.visible = this.archive.visible = false;
+    this.buildArena(); this.buildArchitecture(); this.buildRealm(); this.buildForge();
     this.stars = this.buildStars(); this.scene.add(this.stars);
     const projectileMat = this.basic('projectiles', 0xffffff);
     this.projectiles = new THREE.InstancedMesh(this.geo('orb', () => new THREE.IcosahedronGeometry(1, 1)), projectileMat, 96);
@@ -185,6 +216,7 @@ export class GameView {
       this.mesh(this.geo('beacon', () => new THREE.OctahedronGeometry(.32)), this.basic('beacon-light', CYAN), p, 0, 2.85, 0);
       this.ring(p, .5, .018, trim, 2.85, true);
       this.arena.add(p);
+      this.arenaBeacons.push(p);
     }
   }
 
@@ -291,10 +323,93 @@ export class GameView {
     this.materials.set('stars', material); return new THREE.Points(geometry, material);
   }
 
+  private hallInstances(key: string, geometry: THREE.BufferGeometry, material: THREE.Material, count: number, pose: (index: number, object: THREE.Object3D) => void): THREE.InstancedMesh {
+    const mesh = new THREE.InstancedMesh(geometry, material, count); mesh.name = key;
+    for (let i = 0; i < count; i++) { this.matrix.position.set(0, 0, 0); this.matrix.rotation.set(0, 0, 0); this.matrix.scale.set(1, 1, 1); pose(i, this.matrix); this.matrix.updateMatrix(); mesh.setMatrixAt(i, this.matrix.matrix); }
+    mesh.receiveShadow = true; this.realm.add(mesh); return mesh;
+  }
+
+  private buildRealm(): void {
+    const stone = this.metal('hall-stone', 0x172630, .4, .48), slab = this.metal('hall-slab', 0x24353d, .28, .62);
+    const pale = this.metal('hall-capital', 0x596976, .35, .45), gold = this.metal('gold', GOLD, .85, .26);
+    const cyan = this.basic('hall-cyan', 0x73cbd6, .72), dim = this.basic('hall-dim', 0x6c8993, .42);
+    this.cylinder(this.realm, stone, 0, -.73, 0, REALM_LAYOUT.radius, 1.4, 1, 96);
+    this.ring(this.realm, REALM_LAYOUT.radius - .2, .075, gold, -.005);
+    this.ring(this.realm, REALM_LAYOUT.radius - .8, .025, cyan, .005);
+    const tiles: Array<{ x: number; z: number }> = [];
+    for (let x = -36; x <= 36; x += 6) for (let z = -40; z <= 36; z += 5) if (Math.hypot(x, z) < REALM_LAYOUT.radius - 5 && Math.hypot(x, z) > 15.5) tiles.push({ x, z });
+    this.hallInstances('hall-floor-slabs', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), slab, tiles.length, (i, o) => { o.position.set(tiles[i].x, -.025, tiles[i].z); o.scale.set(5.94, .022, 4.94); });
+    this.hallInstances('hall-processional-inlay', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), gold, 4, (i, o) => { o.position.set([-5.6, -3.3, 3.3, 5.6][i], .025, -5); o.scale.set(i % 3 === 0 ? .055 : .025, .012, 77); });
+    this.box(this.realm, cyan, 0, .026, -5, .025, .012, 77);
+    this.hallInstances('hall-threshold-lines', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), gold, 12, (i, o) => { const row = Math.floor(i / 2); o.position.set(0, .027, REALM_LAYOUT.pedestals[row * 2].position.z + (i % 2 ? .14 : -.14)); o.scale.set(28, .012, .025); });
+    this.hallInstances('hall-path-stars', this.geo('hall-path-star', () => new THREE.RingGeometry(.13, .2, 4)), cyan, 18, (i, o) => { o.position.set(0, .04, 30 - i * 4.2); o.rotation.x = -Math.PI / 2; o.rotation.z = Math.PI / 4; });
+
+    const columns = REALM_LAYOUT.columns;
+    this.hallInstances('hall-column-feet', this.geo('hall-column-foot', () => new THREE.CylinderGeometry(1, 1, 1, 12)), stone, columns.length, (i, o) => { const p = columns[i]; o.position.set(p.position.x, .28, p.position.z); o.scale.set(p.radius, .56, p.radius); });
+    this.hallInstances('hall-column-shafts', this.geo('hall-column-shaft', () => new THREE.CylinderGeometry(.62, .78, 1, 10)), pale, columns.length, (i, o) => { const p = columns[i]; o.position.set(p.position.x, 9.05, p.position.z); o.scale.set(1, 17, 1); });
+    this.hallInstances('hall-column-collars', this.geo('hall-column-foot', () => new THREE.CylinderGeometry(1, 1, 1, 12)), gold, columns.length * 2, (i, o) => { const p = columns[Math.floor(i / 2)]; o.position.set(p.position.x, i % 2 ? 17.6 : .62, p.position.z); o.scale.set(i % 2 ? 1.22 : 1.02, .13, i % 2 ? 1.22 : 1.02); });
+    this.hallInstances('hall-capitals', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), stone, columns.length, (i, o) => { const p = columns[i]; o.position.set(p.position.x, 18, p.position.z); o.scale.set(2.8, .65, 2.8); });
+    this.hallInstances('hall-column-light', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), cyan, columns.length, (i, o) => { const p = columns[i]; o.position.set(p.position.x + (p.position.x < 0 ? .76 : -.76), 9.2, p.position.z); o.scale.set(.035, 13.8, .08); });
+    this.hallInstances('hall-transverse-arches', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), stone, 6, (i, o) => { o.position.set(0, 18.7, REALM_LAYOUT.pedestals[i * 2].position.z); o.scale.set(34, .8, 1.2); });
+    this.hallInstances('hall-arch-gold', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), gold, 6, (i, o) => { o.position.set(0, 18.25, REALM_LAYOUT.pedestals[i * 2].position.z); o.scale.set(33, .07, 1.28); });
+    this.hallInstances('hall-arch-braces', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), pale, columns.length, (i, o) => { const p = columns[i]; o.position.set(p.position.x + (p.position.x < 0 ? 1.7 : -1.7), 16.5, p.position.z); o.rotation.z = p.position.x < 0 ? -.65 : .65; o.scale.set(.5, 4.8, .8); });
+
+    const pedestals = REALM_LAYOUT.pedestals;
+    this.hallInstances('hall-pedestal-bases', this.geo('hall-plinth', () => new THREE.CylinderGeometry(1, 1, 1, 12)), stone, pedestals.length, (i, o) => { const p = pedestals[i]; o.position.set(p.position.x, p.height / 2, p.position.z); o.scale.set(p.radius, p.height, p.radius); });
+    this.hallInstances('hall-pedestal-tops', this.geo('hall-plinth', () => new THREE.CylinderGeometry(1, 1, 1, 12)), pale, pedestals.length, (i, o) => { const p = pedestals[i]; o.position.set(p.position.x, p.height - .025, p.position.z); o.scale.set(p.radius * .94, .05, p.radius * .94); });
+    this.hallInstances('hall-pedestal-bronze', this.geo('hall-plinth-rim', () => new THREE.TorusGeometry(1.31, .025, 4, 48)), gold, pedestals.length, (i, o) => { const p = pedestals[i]; o.position.set(p.position.x, p.height + .016, p.position.z); o.rotation.x = Math.PI / 2; });
+    this.hallInstances('hall-pedestal-runes', this.geo('hall-plinth-rune', () => new THREE.RingGeometry(.85, .88, 12)), dim, pedestals.length, (i, o) => { const p = pedestals[i]; o.position.set(p.position.x, p.height + .022, p.position.z); o.rotation.x = -Math.PI / 2; });
+
+    const mechanism = new THREE.Group(); mechanism.position.set(0, 22, -26.5); this.realm.add(mechanism);
+    this.ring(mechanism, 12.3, .2, stone, 0); this.ring(mechanism, 12, .035, cyan, -.18); this.ring(mechanism, 10.9, .055, gold, .25);
+    const inner = new THREE.Group(); mechanism.add(inner); this.ring(inner, 7.5, .08, gold, 0); this.ring(inner, 6.7, .025, cyan, .16); inner.rotation.z = .16;
+    this.hallMachines.push(mechanism, inner);
+    this.hallInstances('hall-suspended-vanes', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), pale, 16, (i, o) => { const a = i * TAU / 16; o.position.set(Math.sin(a) * 12.3, 23.3, -26.5 + Math.cos(a) * 12.3); o.rotation.y = a; o.scale.set(.18, 2.4, .8); });
+    const horizon = new THREE.Group(); horizon.position.set(0, 0, -57); this.realm.add(horizon);
+    for (const x of [-14, -10, 10, 14]) { this.box(horizon, stone, x, 18, 0, 2.1, 36, 3); this.box(horizon, gold, x, 22, 1.55, .1, 25, .08); }
+    this.box(horizon, stone, 0, 35, 0, 31, 2.4, 3.2); this.box(horizon, gold, 0, 36.3, 0, 32, .1, 3.4);
+    const horizonHalo = new THREE.Group(); horizonHalo.position.y = 21; horizon.add(horizonHalo);
+    this.ring(horizonHalo, 10, .24, gold, 0, true); this.ring(horizonHalo, 9.2, .06, cyan, 0, true);
+    const heart = this.mesh(this.geo('hall-heart', () => new THREE.OctahedronGeometry(2.5)), this.metal('hall-heart', 0xa3c4ce, .86, .2), horizonHalo); heart.rotation.z = Math.PI / 4; this.hallMachines.push(heart);
+    this.hallInstances('hall-distant-buttresses', this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), this.metal('hall-distant', 0x142734, .2, .8), 14, (i, o) => { const a = i * TAU / 14; o.position.set(Math.sin(a) * 67, 17, Math.cos(a) * 67); o.rotation.y = a; o.scale.set(5, 44 + (i % 3) * 8, 6); });
+
+    const labels = document.createElement('canvas'); labels.width = 1024; labels.height = 1024;
+    const context = labels.getContext('2d')!; context.textAlign = 'center'; context.textBaseline = 'middle';
+    REALM_LAYOUT.stations.forEach((station, index) => {
+      context.fillStyle = '#d9c28f'; context.font = '46px Georgia'; context.fillText(station.kind.toUpperCase(), 512, index * 256 + 110);
+      context.strokeStyle = '#688f9d'; context.lineWidth = 2; context.beginPath(); context.moveTo(200, index * 256 + 175); context.lineTo(824, index * 256 + 175); context.stroke();
+      const marker = new THREE.Group(); marker.position.set(station.position.x, 0, station.position.z); this.realm.add(marker);
+      this.ring(marker, 1.55, .022, cyan, .04); this.ring(marker, 1.7, .015, gold, .04);
+      const crest = new THREE.Group(); crest.position.y = 1.65; marker.add(crest); this.hallMachines.push(crest);
+      if (station.kind === 'armory') { for (const sign of [-1, 1]) { const blade = this.box(crest, cyan, 0, 0, 0, .065, 1.0, .055); blade.rotation.z = sign * .6; } }
+      else if (station.kind === 'practice') { this.ring(crest, .5, .025, cyan, 0, true); this.ring(crest, .23, .02, gold, 0, true); }
+      else if (station.kind === 'expedition') { this.ring(crest, .68, .025, gold, 0, true); const key = this.mesh(this.geo('station-key', () => new THREE.OctahedronGeometry(.23)), cyan, crest); key.scale.y = 1.5; }
+      else { for (let i = -1; i <= 1; i++) this.box(crest, cyan, i * .23, i ? -.07 : .07, 0, .1, i ? .48 : .76, .055); }
+    });
+    const labelTexture = new THREE.CanvasTexture(labels); labelTexture.colorSpace = THREE.SRGBColorSpace; this.textures.add(labelTexture);
+    const labelMaterial = new THREE.MeshBasicMaterial({ map: labelTexture, transparent: true, depthWrite: false, toneMapped: false }); this.materials.set('hall-station-labels', labelMaterial);
+    REALM_LAYOUT.stations.forEach((station, index) => {
+      const geometry = this.geo('hall-station-label-' + index, () => { const g = new THREE.PlaneGeometry(3.8, .95), uv = g.getAttribute('uv'); for (let i = 0; i < uv.count; i++) uv.setY(i, (uv.getY(i) + (3 - index)) / 4); return g; });
+      const label = this.mesh(geometry, labelMaterial, this.realm, station.position.x, .055, station.position.z + 2.1); label.rotation.x = -Math.PI / 2;
+    });
+    this.realm.traverse(object => { if (object instanceof THREE.Mesh) object.castShadow = false; });
+  }
+
+  private buildForge(): void {
+    const gold = this.basic('forge-gold', 0xe4c484, .72), cyan = this.basic('forge-cyan', 0x79e9ee, .48);
+    for (let i = 0; i < 3; i++) { const ring = this.ring(this.forge, 1.7 + i * .42, .022, i % 2 ? gold : cyan, 3.6 + i * .35); this.forgeRings.push(ring); }
+    this.forgeScan = this.ring(this.forge, 1.38, .025, cyan, .55);
+    this.forgeShards = new THREE.InstancedMesh(this.geo('forge-shard', () => new THREE.OctahedronGeometry(.18)), gold, 8); this.forgeShards.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.forgeShards.frustumCulled = false; this.forge.add(this.forgeShards);
+    this.demonstrationRing = this.mesh(this.geo('forge-demonstration-ring', () => new THREE.RingGeometry(.95, 1, 64)), this.basic('forge-demonstration', 0xffffff, .72), this.forge); this.demonstrationRing.rotation.x = -Math.PI / 2;
+    this.demonstrationBeam = this.mesh(this.geo('box', () => new THREE.BoxGeometry(1, 1, 1)), this.basic('forge-beam', 0xffffff, .6), this.forge);
+    this.demonstrationParticles = new THREE.InstancedMesh(this.geo('orb', () => new THREE.IcosahedronGeometry(1, 1)), this.basic('forge-particles', 0xffffff), 5); this.demonstrationParticles.frustumCulled = false; this.demonstrationParticles.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.forge.add(this.demonstrationParticles);
+    this.forge.traverse(object => { if (object instanceof THREE.Mesh) { object.castShadow = false; object.receiveShadow = false; } }); this.forge.visible = false;
+  }
+
   private makeRig(actor: Actor, slot: number): Rig {
     const build = actor.build, enemy = actor.side === 'enemy';
     const style = actor.ai?.style ?? buildStyle(build);
-    const tint = enemy ? ({ edge: 0xd7a17e, bulwark: 0xb69e86, distance: 0x9cc2b9, conduit: 0xa9a2d8 }[style]) : 0xbacbd5;
+    const tint = enemy ? ENEMY_TINTS[style] : 0xbacbd5;
     const plate = this.metal('plate-' + tint, tint, .8, .29);
     const dark = this.metal('undersuit', 0x101a23, .35, .6);
     const trim = this.metal('gold', GOLD, .85, .26);
@@ -359,6 +474,7 @@ export class GameView {
     // Small, cached emitters encode the selected ability families in the silhouette.
     const families = [...new Set(build.abilities.map(id => abilityById(id).style))];
     const familyColors = { edge: 0xe8bc7c, bulwark: 0x8cbbe0, distance: 0x89ddc9, conduit: 0xbb9ee8 };
+    const emitters: THREE.Mesh[] = [];
     for (let i = 0; i < families.length; i++) {
       const family = families[i];
       const g = family === 'bulwark'
@@ -370,6 +486,7 @@ export class GameView {
             : this.geo('family-conduit', () => new THREE.IcosahedronGeometry(.09, 0));
       const emitter = this.mesh(g, this.basic('family-' + family, familyColors[family]), torso, (i - (families.length - 1) / 2) * .17, 1.65, -.31);
       emitter.castShadow = false;
+      emitters.push(emitter);
     }
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, wireframe: false }); this.materials.set('actor-flash-' + slot, glowMat);
     const glow = this.mesh(this.geo('flash', () => new THREE.IcosahedronGeometry(.55, 1)), glowMat, root, 0, 1.25, 0); glow.scale.set(.75, 1.4, .6); glow.visible = false;
@@ -381,10 +498,118 @@ export class GameView {
     const warning = this.mesh(this.geo('warning-ring', () => new THREE.RingGeometry(.8, 1, 48)), this.basic('warning-ring-material-' + slot, enemy ? 0xf9bc80 : CYAN, .8), this.scene); warning.rotation.x = -Math.PI / 2; warning.visible = false; warning.castShadow = false;
     const ring = this.mesh(this.geo('actor-ring', () => new THREE.RingGeometry(.63, .65, 48)), this.basic('actor-ring-' + slot, enemy ? 0xdba277 : 0x8acbd3, .55), root, 0, .035, 0); ring.rotation.x = -Math.PI / 2; ring.castShadow = false;
     const statuses = this.makeStatusVisuals(root);
-    return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, cloak, weapon, offhand, shield, glow, telegraph, telegraphPath, warning, ring, statuses, key: this.rigKey(actor), phase: slot * 1.7 };
+    const basePose = [torso, head, leftArm, rightArm, leftLeg, rightLeg, cloak, weapon, ...(offhand ? [offhand] : []), ...emitters].map(object => ({ object, position: object.position.clone(), rotation: object.rotation.clone(), scale: object.scale.clone(), visible: object.visible }));
+    return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, cloak, weapon, offhand, shield, glow, telegraph, telegraphPath, warning, ring, statuses, emitters, basePose, key: this.rigKey(actor), phase: slot * 1.7 };
   }
 
-  private rigKey(a: Actor): string { return JSON.stringify([a.side, a.build.armor, a.build.weapons[a.build.activeWeapon], a.ai?.style ?? buildStyle(a.build), a.build.abilities.map(id => abilityById(id).style).sort()]); }
+  private rigKey(a: Actor): string { return JSON.stringify([a.side, a.build.armor, a.build.weapons, a.build.activeWeapon, a.ai?.style ?? buildStyle(a.build), a.build.abilities.map(id => abilityById(id).style).sort()]); }
+
+  private secondaryDisplay(rig: Rig, actor: Actor): THREE.Group {
+    if (rig.secondary) return rig.secondary;
+    const style = actor.ai?.style ?? buildStyle(actor.build), tint = actor.side === 'enemy' ? ENEMY_TINTS[style] : 0xbacbd5;
+    const id = actor.build.weapons[actor.build.activeWeapon === 0 ? 1 : 0];
+    const weapon = this.makeWeapon(id, this.metal('gold', GOLD, .85, .26), this.metal('plate-' + tint, tint, .8, .29), this.basic('secondary-energy-' + id, weaponById(id).color));
+    weapon.position.set(-.91, id === 'recurve' ? 1.12 : id === 'chakram' ? .92 : .48, -.17);
+    if (id !== 'recurve' && id !== 'chakram') weapon.rotation.x = -Math.PI / 2;
+    weapon.rotation.z = -.08; weapon.scale.setScalar(.72);
+    rig.root.add(weapon); rig.secondary = weapon;
+    rig.basePose.push({ object: weapon, position: weapon.position.clone(), rotation: weapon.rotation.clone(), scale: weapon.scale.clone(), visible: true }); return weapon;
+  }
+
+  /** Page geometry is batched by source geometry and material properties, retaining exact transforms and colors. */
+  setArchive(champions: readonly Champion[], page: number): void {
+    const next = realmPage(champions, page);
+    const signature = next.page + '|' + next.placements.map(item => item.champion.fingerprint).join('|');
+    this.archivePage = next;
+    if (signature === this.archiveSignature) return;
+    this.clearArchivePage(); this.archiveSignature = signature; this.archiveRebuilds++;
+    const groups = new Map<string, { geometry: THREE.BufferGeometry; material: THREE.Material; matrices: THREE.Matrix4[]; colors: THREE.Color[]; ids: string[] }>();
+    for (const placement of next.placements) {
+      const champion = placement.champion, pedestal = REALM_LAYOUT.pedestals[placement.slot];
+      const actor = makeActor(champion.id, 'Archive', 'enemy', champion.build, placement.position);
+      actor.facing = placement.position.x < 0 ? Math.PI / 2 : -Math.PI / 2;
+      const slot = 100 + placement.slot, rig = this.makeRig(actor, slot);
+      const displayWorld: World = { actors: [actor], obstacles: [], arenaRadius: REALM_LAYOUT.radius, projectiles: [], effects: [], events: [], time: 0, tick: 0, mode: 'realm', result: 'running', seed: champion.seed };
+      this.animateRig(rig, actor, 1, 0, 1, true, displayWorld);
+      rig.root.rotation.y = actor.facing; rig.root.position.y = pedestal.statueY;
+      rig.ring.visible = rig.glow.visible = false; this.secondaryDisplay(rig, actor);
+      rig.root.updateWorldMatrix(true, true);
+      this.archiveModelBounds.set(champion.id, new THREE.Box3().setFromObject(rig.root));
+      rig.root.traverseVisible(object => {
+        if (!(object instanceof THREE.Mesh) || object instanceof THREE.InstancedMesh || Array.isArray(object.material)) return;
+        const source = object.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
+        const standard = source instanceof THREE.MeshStandardMaterial;
+        const surface = `${source.type}|${source.opacity}|${source.transparent}|${source.side}|${standard ? source.metalness + '|' + source.roughness : 'basic'}`;
+        let material = this.materials.get('archive-surface-' + surface);
+        if (!material) { material = source.clone(); (material as THREE.MeshStandardMaterial).color.setHex(0xffffff); this.materials.set('archive-surface-' + surface, material); }
+        const key = object.geometry.uuid + '|' + surface;
+        let group = groups.get(key);
+        if (!group) { group = { geometry: object.geometry, material, matrices: [], colors: [], ids: [] }; groups.set(key, group); }
+        group.matrices.push(object.matrixWorld.clone()); group.colors.push(source.color.clone()); group.ids.push(champion.id);
+      });
+      this.removeRig(rig, slot);
+    }
+    for (const group of groups.values()) {
+      const mesh = new THREE.InstancedMesh(group.geometry, group.material, group.matrices.length);
+      mesh.name = 'archive-statue-batch'; mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = false;
+      group.matrices.forEach((matrix, index) => { mesh.setMatrixAt(index, matrix); mesh.setColorAt(index, group.colors[index]); });
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.archive.add(mesh);
+      this.archiveBatches.push({ mesh, matrices: group.matrices, ids: group.ids });
+    }
+    if (next.placements.length) this.buildArchiveLabels();
+    this.archiveHiddenId = null;
+  }
+
+  private buildArchiveLabels(): void {
+    const canvas = document.createElement('canvas'); canvas.width = 2048; canvas.height = 1024;
+    const c = canvas.getContext('2d')!, cellWidth = 512, cellHeight = 1024 / 3;
+    c.fillStyle = '#09131c'; c.fillRect(0, 0, canvas.width, canvas.height);
+    for (const { slot, champion } of this.archivePage.placements) {
+      const x = (slot % 4) * cellWidth, y = Math.floor(slot / 4) * cellHeight;
+      c.strokeStyle = '#b69c67'; c.lineWidth = 3; c.strokeRect(x + 12, y + 12, cellWidth - 24, cellHeight - 24);
+      c.textAlign = 'center'; c.fillStyle = '#ddc48e'; c.font = '29px Georgia';
+      c.fillText('GENERATION', x + cellWidth / 2, y + 65);
+      c.font = 'bold 112px Georgia'; c.fillText(String(champion.generation).padStart(2, '0'), x + cellWidth / 2, y + 180);
+      c.fillStyle = '#a7dce0'; c.font = '29px sans-serif'; c.fillText(STYLES[champion.style].name.toUpperCase(), x + cellWidth / 2, y + 237);
+      c.fillStyle = '#c5ced1'; c.font = '20px sans-serif'; c.fillText(champion.build.weapons.map(id => weaponById(id).name).join(' / '), x + cellWidth / 2, y + 283, cellWidth - 40);
+    }
+    const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4;
+    this.archiveLabelTexture = texture; this.textures.add(texture);
+    const material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }); this.archiveLabelMaterial = material;
+    for (const { slot, position } of this.archivePage.placements) {
+      const geometry = new THREE.PlaneGeometry(2.25, .62), uv = geometry.getAttribute('uv');
+      const column = slot % 4, row = Math.floor(slot / 4);
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + column) / 4, (uv.getY(i) + (2 - row)) / 3);
+      this.archiveLabelGeometry.push(geometry);
+      const plaque = new THREE.Mesh(geometry, material); plaque.name = 'archive-generation-label';
+      plaque.position.set(position.x + (position.x < 0 ? 1.42 : -1.42), .33, position.z);
+      plaque.rotation.y = position.x < 0 ? Math.PI / 2 : -Math.PI / 2; this.archive.add(plaque);
+    }
+  }
+
+  private clearArchivePage(): void {
+    this.archiveBatches.forEach(batch => batch.mesh.dispose()); this.archiveBatches.length = 0;
+    this.archiveLabelGeometry.forEach(geometry => geometry.dispose()); this.archiveLabelGeometry.length = 0;
+    this.archiveLabelMaterial?.dispose(); this.archiveLabelMaterial = null;
+    if (this.archiveLabelTexture) { this.archiveLabelTexture.dispose(); this.textures.delete(this.archiveLabelTexture); this.archiveLabelTexture = null; }
+    this.archive.clear(); this.archiveModelBounds.clear();
+  }
+
+  private hideConstructingStatue(id: string | null): void {
+    if (this.archiveHiddenId === id) return;
+    this.archiveHiddenId = id;
+    for (const batch of this.archiveBatches) {
+      batch.matrices.forEach((matrix, index) => batch.mesh.setMatrixAt(index, batch.ids[index] === id ? this.hiddenInstance : matrix));
+      batch.mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+
+  archiveStats(): ArchiveStats {
+    const visibleIds = this.archivePage.placements.map(item => item.champion.id).filter(id => id !== this.archiveHiddenId);
+    return { page: this.archivePage.page, pageCount: this.archivePage.pageCount, total: this.archivePage.total, capacity: HALL_PAGE_SIZE,
+      visibleChampions: visibleIds.length, visibleIds, batches: this.archiveBatches.length, labels: this.archiveLabelGeometry.length,
+      labelTextures: this.archiveLabelTexture ? 1 : 0, rebuilds: this.archiveRebuilds, constructionChampionId: this.archiveHiddenId, constructionProgress: this.constructionProgress, demonstrationAbility: this.demonstrationAbility };
+  }
 
   private makeStatusVisuals(root: THREE.Group): Rig['statuses'] {
     const result: Rig['statuses'] = {};
@@ -517,6 +742,8 @@ export class GameView {
   }
 
   private animateRig(rig: Rig, actor: Actor, alpha: number, time: number, dt: number, reducedMotion: boolean, world: World): void {
+    // Restore captured attachment poses before every presentation pass, including an early ceremony skip.
+    for (const base of rig.basePose) { base.object.position.copy(base.position); base.object.rotation.copy(base.rotation); base.object.scale.copy(base.scale); base.object.visible = base.visible; }
     const x = THREE.MathUtils.lerp(actor.prev.x, actor.pos.x, alpha), z = THREE.MathUtils.lerp(actor.prev.z, actor.pos.z, alpha);
     rig.root.position.set(x, 0, z);
     const angle = Math.atan2(Math.sin(actor.facing - rig.root.rotation.y), Math.cos(actor.facing - rig.root.rotation.y));
@@ -640,6 +867,59 @@ export class GameView {
     }
   }
 
+  private animateConstruction(rig: Rig, actor: Actor, progress: number, reducedMotion: boolean): void {
+    const p = clamp(progress, 0, 1), phase = (start: number, end: number) => reducedMotion ? 1 : ease(clamp((p - start) / (end - start), 0, 1));
+    const legs = phase(.12, .3), torso = phase(.28, .48), arms = phase(.44, .61), head = phase(.48, .65), weapons = phase(.6, .78);
+    rig.root.position.y = REALM_LAYOUT.pedestals[0].statueY; rig.root.rotation.y = actor.facing;
+    for (const leg of [rig.leftLeg, rig.rightLeg]) { leg.visible = legs > 0; leg.scale.y = legs; leg.position.y = .94 * legs; }
+    rig.torso.visible = torso > 0; rig.torso.scale.setScalar(torso); rig.torso.position.y = (1 - torso) * .7;
+    rig.head.visible = head > 0; rig.head.position.y = 1.84 + (1 - head) * 1.4; rig.head.scale.setScalar(Math.max(.01, head));
+    for (const [index, arm] of [rig.leftArm, rig.rightArm].entries()) { arm.visible = arms > 0; arm.position.x += (index ? 1 : -1) * (1 - arms) * .8; arm.scale.setScalar(Math.max(.01, arms)); }
+    rig.weapon.visible = weapons > 0; rig.weapon.scale.setScalar(weapons);
+    if (rig.offhand) { rig.offhand.visible = weapons > 0; rig.offhand.scale.setScalar(weapons); }
+    const secondary = this.secondaryDisplay(rig, actor), secondaryPhase = phase(.69, .84); secondary.visible = secondaryPhase > 0; secondary.scale.setScalar(.72 * secondaryPhase);
+    for (const emitter of rig.emitters) { emitter.visible = p > .7 || reducedMotion; emitter.scale.multiplyScalar(reducedMotion ? 1 : .75 + .25 * Math.sin(p * 35) ** 2); }
+    rig.telegraph.visible = rig.telegraphPath.visible = rig.warning.visible = rig.ring.visible = rig.glow.visible = false;
+    this.forge.position.set(actor.pos.x, 0, actor.pos.z); this.forge.rotation.y = actor.facing;
+    this.forgeRings.forEach((ring, index) => { ring.rotation.z = reducedMotion ? index * .12 : p * (index % 2 ? -4 : 3) + index * .2; ring.rotation.y = reducedMotion ? 0 : Math.sin(p * 4 + index) * .17; });
+    this.forgeScan.position.y = .52 + (reducedMotion ? 1.1 : p * 2.3);
+    this.forgeShards.count = reducedMotion ? 0 : 8;
+    for (let i = 0; i < this.forgeShards.count; i++) { const a = i * TAU / 8 + p * 3, radius = 2.15 - phase(.2, .72) * .8; this.matrix.position.set(Math.sin(a) * radius, 1.8 + Math.sin(a * 2 + p * 8) * .35 + (1 - torso) * 1.6, Math.cos(a) * radius); this.matrix.rotation.set(a, p * 6, 0); this.matrix.scale.setScalar(Math.max(.08, 1 - phase(.7, .88))); this.matrix.updateMatrix(); this.forgeShards.setMatrixAt(i, this.matrix.matrix); }
+    this.forgeShards.instanceMatrix.needsUpdate = true;
+    this.demonstrationRing.visible = this.demonstrationBeam.visible = false; this.demonstrationParticles.count = 0; this.demonstrationAbility = null;
+    if (p < .78 || !actor.build.abilities.length) return;
+    const sequence = clamp((p - .78) / .22, 0, .9999) * actor.build.abilities.length;
+    const id = actor.build.abilities[reducedMotion ? 0 : Math.floor(sequence)], ability = abilityById(id), beat = reducedMotion ? .6 : sequence % 1;
+    this.demonstrationAbility = id;
+    const color = ability.color;
+    (this.demonstrationRing.material as THREE.MeshBasicMaterial).color.setHex(color); (this.demonstrationBeam.material as THREE.MeshBasicMaterial).color.setHex(color);
+    rig.leftArm.rotation.x = reducedMotion ? -.45 : -.55 - Math.sin(beat * Math.PI) * .65;
+    rig.rightArm.rotation.x = reducedMotion ? -.35 : -.4 - Math.sin(beat * Math.PI) * .55;
+    this.demonstrationRing.position.set(0, .54, 0); this.demonstrationRing.scale.setScalar(1.2);
+    if (['ward', 'riposte', 'focus', 'haste'].includes(id)) rig.statuses[id].visible = true;
+    else if (id === 'orbit') {
+      const orbit = rig.statuses.orbit as THREE.InstancedMesh; orbit.visible = true;
+      for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + (reducedMotion ? 0 : beat * TAU); this.matrix.position.set(Math.sin(a) * 1.9, 1.1, Math.cos(a) * 1.9); this.matrix.rotation.set(0, a, Math.PI / 3); this.matrix.scale.set(.4, 1.3, .35); this.matrix.updateMatrix(); orbit.setMatrixAt(i, this.matrix.matrix); } orbit.instanceMatrix.needsUpdate = true;
+      this.demonstrationRing.visible = true; this.demonstrationRing.scale.setScalar(2.8);
+    } else if (['nova', 'frost', 'siphon', 'mend', 'rupture'].includes(id)) {
+      this.demonstrationRing.visible = true;
+      const radius = id === 'rupture' ? 2.5 : id === 'mend' ? 1.3 : ability.range;
+      this.demonstrationRing.scale.setScalar(radius * (reducedMotion ? 1 : .35 + beat * .65));
+      if (id === 'rupture') this.demonstrationRing.position.z = 3;
+      if (id === 'mend') this.demonstrationRing.position.y = .6 + beat * 1.8;
+    } else if (['rush', 'blink', 'tether'].includes(id)) {
+      const length = id === 'rush' ? 3.84 : id === 'blink' ? 4.8 : 8;
+      this.demonstrationBeam.visible = true; this.demonstrationBeam.position.set(0, id === 'tether' ? 1.25 : .56, length / 2);
+      this.demonstrationBeam.scale.set(id === 'tether' ? .035 : .45, .025, length);
+      this.demonstrationRing.visible = true; this.demonstrationRing.position.z = length * (reducedMotion ? 1 : beat); this.demonstrationRing.scale.setScalar(id === 'tether' ? .45 : .8);
+    } else {
+      const count = id === 'volley' ? 5 : id === 'ember' ? 3 : 1;
+      this.demonstrationParticles.count = count;
+      for (let i = 0; i < count; i++) { const a = (i - (count - 1) / 2) * (id === 'volley' ? .16 : .15), travel = .8 + beat * Math.min(ability.range, 8); this.matrix.position.set(Math.sin(a) * travel, 1.25, Math.cos(a) * travel); this.matrix.rotation.set(0, a, 0); this.matrix.scale.set(id === 'volley' ? .045 : .19, id === 'volley' ? .045 : .19, id === 'volley' ? .5 : .3); this.matrix.updateMatrix(); this.demonstrationParticles.setMatrixAt(i, this.matrix.matrix); this.demonstrationParticles.setColorAt(i, this.color.setHex(color)); }
+      this.demonstrationParticles.instanceMatrix.needsUpdate = true; if (this.demonstrationParticles.instanceColor) this.demonstrationParticles.instanceColor.needsUpdate = true;
+    }
+  }
+
   private movementEndpoint(actor: Actor, world: World, facing: number, steps: number, stepLength: number): { x: number; z: number } {
     const p = { ...actor.pos }, dx = Math.sin(facing) * stepLength, dz = Math.cos(facing) * stepLength;
     // Read-only preview of the executor's bounded movement; never writes actor state.
@@ -702,34 +982,42 @@ export class GameView {
 
   render(world: World, alpha: number, time: number, view: ViewState, dt: number): void {
     if (this.disposed) return;
-    const inspecting = view.mode === 'inspect';
-    const inspectionIndex = inspecting ? world.actors.findIndex(actor => actor.side === 'enemy') : -1;
+    const inspecting = view.mode === 'inspect', constructing = view.mode === 'construction';
+    const hall = !inspecting && (world.mode === 'realm' || view.mode === 'realm' || constructing);
+    const inspectionIndex = inspecting || constructing ? world.actors.findIndex(actor => actor.side === 'enemy' && (!constructing || !view.constructionChampionId || actor.id === view.constructionChampionId)) : -1;
     this.renderer.getSize(this.viewportSize);
-    const bottom = inspecting ? clamp(Math.ceil(view.inspectionBottom ?? 0), 0, Math.max(0, this.viewportSize.y - 1)) : 0;
+    const bottom = inspecting || constructing ? clamp(Math.ceil(view.inspectionBottom ?? 0), 0, Math.max(0, this.viewportSize.y - 1)) : 0;
     const viewportHeight = Math.max(1, this.viewportSize.y - bottom);
     this.renderer.setViewport(0, bottom, this.viewportSize.x, viewportHeight);
     const aspect = this.viewportSize.x / viewportHeight;
     if (this.camera.aspect !== aspect) { this.camera.aspect = aspect; this.camera.updateProjectionMatrix(); }
-    this.arena.scale.set(world.arenaRadius / 14, 1, world.arenaRadius / 14);
-    this.syncObstacles(world);
+    this.arena.scale.set(hall ? 1 : world.arenaRadius / 14, 1, hall ? 1 : world.arenaRadius / 14);
+    if (!hall) this.syncObstacles(world);
     // A close model review has no foreground pillars or unrelated combatants.
-    this.architecture.visible = !inspecting; this.obstacleGroup.visible = !inspecting;
+    this.architecture.visible = !inspecting && !hall; this.obstacleGroup.visible = !inspecting && !hall;
+    this.realm.visible = this.archive.visible = hall; this.arenaBeacons.forEach(beacon => { beacon.visible = !hall; });
+    (this.scene.fog as THREE.FogExp2).density = hall ? .0065 : .0095;
+    this.constructionProgress = constructing ? clamp(view.constructionProgress ?? 0, 0, 1) : 0;
+    this.hideConstructingStatue(constructing ? view.constructionChampionId ?? world.actors[inspectionIndex]?.id ?? null : null);
+    this.forge.visible = constructing && inspectionIndex >= 0; if (!constructing) this.demonstrationAbility = null;
     for (let i = 0; i < world.actors.length; i++) {
       const actor = world.actors[i]; let rig = this.rigs[i];
       if (!rig || rig.key !== this.rigKey(actor)) {
         if (rig) this.removeRig(rig, i);
         rig = this.makeRig(actor, i); this.rigs[i] = rig;
       }
-      rig.root.visible = !inspecting || i === inspectionIndex;
+      rig.root.visible = (!inspecting && !constructing) || i === inspectionIndex;
       if (!rig.root.visible) { rig.telegraph.visible = rig.telegraphPath.visible = rig.warning.visible = false; continue; }
-      this.animateRig(rig, actor, inspecting ? 1 : alpha, inspecting ? 0 : time, dt, view.reducedMotion || inspecting, world);
+      this.animateRig(rig, actor, inspecting || constructing ? 1 : alpha, inspecting || constructing ? 0 : time, dt, view.reducedMotion || inspecting, world);
+      if (rig.secondary) rig.secondary.visible = constructing;
       if (inspecting) {
         rig.root.rotation.y = actor.facing;
         rig.telegraph.visible = rig.telegraphPath.visible = rig.warning.visible = rig.ring.visible = rig.glow.visible = false;
       }
+      if (constructing) this.animateConstruction(rig, actor, this.constructionProgress, view.reducedMotion);
     }
     for (let i = world.actors.length; i < this.rigs.length; i++) { this.rigs[i].root.visible = false; this.rigs[i].telegraph.visible = false; this.rigs[i].telegraphPath.visible = false; this.rigs[i].warning.visible = false; }
-    const projectiles = inspecting ? [] : world.projectiles.slice(0, 96);
+    const projectiles = inspecting || constructing ? [] : world.projectiles.slice(0, 96);
     this.projectiles.count = this.trails.count = projectiles.length;
     for (let i = 0; i < projectiles.length; i++) {
       const p = projectiles[i];
@@ -745,7 +1033,7 @@ export class GameView {
     if (this.trails.instanceColor) this.trails.instanceColor.needsUpdate = true;
     const effectLimit = this.quality === 'low' ? 20 : 48;
     for (let i = 0; i < this.effectPool.length; i++) {
-      const mesh = this.effectPool[i], e = world.effects[i]; mesh.visible = !inspecting && !!e && i < effectLimit;
+      const mesh = this.effectPool[i], e = world.effects[i]; mesh.visible = !inspecting && !constructing && !!e && i < effectLimit;
       if (!mesh.visible) continue;
       const life = clamp(e.ttl / Math.max(.001, e.maxTtl), 0, 1), grow = 1 - life;
       mesh.position.set(e.x, .065 + i * .001, e.z);
@@ -765,6 +1053,11 @@ export class GameView {
       this.ornaments[1].rotation.y = time * .08;
       this.ornaments[2].rotation.z = .45 + time * .05;
     }
+    if (hall) {
+      const motion = view.reducedMotion ? 0 : time;
+      this.hallMachines[0].rotation.y = motion * .035; this.hallMachines[1].rotation.y = -motion * .08; this.hallMachines[2].rotation.y = motion * .05;
+      for (let i = 3; i < this.hallMachines.length; i++) { this.hallMachines[i].position.y = 1.65 + (view.reducedMotion ? 0 : Math.sin(time * 1.1 + i) * .08); this.hallMachines[i].rotation.y = view.reducedMotion ? 0 : Math.sin(time * .45 + i) * .12; }
+    }
     this.updateCamera(world, view, time, dt);
     this.renderer.render(this.scene, this.camera);
   }
@@ -772,7 +1065,19 @@ export class GameView {
   private updateCamera(world: World, view: ViewState, time: number, dt: number): void {
     const player = world.actors[0];
     const inspectionIndex = view.mode === 'inspect' ? world.actors.findIndex(actor => actor.side === 'enemy') : -1;
-    if (inspectionIndex >= 0) {
+    const constructionIndex = view.mode === 'construction' ? world.actors.findIndex(actor => actor.side === 'enemy' && (!view.constructionChampionId || actor.id === view.constructionChampionId)) : -1;
+    if (constructionIndex >= 0) {
+      const actor = world.actors[constructionIndex], bounds = this.archiveModelBounds.get(actor.id);
+      if (bounds) { bounds.getCenter(this.target); bounds.getSize(this.inspectionSize); }
+      else { this.target.set(actor.pos.x, 1.65, actor.pos.z); this.inspectionSize.set(2.4, 2.4, 2.4); }
+      this.target.y += .35;
+      const progress = clamp(view.constructionProgress ?? 0, 0, 1);
+      const yaw = actor.facing + (view.reducedMotion ? .35 : .85 - ease(progress) * 1.3), pitch = .22;
+      const sinYaw = Math.sin(yaw), cosYaw = Math.cos(yaw), sx = this.inspectionSize.x / 2, sy = Math.max(1.5, this.inspectionSize.y / 2), sz = this.inspectionSize.z / 2;
+      const horizontal = sx * Math.abs(cosYaw) + sz * Math.abs(sinYaw), depth = sx * Math.abs(sinYaw) + sz * Math.abs(cosYaw);
+      const distance = Math.max(5.8, depth + Math.max(horizontal / (Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * this.camera.aspect), sy / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) * 1.35);
+      this.desired.set(this.target.x + sinYaw * Math.cos(pitch) * distance, this.target.y + Math.sin(pitch) * distance, this.target.z + cosYaw * Math.cos(pitch) * distance);
+    } else if (inspectionIndex >= 0) {
       const actor = world.actors[inspectionIndex], rig = this.rigs[inspectionIndex];
       this.inspectionBounds.makeEmpty(); rig.root.updateWorldMatrix(true, true);
       rig.root.traverseVisible(object => {
@@ -824,7 +1129,7 @@ export class GameView {
         if (projection > .1 && Math.hypot(this.target.x + vx * projection - o.x, this.target.z + vz * projection - o.z) < o.r + .5) this.desired.y = Math.max(this.desired.y, 5);
       }
     }
-    const blend = view.mode === 'inspect' || view.reducedMotion || this.lastMode !== view.mode ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 8);
+    const blend = view.mode === 'inspect' || view.mode === 'construction' || view.reducedMotion || this.lastMode !== view.mode ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 8);
     this.camera.position.lerp(this.desired, blend);
     this.cameraTarget.lerp(this.target, blend);
     this.camera.lookAt(this.cameraTarget); this.lastMode = view.mode;
@@ -852,6 +1157,8 @@ export class GameView {
   dispose(): void {
     if (this.disposed) return; this.disposed = true;
     window.removeEventListener('resize', this.onResize);
+    this.clearArchivePage();
+    this.scene.traverse(object => { if (object instanceof THREE.InstancedMesh) object.dispose(); });
     this.geometry.forEach(g => g.dispose()); this.materials.forEach(m => m.dispose()); this.textures.forEach(t => t.dispose());
     this.environment.dispose(); this.renderer.dispose(); this.scene.clear();
     this.geometry.clear(); this.materials.clear(); this.textures.clear();

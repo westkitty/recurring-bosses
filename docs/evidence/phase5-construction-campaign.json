@@ -1,0 +1,1041 @@
+{
+  "phase": 5,
+  "startedAt": "2026-12-10T04:23:01.463Z",
+  "evidenceLevel": "Actual rendered Chromium gameplay through visible UI and ordinary keyboard input. Runtime snapshots are read-only.",
+  "protocol": "Fresh profile; default mixed build; all four baseline wins; keep equipment and select power/vitality/haste; observe newly committed champion construction, skip to completion, enter its physical Hall pedestal, inspect with E, export, reload and re-enter the Hall.",
+  "importedProgress": false,
+  "stateInjection": false,
+  "performanceClaim": false,
+  "controller": {
+    "path": "scripts/play-policy.mjs",
+    "configuration": {
+      "mode": "melee",
+      "range": 2,
+      "strafe": false,
+      "rush": true,
+      "reserve": 10
+    },
+    "decisionEveryTicks": 8,
+    "pollMilliseconds": 15
+  },
+  "checks": [
+    {
+      "label": "Fresh browser profile has no champion or campaign progress",
+      "passed": true
+    },
+    {
+      "label": "Actual starting equipment is the known default mixed build",
+      "passed": true,
+      "details": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      }
+    },
+    {
+      "label": "Fresh expedition schedules all four baseline opponents",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 1",
+      "passed": true,
+      "details": {
+        "seconds": 9.4,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 100.3,
+            "metrics": {
+              "damageDealt": 152,
+              "damageTaken": 37.71586368,
+              "blocks": 1,
+              "dodges": 2,
+              "attacks": 5,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 37.71586368,
+              "damageTaken": 152,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 7,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "riposte": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 1",
+      "passed": true,
+      "details": "edge"
+    },
+    {
+      "label": "Actual victory checkpoint is committed: 1",
+      "passed": true
+    },
+    {
+      "label": "Keep-equipment choice avoids any loot dependence: 1",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 2",
+      "passed": true,
+      "details": {
+        "seconds": 21.5,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 110.4,
+            "metrics": {
+              "damageDealt": 185,
+              "damageTaken": 27.6,
+              "blocks": 0,
+              "dodges": 7,
+              "attacks": 5,
+              "abilities": {
+                "ward": 2,
+                "rush": 4,
+                "nova": 3
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 27.6,
+              "damageTaken": 185,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 8,
+              "abilities": {
+                "riposte": 3,
+                "rupture": 2,
+                "ward": 2,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 2",
+      "passed": true,
+      "details": "bulwark"
+    },
+    {
+      "label": "Actual victory checkpoint is committed: 2",
+      "passed": true
+    },
+    {
+      "label": "Keep-equipment choice avoids any loot dependence: 2",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 3",
+      "passed": true,
+      "details": {
+        "seconds": 35.6,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 137.8,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 12.191984000000001,
+              "blocks": 6,
+              "dodges": 20,
+              "attacks": 4,
+              "abilities": {
+                "ward": 3,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 12.191984000000001,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 1,
+              "attacks": 31,
+              "abilities": {
+                "volley": 2,
+                "haste": 2,
+                "tether": 3,
+                "blink": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 3",
+      "passed": true,
+      "details": "distance"
+    },
+    {
+      "label": "Actual victory checkpoint is committed: 3",
+      "passed": true
+    },
+    {
+      "label": "Keep-equipment choice avoids any loot dependence: 3",
+      "passed": true
+    },
+    {
+      "label": "Actual baseline encounter won: 4",
+      "passed": true,
+      "details": {
+        "seconds": 11,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 124.2,
+            "metrics": {
+              "damageDealt": 120.00000000000003,
+              "damageTaken": 25.76,
+              "blocks": 0,
+              "dodges": 5,
+              "attacks": 2,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 25.76,
+              "damageTaken": 120.00000000000003,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "bolt": 2,
+                "orbit": 1,
+                "ember": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Actual encounter uses the scheduled baseline: 4",
+      "passed": true,
+      "details": "conduit"
+    },
+    {
+      "label": "The new champion is committed before its construction ceremony",
+      "passed": true
+    },
+    {
+      "label": "Automatic construction belongs to the actual new completion, not a recall",
+      "passed": true,
+      "details": {
+        "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+        "elapsed": 0,
+        "recall": false
+      }
+    },
+    {
+      "label": "Construction subject uses the exact saved champion build",
+      "passed": true,
+      "details": {
+        "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+        "build": {
+          "weapons": [
+            "longsword",
+            "recurve"
+          ],
+          "activeWeapon": 0,
+          "abilities": [
+            "rush",
+            "mend",
+            "nova",
+            "ward"
+          ],
+          "armor": "balanced",
+          "charm": "vigor",
+          "upgrades": {
+            "power": 1,
+            "vitality": 1,
+            "haste": 1
+          }
+        }
+      }
+    },
+    {
+      "label": "The constructed champion preserves this actual four-win campaign",
+      "passed": true
+    },
+    {
+      "label": "Construction profile equals the final actual winning build",
+      "passed": true
+    },
+    {
+      "label": "Only the three selected ordinary upgrades are inherited",
+      "passed": true
+    },
+    {
+      "label": "A middle assembly stage is observed before ceremony completion",
+      "passed": true,
+      "details": {
+        "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+        "elapsed": 5.033400000000062,
+        "recall": false
+      }
+    },
+    {
+      "label": "Skipping the ceremony reaches both completion actions",
+      "passed": true
+    },
+    {
+      "label": "Skip changes presentation without creating or rewriting a champion",
+      "passed": true
+    },
+    {
+      "label": "Completion enters the walkable physical Hall",
+      "passed": true
+    },
+    {
+      "label": "The newly constructed champion occupies its approachable physical pedestal",
+      "passed": true,
+      "details": {
+        "gallery": [
+          {
+            "slot": 0,
+            "position": {
+              "x": -9,
+              "z": -14
+            },
+            "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+            "generation": 1
+          }
+        ],
+        "nearby": {
+          "kind": "champion",
+          "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+          "label": "Generation 01 · Edge",
+          "position": {
+            "x": -9,
+            "z": -14
+          }
+        },
+        "player": {
+          "x": -6.3,
+          "z": -13
+        }
+      }
+    },
+    {
+      "label": "Ordinary E interaction opens the exact new historical record",
+      "passed": true
+    },
+    {
+      "label": "Physical inspection preserves the single committed profile unchanged",
+      "passed": true
+    },
+    {
+      "label": "Visible archive export contains exactly the actual committed profile",
+      "passed": true
+    },
+    {
+      "label": "Reload restores one identical champion and no active expedition",
+      "passed": true
+    },
+    {
+      "label": "Reload does not automatically replay a new construction ceremony",
+      "passed": true
+    },
+    {
+      "label": "Re-entering the Hall shows one existing monument without a new ceremony",
+      "passed": true
+    },
+    {
+      "label": "Hall re-entry creates no duplicate champion or campaign",
+      "passed": true
+    },
+    {
+      "label": "No browser console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "label": "No failed requests or missing assets",
+      "passed": true,
+      "details": {
+        "requests": [],
+        "http": []
+      }
+    }
+  ],
+  "battles": [
+    {
+      "bout": 0,
+      "campaignId": "a53503ec-4792-4298-9795-10c5f11d139a",
+      "opponentId": "edge",
+      "summary": {
+        "seconds": 9.4,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 100.3,
+            "metrics": {
+              "damageDealt": 152,
+              "damageTaken": 37.71586368,
+              "blocks": 1,
+              "dodges": 2,
+              "attacks": 5,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 37.71586368,
+              "damageTaken": 152,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 7,
+              "abilities": {
+                "haste": 1,
+                "rush": 1,
+                "riposte": 1,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "longsword",
+          "twin-knives"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "riposte",
+          "haste",
+          "mend"
+        ],
+        "armor": "light",
+        "charm": "edge",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 57,
+      "observations": 9,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ]
+    },
+    {
+      "bout": 1,
+      "campaignId": "a53503ec-4792-4298-9795-10c5f11d139a",
+      "opponentId": "bulwark",
+      "summary": {
+        "seconds": 21.5,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 110.4,
+            "metrics": {
+              "damageDealt": 185,
+              "damageTaken": 27.6,
+              "blocks": 0,
+              "dodges": 7,
+              "attacks": 5,
+              "abilities": {
+                "ward": 2,
+                "rush": 4,
+                "nova": 3
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 27.6,
+              "damageTaken": 185,
+              "blocks": 1,
+              "dodges": 0,
+              "attacks": 8,
+              "abilities": {
+                "riposte": 3,
+                "rupture": 2,
+                "ward": 2,
+                "mend": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "warhammer",
+          "halberd"
+        ],
+        "activeWeapon": 1,
+        "abilities": [
+          "ward",
+          "riposte",
+          "rupture",
+          "mend"
+        ],
+        "armor": "heavy",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 129,
+      "observations": 21,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ]
+    },
+    {
+      "bout": 2,
+      "campaignId": "a53503ec-4792-4298-9795-10c5f11d139a",
+      "opponentId": "distance",
+      "summary": {
+        "seconds": 35.6,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 137.8,
+            "metrics": {
+              "damageDealt": 120,
+              "damageTaken": 12.191984000000001,
+              "blocks": 6,
+              "dodges": 20,
+              "attacks": 4,
+              "abilities": {
+                "ward": 3,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 12.191984000000001,
+              "damageTaken": 120,
+              "blocks": 0,
+              "dodges": 1,
+              "attacks": 31,
+              "abilities": {
+                "volley": 2,
+                "haste": 2,
+                "tether": 3,
+                "blink": 2
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 0
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "recurve",
+          "chakram"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "blink",
+          "tether",
+          "volley",
+          "haste"
+        ],
+        "armor": "light",
+        "charm": "flow",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 215,
+      "observations": 34,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ]
+    },
+    {
+      "bout": 3,
+      "campaignId": "a53503ec-4792-4298-9795-10c5f11d139a",
+      "opponentId": "conduit",
+      "summary": {
+        "seconds": 11,
+        "result": "victory",
+        "actors": [
+          {
+            "id": "player",
+            "hp": 124.2,
+            "metrics": {
+              "damageDealt": 120.00000000000003,
+              "damageTaken": 25.76,
+              "blocks": 0,
+              "dodges": 5,
+              "attacks": 2,
+              "abilities": {
+                "ward": 1,
+                "rush": 2,
+                "nova": 1
+              }
+            }
+          },
+          {
+            "id": "opponent",
+            "hp": 0,
+            "metrics": {
+              "damageDealt": 25.76,
+              "damageTaken": 120.00000000000003,
+              "blocks": 0,
+              "dodges": 0,
+              "attacks": 5,
+              "abilities": {
+                "bolt": 2,
+                "orbit": 1,
+                "ember": 1
+              }
+            }
+          }
+        ]
+      },
+      "build": {
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ],
+        "armor": "balanced",
+        "charm": "vigor",
+        "upgrades": {
+          "power": 1,
+          "vitality": 1,
+          "haste": 1
+        }
+      },
+      "enemyBuild": {
+        "weapons": [
+          "scepter",
+          "chain-lash"
+        ],
+        "activeWeapon": 0,
+        "abilities": [
+          "bolt",
+          "nova",
+          "ember",
+          "orbit"
+        ],
+        "armor": "balanced",
+        "charm": "focus",
+        "upgrades": {
+          "power": 0,
+          "vitality": 0,
+          "haste": 0
+        }
+      },
+      "decisions": 66,
+      "observations": 11,
+      "playerAbilitiesFired": [
+        "ward",
+        "rush",
+        "nova"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "test-results/phase5-construction-middle-2026-12-10T04-23-01-462Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    },
+    {
+      "path": "test-results/phase5-construction-completion-2026-12-10T04-23-01-462Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    },
+    {
+      "path": "test-results/phase5-new-champion-monument-2026-12-10T04-23-01-462Z.png",
+      "capture": "Unmodified visible browser viewport; no hidden UI, canvas replacement or CSS injection."
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "failedHTTP": [],
+  "passed": true,
+  "startingBuild": {
+    "weapons": [
+      "longsword",
+      "recurve"
+    ],
+    "activeWeapon": 0,
+    "abilities": [
+      "rush",
+      "mend",
+      "nova",
+      "ward"
+    ],
+    "armor": "balanced",
+    "charm": "vigor",
+    "upgrades": {
+      "power": 0,
+      "vitality": 0,
+      "haste": 0
+    }
+  },
+  "campaignId": "a53503ec-4792-4298-9795-10c5f11d139a",
+  "encounters": [
+    {
+      "kind": "baseline",
+      "id": "edge"
+    },
+    {
+      "kind": "baseline",
+      "id": "bulwark"
+    },
+    {
+      "kind": "baseline",
+      "id": "distance"
+    },
+    {
+      "kind": "baseline",
+      "id": "conduit"
+    }
+  ],
+  "champion": {
+    "schemaVersion": 1,
+    "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+    "campaignId": "a53503ec-4792-4298-9795-10c5f11d139a",
+    "generation": 1,
+    "seed": 2240560016,
+    "createdAt": "2026-12-10T04:23:05.007Z",
+    "build": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 1,
+        "vitality": 1,
+        "haste": 1
+      }
+    },
+    "style": "edge",
+    "styleInfluences": {
+      "edge": 3,
+      "bulwark": 2,
+      "distance": 2,
+      "conduit": 1
+    },
+    "strengths": [
+      "Balanced armor: 5.6 movement speed, 60 poise. Reduces incoming damage by 8%.",
+      "Maximum vitality: 150; maximum resolve remains 100.",
+      "Vigor charm: +18 maximum vitality.",
+      "Longsword: the third chained cut deals 25% more damage and reaches 0.35 units farther.",
+      "Recurve bow: a 23-unit/second arrow reaches 18 units; movement continues at 80% during its action.",
+      "Driving rush: Commit to a short forward charge and strike. The charge respects collision.",
+      "Second breath: Recover up to 32 vitality. Can be interrupted during the windup.",
+      "Ring of force: A close radial strike that interrupts and pushes enemies away.",
+      "Iron ward: Reduce incoming damage by 38% for six seconds. Defense still costs resolve.",
+      "Power upgrades multiply outgoing damage by 1.06 before charm and timed focus modifiers.",
+      "Haste upgrades multiply ability cooldowns by 0.96 before the Focus charm modifier."
+    ],
+    "weaknesses": [
+      "Balanced armor has 60 poise and 8% damage reduction; it cannot absorb attacks without limit.",
+      "Second breath can be interrupted during its 0.7-second windup.",
+      "All attacks and casts pay resolve and retain their windup, recovery and cooldown; generation grants no immunity or stat bonus."
+    ],
+    "synergies": [
+      "A ranged and melee pair supports reach-based swaps: the policy requests the longer weapon outside reach and a melee weapon inside 2.3 units. Swapping requires idle state.",
+      "Driving rush moves up to 3.84 units before its close strike, helping the equipped melee weapon enter reach while respecting collision.",
+      "Balanced armor and Iron ward multiply incoming damage by 0.92 × 0.62, before guard, counter and the minimum-hit floor."
+    ],
+    "parentIds": [],
+    "victories": 4,
+    "sourceVictories": [
+      {
+        "index": 0,
+        "opponentId": "edge",
+        "duration": 9.383333333333379,
+        "damageDealt": 152,
+        "damageTaken": 37.71586368,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 1,
+        "opponentId": "bulwark",
+        "duration": 21.483333333333395,
+        "damageDealt": 185,
+        "damageTaken": 27.6,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 2,
+        "opponentId": "distance",
+        "duration": 35.61666666666593,
+        "damageDealt": 120,
+        "damageTaken": 12.191984000000001,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      },
+      {
+        "index": 3,
+        "opponentId": "conduit",
+        "duration": 11.016666666666794,
+        "damageDealt": 120.00000000000003,
+        "damageTaken": 25.76,
+        "weapons": [
+          "longsword",
+          "recurve"
+        ],
+        "abilities": [
+          "rush",
+          "mend",
+          "nova",
+          "ward"
+        ]
+      }
+    ],
+    "fingerprint": "champion-v1-d8b467075738e962"
+  },
+  "constructionStart": {
+    "state": "construction",
+    "construction": {
+      "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+      "elapsed": 0,
+      "recall": false
+    },
+    "subjectId": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+    "subjectBuild": {
+      "weapons": [
+        "longsword",
+        "recurve"
+      ],
+      "activeWeapon": 0,
+      "abilities": [
+        "rush",
+        "mend",
+        "nova",
+        "ward"
+      ],
+      "armor": "balanced",
+      "charm": "vigor",
+      "upgrades": {
+        "power": 1,
+        "vitality": 1,
+        "haste": 1
+      }
+    },
+    "championCount": 1
+  },
+  "constructionMiddle": {
+    "construction": {
+      "id": "champion-a53503ec-4792-4298-9795-10c5f11d139a",
+      "elapsed": 5.033400000000062,
+      "recall": false
+    },
+    "stage": "balanced armor takes its place.",
+    "progressStyle": "width: 41.945%;"
+  },
+  "archiveStats": {
+    "page": 0,
+    "pageCount": 1,
+    "total": 1,
+    "capacity": 12,
+    "visibleChampions": 1,
+    "visibleIds": [
+      "champion-a53503ec-4792-4298-9795-10c5f11d139a"
+    ],
+    "batches": 23,
+    "labels": 1,
+    "labelTextures": 1,
+    "rebuilds": 1,
+    "constructionChampionId": null,
+    "constructionProgress": 0,
+    "demonstrationAbility": null
+  },
+  "export": {
+    "path": "docs/evidence/phase5-construction-actual-save.json",
+    "sha256": "4159a5490de2b752e9e061e40c74fae5a1b41f84e7d412f8bf4fc079248dc77f",
+    "championCount": 1
+  },
+  "browserVersion": "158.0.8127.0",
+  "renderStats": {
+    "calls": 164,
+    "triangles": 31075,
+    "geometries": 64,
+    "textures": 7,
+    "programs": 15
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "finishedAt": "2026-12-10T04:29:53.160Z"
+}

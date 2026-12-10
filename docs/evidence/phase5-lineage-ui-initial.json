@@ -1,0 +1,165 @@
+{
+  "phase": 5,
+  "evidenceLevel": "Actual rendered Chromium inspection UI using the two previously earned Phase 4 records, imported through the visible archive control. This run makes no new gameplay or campaign-completion claim.",
+  "passed": false,
+  "checks": [
+    {
+      "label": "The source contains the two actual earned generations and their existing parent relationship",
+      "passed": true
+    },
+    {
+      "label": "Isolated browser context starts without inherited progress",
+      "passed": true
+    },
+    {
+      "label": "Visible archive import preserves the exact earned profile",
+      "passed": true
+    },
+    {
+      "label": "Generation 2 inspection: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Generation 2 inspection: generation and style identify the selected record",
+      "passed": true
+    },
+    {
+      "label": "Historical opposition has one readable Generation 01 \u00b7 Edge parent button",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: native source-history details expands through its summary",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: source history contains all four actual victories",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: table exposes opponent, duration, damage dealt and damage taken headings",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: row 1 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: row 2 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: row 3 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Desktop generation 2: row 4 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Parent-link navigation: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Parent-link navigation: generation and style identify the selected record",
+      "passed": true
+    },
+    {
+      "label": "Parent navigation leaves both champion records and all source history unchanged",
+      "passed": true
+    },
+    {
+      "label": "Parent inspection returns to the correct physical generation 1 monument",
+      "passed": true
+    },
+    {
+      "label": "Physical E inspection: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Physical E inspection: generation and style identify the selected record",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2 inspection: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2 inspection: generation and style identify the selected record",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: native source-history details expands through its summary",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: source history contains all four actual victories",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: table exposes opponent, duration, damage dealt and damage taken headings",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: row 1 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: row 2 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: row 3 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "Narrow generation 2: row 4 displays its actual opponent and recorded combat totals",
+      "passed": true
+    },
+    {
+      "label": "360 by 780 expanded history: no horizontal body overflow",
+      "passed": true
+    },
+    {
+      "label": "Narrow parent-link navigation: exact source campaign and fingerprint remain readable",
+      "passed": true
+    },
+    {
+      "label": "Narrow parent-link navigation: generation and style identify the selected record",
+      "passed": true
+    },
+    {
+      "label": "360 by 780 parent inspection: no horizontal body overflow",
+      "passed": true
+    },
+    {
+      "label": "Desktop and narrow inspection preserve the exact complete source profile",
+      "passed": true
+    },
+    {
+      "label": "Original earned source file remains byte-for-byte unchanged",
+      "passed": true
+    },
+    {
+      "label": "Synthetic reward fixture enters only through validated visible archive import",
+      "passed": true
+    },
+    {
+      "label": "Synthetic reward context walks normally from spawn into the expedition interaction zone",
+      "passed": true
+    },
+    {
+      "label": "Resuming an unclaimed reward clears realm HUD and presentation class",
+      "passed": true
+    },
+    {
+      "label": "Leaving the unclaimed reward returns to the exact remembered realm position",
+      "passed": true
+    },
+    {
+      "label": "The synthetic unclaimed reward remains unclaimed and creates no champion",
+      "passed": true
+    }
+  ],
+  "failure": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#lineage')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled id=\"lineage\" class=\"text-button\">LINEAGE RECORDS \u00b7 0</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    16 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+  "classification": "Acceptance navigation error: the home Lineage button correctly disables during unavailable storage. The affected archive route is Enter Realm -> Records. No runtime repair was needed for this failure."
+}

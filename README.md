@@ -14,7 +14,7 @@ The project bundles pinned Three.js with TypeScript and Vite. GitHub Pages asset
 
 ## Current state
 
-Playable expeditions with twelve weapons, sixteen abilities, four baseline opponents, equipment acquisition, three-point build development, immutable champion snapshots and transactional local saves. Saved champions now fight independently in subsequent campaigns. Two actual campaigns have created meaningfully different generations, including defeat of the first historical champion. The physical Hall, construction, replay and final release remain later gates. See [project state](PROJECT_STATE.md), [architecture](docs/ARCHITECTURE.md), [project bible](THE_CHAMPION_YOU_HAVE_TO_DEFEAT_BIBLE.md), and [evidence](EVIDENCE.md).
+Playable expeditions with twelve weapons, sixteen abilities, four baseline opponents, equipment acquisition, three-point build development, immutable champion snapshots and transactional local saves. Saved champions fight independently in subsequent campaigns. The physical realm, paged Hall, actual-build construction and historical exhibitions are implemented and browser-tested. Replay, audio, full control settings and final release remain later gates. See [project state](PROJECT_STATE.md), [architecture](docs/ARCHITECTURE.md), [project bible](THE_CHAMPION_YOU_HAVE_TO_DEFEAT_BIBLE.md), and [evidence](EVIDENCE.md).
 
 The original Project-Template MIT license is preserved. Original procedural game assets are created in this repository.
 
@@ -25,3 +25,9 @@ Choose a mixed loadout in the Armory, then Begin Expedition. Win four encounters
 Lineage Records provides inspection, JSON export and validated merge import. Keep exports when changing browsers or clearing site data. Save failures are visible and offer retry/recovery export. See [combat catalogue](docs/COMBAT_CONTENT.md), [inheritance](docs/INHERITANCE.md), and [save format](docs/SAVE_FORMAT.md).
 
 Later expeditions always end with the latest champion. With multiple records, one older champion also appears; every historical record remains eligible. Generation grants no stat bonus. Full-model inspection includes orbit controls and equipment-derived armor, weapons and ability emitters. See [historical selection](docs/HISTORICAL_CHAMPIONS.md) and [autonomous policy](docs/AI_POLICY.md).
+
+## The realm
+
+Enter the Realm to walk the court and Hall. WASD moves relative to the camera; middle drag or J/L/I/K looks around; E opens the nearest station or monument. The armory lies east, practice west, and the Hall north. The archive console opens all records; gallery controls display older or newer groups without deleting history. A keyboard or touch shortcut can also enter the physical Hall directly.
+
+Each record offers a full model view, its actual four-encounter history, links to historical opposition, construction recall and an exhibition battle. Exhibitions and practice never create champions. The champion is committed before its construction begins, so Skip is safe. The Hall displays at most twelve models at once while retaining every saved record. See [realm visuals and lifecycle](docs/REALM_VISUALS.md).
